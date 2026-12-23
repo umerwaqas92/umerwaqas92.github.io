@@ -118,6 +118,35 @@
 <h2>4. Review the outcome by source</h2>
 <p>Record the URL, question group, edit date and filters before you publish. Compare equal-length finalized windows after allowing time for recrawling and reporting lag. Report Google Search clicks and impressions for the page and relevant visible queries. If you also have feature-level data or manual assistant observations, name the source and dates beside each finding. Keep changes in position and demand in view when explaining any movement. A clearer answer gives readers a more useful page, and citation decisions remain outside the publisher’s control.</p>
 
+<h2>The AEO and GEO checklist behind this workflow</h2>
+<p>The full <a href="/guides/seo-aeo-geo-checklist/">72-point SEO, AEO and GEO checklist</a> splits this work into three groups: 17 AEO checks (12 answer-friendly, 5 technical), 6 GEO AI-accessibility checks, 10 authority and credibility checks, and 8 product and service clarity checks. Use it as an audit, not a score.</p>
+<table>
+<thead><tr><th>Group</th><th>What to check on the live page</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>AEO content</td><td>Question headings from real queries, a direct 1–2 sentence answer, standalone paragraphs, plain definitions, steps, HTML tables, real examples, FAQs for buyer objections.</td><td>GSC + page text</td></tr>
+<tr><td>AEO technical</td><td>Semantic HTML, answers visible without JavaScript, valid JSON-LD that matches visible content, no accidental <code>nosnippet</code>, facts and prices current.</td><td>LIVE</td></tr>
+<tr><td>GEO accessibility</td><td>Googlebot allowed, intended AI search crawlers allowed, CDN/firewall rules checked, content readable as text, public pages off login walls, buyer prompts tested.</td><td>LIVE + MANUAL</td></tr>
+<tr><td>GEO authority</td><td>About and Contact pages, real author bios and profiles, accurate dates, cited sources, original data, first-hand experience, real case studies, third-party mentions.</td><td>MANUAL</td></tr>
+<tr><td>GEO product info</td><td>Who the product is for, dedicated feature pages, transparent pricing, use-case pages, honest comparisons, docs, tutorials, consistent details everywhere.</td><td>LIVE</td></tr>
+</tbody>
+</table>
+
+<h2>AI crawler access and trust signals</h2>
+<ul>
+<li><strong>Crawl access first.</strong> Check <code>robots.txt</code>, meta robots and <code>X-Robots-Tag</code>; confirm Googlebot is not blocked. For AI search crawlers, read current vendor documentation for user-agent names (for example OAI-SearchBot and PerplexityBot) before changing rules, and record which ones you allow.</li>
+<li><strong>Firewall and CDN.</strong> Some WAF and bot-fight settings block crawlers with 403s or challenge pages. Test key URLs with the intended user-agents.</li>
+<li><strong>Public, text-readable answers.</strong> A page behind a login wall or an answer rendered only in an image or client-side widget is hard to quote. Keep the core answer in crawlable HTML.</li>
+<li><strong>Trust signals are content, not markup.</strong> A real About page, Contact page, named author with a verifiable profile, accurate publish and update dates, and cited primary sources do more for credibility than another FAQ block.</li>
+<li><strong>No fake freshness.</strong> Google's December 10, 2026 Quality Rater Guidelines refresh flags pages with fake dates that make old content look new. Update content first, then the date, and say what changed. See <a href="/guides/content-refresh-fake-freshness/">how to refresh content without fake freshness</a>.</li>
+<li><strong>Test buyer prompts as samples.</strong> Run five to ten real prompts in ChatGPT, Perplexity or Copilot; log the assistant, date, prompt and any citation URL. Different runs give different answers, so one result is a sample, not a citation rate.</li>
+</ul>
+
+<h2>Check Bing and Copilot as a second lens</h2>
+<p>Bing Webmaster Tools can import a site from Search Console and, where the property exposes it, show AI Performance grounding queries and citations for Copilot. Comparing queries where you are cited but rank poorly with queries where you rank but are never cited gives a concrete coverage list. Our <a href="/guides/bing-webmaster-tools-ai-performance/">Bing Webmaster Tools AI Performance guide</a> has the full workflow and a copy-paste prompt. Label that data as Bing, not Google.</p>
+
+<h2>Find the questions with Search Console regex</h2>
+<p>Before writing a single answer, pull long-tail queries (8+ words), question starts, pricing/buyer-intent and comparison queries from Performance → Search results → Query → Custom (regex). The <a href="/guides/search-console-regex-queries/">Search Console regex query guide</a> has the exact patterns and a worked example. Look for high impressions, low clicks and positions 4–20, confirm the page that already ranks, and answer the question near the top.</p>
+
 <h2>Common mistakes</h2>
 <ul><li><strong>Calling aggregate impressions AI mentions.</strong> Give each metric its source and scope.</li><li><strong>Adding a FAQ for every wording variant.</strong> Give one strong answer for each distinct question.</li><li><strong>Removing caveats to shorten the answer.</strong> Preserve any condition that changes what a reader should do.</li></ul>
 
@@ -149,7 +178,7 @@
   </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div>© 2026 Umer Waqas · <a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">StrikingRank on Gumroad</a> · <a href="/strikingrank/">Product</a> · <a href="/guides/">20 guides</a></div>
+  <div>© 2026 Umer Waqas · <a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">StrikingRank on Gumroad</a> · <a href="/strikingrank/">Product</a> · <a href="/guides/">24 guides</a></div>
   <div class="links"><a href="/">Outpost</a><a href="/sitemap.xml">Sitemap</a><a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Gumroad</a></div>
 </div></footer>
 </body>

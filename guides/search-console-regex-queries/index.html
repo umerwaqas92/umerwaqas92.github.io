@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search Console Regex Queries for Long-Tail, Question and Pricing Keywords | StrikingRank Guides</title>
+  <meta name="description" content="Copy-ready Google Search Console regex filters for 8+ word long-tail queries, questions, pricing and comparisons — plus how to turn results into edits.">
+  <link rel="canonical" href="https://umerwaqas92.github.io/guides/search-console-regex-queries/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Search Console Regex Queries for Long-Tail, Question and Pricing Keywords | StrikingRank Guides">
+  <meta property="og:description" content="Copy-ready Google Search Console regex filters for 8+ word long-tail queries, questions, pricing and comparisons — plus how to turn results into edits.">
+  <meta property="og:url" content="https://umerwaqas92.github.io/guides/search-console-regex-queries/">
+  <meta property="og:image" content="https://umerwaqas92.github.io/assets/guides/search-console-regex-queries.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Search Console Regex Queries for Long-Tail, Question and Pricing Keywords | StrikingRank Guides">
+  <meta name="twitter:description" content="Copy-ready Google Search Console regex filters for 8+ word long-tail queries, questions, pricing and comparisons — plus how to turn results into edits.">
+  <meta name="twitter:image" content="https://umerwaqas92.github.io/assets/guides/search-console-regex-queries.png">
+  <meta name="theme-color" content="#f4f1e8">
+  <link rel="icon" type="image/png" href="/assets/strikingrank/thumb.png">
+  <link rel="stylesheet" href="/assets/sr.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Search Console regex queries for long-tail, question and pricing keywords",
+    "description": "Copy-ready Google Search Console regex filters for 8+ word long-tail queries, questions, pricing and comparisons — plus how to turn results into edits.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Person",
+      "name": "Umer Waqas",
+      "url": "https://umerwaqas92.github.io/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Umer Waqas",
+      "url": "https://umerwaqas92.github.io/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://umerwaqas92.github.io/guides/search-console-regex-queries/"
+    },
+    "image": "https://umerwaqas92.github.io/assets/guides/search-console-regex-queries.png",
+    "articleSection": "Search Console"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://umerwaqas92.github.io/"},
+      {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://umerwaqas92.github.io/guides/"},
+      {"@type": "ListItem", "position": 3, "name": "Search Console regex queries for long-tail, question and pricing keywords", "item": "https://umerwaqas92.github.io/guides/search-console-regex-queries/"}
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="active" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
+</div></header>
+<main>
+  <article>
+    <div class="narrow">
+      <header class="article-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Search Console</span>
+        </nav>
+        <span class="pill blue">Search Console</span>
+        <h1>Search Console Regex Queries for Long-Tail, Question and Pricing Keywords</h1>
+        <p class="dek">Copy-ready Google Search Console regex filters for 8+ word long-tail queries, questions, pricing and comparisons — plus how to turn results into edits.</p>
+        <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>8 min read</span></div>
+      </header>
+      <figure class="article-hero-img"><img src="/assets/guides/search-console-regex-queries.png" alt="Search Console regex queries cover" width="1200" height="630"></figure>
+      <div class="article-body">
+<p>Search Console's query table hides the most useful long-tail searches until you filter for them. A custom regex filter in Performance → Search results lets you pull every visible query of a given word length, every question, every pricing search and every comparison search in a few seconds. Those phrases are often close to the questions people type into ChatGPT, Gemini or Perplexity as well.</p>
+
+<p>This guide gives you the exact patterns, how to read the results without fooling yourself, and how to turn the list into answer-first edits on pages that already rank. No new tool and no new page needed for the first pass.</p>
+
+<figure class="article-figure"><img src="/assets/guides/search-console-regex-queries-steps.svg" alt="Open Performance, filter queries with a custom regex, pick high-impression low-click rows and answer them on the page that ranks." width="1200" height="360" loading="lazy"><figcaption>Open Performance, filter queries with a custom regex, pick high-impression low-click rows and answer them on the page that ranks.</figcaption></figure>
+
+<h2>Where to paste the regex</h2>
+<ol>
+<li>Open Google Search Console for your property and go to <strong>Performance → Search results</strong>.</li>
+<li>Click <strong>Add filter → Query → Custom (regex)</strong>.</li>
+<li>Paste a pattern and click <strong>Apply</strong>.</li>
+<li>Keep the date range and country/device filters consistent when you compare results.</li>
+</ol>
+
+<p>Regex filters only see queries Search Console already shows for the current property, date range and filters. Google omits or anonymizes some queries, so the list is a lead source, not a complete demand picture.</p>
+
+<h2>The word-count regex (long-tail: 8+ words)</h2>
+<p>To match queries with at least <em>N</em> words, subtract 1 from the word count for the number in the braces — the first word is matched outside the group.</p>
+
+<table>
+<thead><tr><th>Minimum words</th><th>Regex</th></tr></thead>
+<tbody>
+<tr><td>3+</td><td><code>^[^ ]+( [^ ]+){2,}$</code></td></tr>
+<tr><td>4+</td><td><code>^[^ ]+( [^ ]+){3,}$</code></td></tr>
+<tr><td>5+</td><td><code>^[^ ]+( [^ ]+){4,}$</code></td></tr>
+<tr><td>6+</td><td><code>^[^ ]+( [^ ]+){5,}$</code></td></tr>
+<tr><td>7+</td><td><code>^[^ ]+( [^ ]+){6,}$</code></td></tr>
+<tr><td>8+</td><td><code>^[^ ]+( [^ ]+){7,}$</code></td></tr>
+<tr><td>10+</td><td><code>^[^ ]+( [^ ]+){9,}$</code></td></tr>
+</tbody>
+</table>
+
+<p>An equivalent 8+ pattern is <code>^(?:\S+\s+){7,}\S+$</code>. Both assume space-separated words, which works for English and most languages. Chinese, Japanese and other languages without spaces need a different approach.</p>
+
+<h2>Question, pricing and comparison patterns</h2>
+<table>
+<thead><tr><th>What you want</th><th>Regex</th><th>Why it helps</th></tr></thead>
+<tbody>
+<tr><td>Question queries</td><td><code>(?i)^(how|what|why|when|where|which|who|can|could|should|does|do|is|are|will|would)\b</code></td><td>Real questions for H2s, FAQ answers and answer-first blocks.</td></tr>
+<tr><td>Pricing / buyer intent</td><td><code>\b(price|prices|pricing|cost|costs|how much|cheap|cheapest|affordable|budget|quote|quotes|rates?|fees?)\b</code></td><td>People close to buying. If a blog post or homepage ranks for these, add real numbers or a dedicated pricing page.</td></tr>
+<tr><td>Comparisons</td><td><code>\b(vs\.?|versus|alternatives?|compare|comparison|better than)\b</code></td><td>Signals for honest comparison sections or pages with sourced criteria.</td></tr>
+<tr><td>Branded split</td><td><code>(?i)\b(yourbrand|your brand|yourbrand\.com)\b</code></td><td>Separate branded noise before looking for content opportunities.</td></tr>
+</tbody>
+</table>
+
+<h2>How to read the results</h2>
+<ol>
+<li><strong>Sort by impressions</strong> and scan for positions 4–20 with few clicks. Those pages are visible but their snippet or answer is not earning attention.</li>
+<li><strong>Check the landing page.</strong> Switch to the Pages tab or use a combined query-page export. Separate Queries.csv and Pages.csv files cannot prove which page ranks for which query.</li>
+<li><strong>Read the page and the live SERP.</strong> Is the question answered in the first screen? Does the page match the format of the top results?</li>
+<li><strong>Make the smallest useful edit.</strong> Add a direct one or two sentence answer under a matching heading near the top, then the detail the reader needs: steps, a table, an example or a screenshot from a real test.</li>
+<li><strong>Test for 28 days</strong> against the previous equal-length window before concluding anything.</li>
+</ol>
+
+<div class="callout"><b>Do not confuse a query with intent.</b> A long query can still be informational, navigational or local. Open the live SERP and check what the top five results actually look like before editing.</div>
+
+<h2>Example: a pricing query on a page that already ranks</h2>
+<p>These illustrative numbers come from the sample fixture included with StrikingRank, not a real client:</p>
+<table>
+<thead><tr><th>Query</th><th>Words</th><th>Position</th><th>Impressions</th><th>Clicks</th><th>CTR</th></tr></thead>
+<tbody>
+<tr><td>how much does an ai object counting app cost</td><td>9</td><td>6.8</td><td>950</td><td>3</td><td>0.3%</td></tr>
+<tr><td>ai object counting app pricing</td><td>5</td><td>7.5</td><td>480</td><td>2</td><td>0.4%</td></tr>
+</tbody>
+</table>
+
+<p>The page ranks on page 1 but gets almost no clicks. Two checks come first: does the page state a real price or range, and does the SERP show a pricing table or product page? If the page is a blog post, add a clear price section with real numbers and what changes the price. If the site has a pricing page, link to it from that section. If the price is not supplied, write <code>MISSING FACT — NEEDS VERIFICATION</code> instead of guessing.</p>
+
+<h2>Example: a question query</h2>
+<p>The fixture query “how to count objects in shelf photos” sits at position 9.4 with 2,400 impressions and 12 clicks. A useful edit adds an H2 matching the question and opens with a direct two-sentence answer, then shows one reproducible method. Example:</p>
+<blockquote><p>Photograph one shelf section at a time and mark each counted item on the image. If packaging hides an item, take a second photo from another angle and reconcile the visible items before recording a total.</p></blockquote>
+<p>Then show one annotated example and state the condition that required a second photo. That is AEO work: a self-contained answer a reader can act on, before the background.</p>
+
+<h2>Use the analyzer for the same patterns</h2>
+<p>StrikingRank's read-only analyzer pulls all four pattern groups from a CSV export:</p>
+<pre><code>python3 scripts/gsc_analyze.py --queries fixtures/aeo-queries.csv --longtail-min-words 8</code></pre>
+<p>The Markdown report includes a “Query patterns for AEO &amp; buyer intent” section with long-tail, question, pricing and comparison tables. With <code>--combined</code> or query-page rows, each query also lists the pages that rank for it. Without combined data, the script says page mapping is UNVERIFIED.</p>
+
+<h2>How this connects to AEO and GEO</h2>
+<p>Search Console shows Google Search data, not ChatGPT or Perplexity logs. Still, the phrasing is useful: a question people type into Google is a reasonable draft for a heading or FAQ, and a pricing query is a direct signal that the page should state real numbers. Add the winning question patterns to the page that already ranks instead of creating a new URL for every wording variant. For the full checklist, see <a href="/guides/seo-aeo-geo-checklist/">the 72-point SEO, AEO and GEO checklist</a>.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Reading the regex result as full demand.</strong> It only includes visible queries in the current view.</li>
+<li><strong>Making a new page per long-tail query.</strong> Check the existing page first; refresh beats duplicate.</li>
+<li><strong>Ignoring branded queries.</strong> They inflate CTR and hide the non-branded opportunities.</li>
+<li><strong>Answering with vague copy.</strong> “It depends” is not an answer; give a real range or flag the missing fact.</li>
+<li><strong>Stopping at the heading.</strong> The answer must appear in the first one or two sentences, in crawlable HTML.</li>
+<li><strong>Changing the date without a real edit.</strong> Update content first, then the date.</li>
+</ul>
+
+<h2>Quick checklist</h2>
+<ul class="checklist">
+<li>Open Performance → Search results → Query → Custom (regex).</li>
+<li>Run the 8+ word pattern and the question pattern.</li>
+<li>Run the pricing pattern and sort by impressions.</li>
+<li>Pick queries at positions 4–20 with high impressions and low clicks.</li>
+<li>Confirm the landing page, read it, and answer the query near the top.</li>
+<li>Measure 28 days later against the previous equal window.</li>
+</ul>
+
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Why does the 8-word regex use {7,} instead of {8,}?</summary><p>The first word is matched by the initial <code>[^ ]+</code>. Each repeated group adds one more word separated by a space, so seven repetitions plus the first word means eight words or more.</p></details>
+<details><summary>Does the regex work for every language?</summary><p>No. It counts space-separated tokens. Languages without spaces, or queries full of hyphens and model numbers, need different patterns and manual review.</p></details>
+<details><summary>Can I see which page ranks for each filtered query?</summary><p>Not from the Queries tab alone. Use the Pages tab and filter there, export combined query-page rows from the Search Analytics API or an MCP connection, or use the analyzer with <code>--combined</code>.</p></details>
+</div>
+        <div class="cta-box">
+          <div>
+            <h3>Run these checks with your own Search Console data</h3>
+            <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan, AEO/GEO query patterns and 72-check launch audit into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
+            <a class="btn ghost" href="/strikingrank/">See what's inside</a>
+          </div>
+        </div>
+      </div>
+      <section class="related">
+        <h2>Related guides</h2>
+        <div class="related-grid"><a class="related-card" href="/guides/seo-aeo-geo-checklist/"><span>AEO &amp; GEO</span>The 72-Point SEO, AEO and GEO Checklist (What to Check Before You Launch)</a><a class="related-card" href="/guides/search-console-low-ctr-pages/"><span>Search Console</span>How to Find and Fix Low-CTR Pages in Google Search Console</a><a class="related-card" href="/guides/search-intent-google-search-console-queries/"><span>Strategy</span>How to Match Search Intent Using Search Console Queries</a></div>
+      </section>
+    </div>
+  </article>
+</main>
+<footer class="site-footer"><div class="inner">
+  <div>© 2026 Umer Waqas · <a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">StrikingRank on Gumroad</a> · <a href="/strikingrank/">Product</a> · <a href="/guides/">24 guides</a></div>
+  <div class="links"><a href="/">Outpost</a><a href="/sitemap.xml">Sitemap</a><a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Gumroad</a></div>
+</div></footer>
+</body>
+</html>

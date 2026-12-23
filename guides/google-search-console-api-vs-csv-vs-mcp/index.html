@@ -120,7 +120,7 @@
 
 <h2>Search Console MCP: data for AI agents</h2>
 <p>An MCP server exposes Search Console tools to an AI client. Instead of exporting a CSV and uploading it, you ask the agent a question and it calls the server to fetch the rows. This is convenient for exploration and for agent workflows such as topic preflights and internal-link planning.</p>
-<p>Google does not currently list an official Google-hosted Search Console MCP endpoint, so MCP servers are typically open-source or hosted third-party services. Check that the one you pick is read-only, understand where credentials are stored, and always verify its numbers against the Search Console interface on a known date range.</p>
+<p>Google has not listed a Search Console server in its public MCP catalog, but an unannounced read-only endpoint at <code>https://searchconsole.googleapis.com/mcp</code> has been reported to list properties and run Search Analytics queries with your own OAuth client. It is undocumented, so test it before relying on it. Most other MCP servers remain open-source or hosted third-party services. Check that the one you pick is read-only, understand where credentials are stored, and always verify its numbers against the Search Console interface on a known date range.</p>
 
 <h2>Which should you choose?</h2>
 <ul>
@@ -186,7 +186,7 @@
   </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div>© 2026 Umer Waqas · <a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">StrikingRank on Gumroad</a> · <a href="/strikingrank/">Product</a> · <a href="/guides/">20 guides</a></div>
+  <div>© 2026 Umer Waqas · <a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">StrikingRank on Gumroad</a> · <a href="/strikingrank/">Product</a> · <a href="/guides/">24 guides</a></div>
   <div class="links"><a href="/">Outpost</a><a href="/sitemap.xml">Sitemap</a><a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Gumroad</a></div>
 </div></footer>
 </body>

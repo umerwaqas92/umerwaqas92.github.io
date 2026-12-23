@@ -139,6 +139,10 @@ Do not suggest new URLs until you check for cannibalization.</code></pre>
 impressions. Show each URL's position, impressions and share so
 I can verify it before changing anything.</code></pre>
 
+<h2>Is there an official Search Console MCP?</h2>
+<p>As of December 2026, Google has not listed a Search Console server in its public MCP catalog. An unannounced, read-only endpoint at <code>https://searchconsole.googleapis.com/mcp</code> has been reported to list properties and run Search Analytics queries with your own Google OAuth client; community servers such as <code>mcp-gsc</code> wrap the same public API. Because the endpoint is undocumented, test availability, scopes and returned fields before relying on it, and check whether your property exposes AI Overview or AI Mode dimensions. Label manual assistant checks separately from Search Console data.</p>
+<p>Whichever server you use, verify a known date range against the Search Console interface before trusting an agent's analysis. For the full comparison, see <a href="/guides/google-search-console-api-vs-csv-vs-mcp/">Search Console API vs CSV vs MCP</a>.</p>
+
 <h2>Limits to state honestly</h2>
 <ul>
   <li><strong>Data lag:</strong> Recent data can be incomplete. Check freshness and use finalized dates for comparisons.</li>
@@ -194,7 +198,7 @@ I can verify it before changing anything.</code></pre>
   </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div>© 2026 Umer Waqas · <a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">StrikingRank on Gumroad</a> · <a href="/strikingrank/">Product</a> · <a href="/guides/">20 guides</a></div>
+  <div>© 2026 Umer Waqas · <a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">StrikingRank on Gumroad</a> · <a href="/strikingrank/">Product</a> · <a href="/guides/">24 guides</a></div>
   <div class="links"><a href="/">Outpost</a><a href="/sitemap.xml">Sitemap</a><a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Gumroad</a></div>
 </div></footer>
 </body>
