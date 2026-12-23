@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,20 +89,23 @@
         <p class="dek">Learn what keyword cannibalization looks like in Search Console, why separate CSV exports cannot prove it, and how to decide whether to merge, refresh or redirect.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>6 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/keyword-cannibalization-search-console.png" alt="Keyword cannibalization review comparing multiple pages for the same Search Console query" width="1200" height="630"></figure>
       <div class="article-body">
         
-<p>Keyword cannibalization happens when multiple pages on the same site compete for the same search intent. Google has to choose between them, rankings fluctuate, and neither page may reach its potential. Search Console is the best place to catch it before you publish another competing article.</p>
+<p>Keyword cannibalization is a concern when pages on the same site serve the same search intent and compete for visibility you would prefer to concentrate on one URL. Use Search Console to identify which pages appear for a query, then examine what each page offers before you decide whether the overlap warrants a change.</p>
+
+<figure class="article-figure"><img src="/assets/guides/keyword-cannibalization-search-console-steps.svg" alt="Filter a query, compare its pages across periods, and decide whether their intent overlaps" width="1200" height="360" loading="lazy"><figcaption>Verify query-page overlap before deciding whether to consolidate, refresh or differentiate.</figcaption></figure>
 
 <h2>What it looks like in GSC</h2>
 <ul>
   <li><strong>One query, multiple URLs:</strong> in the Queries or Performance view, a query receives impressions from more than one URL on your property.</li>
   <li><strong>Alternating rankings:</strong> the URL ranking for the query changes over time, or two URLs sit near each other in position.</li>
   <li><strong>Overlapping queries:</strong> two pages have very similar sets of ranking queries and similar titles/slugs.</li>
-  <li><strong>Split clicks:</strong> impressions are high but clicks are split across URLs, leaving both weaker.</li>
+  <li><strong>Split clicks:</strong> clicks are spread across URLs. Check whether each serves the same reader task before calling this a problem.</li>
 </ul>
 
 <h2>The critical data requirement</h2>
-<p>To prove cannibalization you need <strong>query + page pairs</strong>. Separate <code>Queries.csv</code> and <code>Pages.csv</code> exports only contain totals per query and per page. You cannot tell from them which URL ranked for a query.</p>
+<p>To verify which URLs appeared for an exact query, you need <strong>query + page pairs</strong>. Separate <code>Queries.csv</code> and <code>Pages.csv</code> exports only contain totals per query and per page. You cannot tell from them which URL ranked for a query.</p>
 <p>Ways to get pairs:</p>
 <ol>
   <li>Export query+page rows from the Search Analytics API (request both dimensions).</li>
@@ -112,11 +115,11 @@
 <p>If you only have separate CSVs, an agent can still flag slug overlap and topic preflight candidates, but it must label cannibalization as <strong>UNVERIFIED</strong>.</p>
 
 <h2>How to quantify it</h2>
-<p>For each query, group rows by page and compare impression share. A simple rule you can adjust:</p>
+<p>For each query, group rows by page and compare each URL’s impressions as a share of the summed impressions of the returned page rows. Two URLs can appear in the same results, so this share describes the reported rows. Treat these thresholds as triage heuristics.</p>
 <table>
-  <tr><th>Pattern</th><th>Severity</th><th>Next check</th></tr>
-  <tr><td>Two URLs in top 20, second has ≥25% impression share</td><td>High — likely cannibalizing</td><td>Verify live results and content overlap, then consolidate</td></tr>
-  <tr><td>Second URL has 10–25% share or ranks 20+</td><td>Watch</td><td>Strengthen the primary page and redirect internal links to it</td></tr>
+  <tr><th>Pattern</th><th>Review priority</th><th>Next check</th></tr>
+  <tr><td>Two URLs in top 20, second has ≥25% impression share</td><td>Higher if intent overlaps</td><td>Verify live results and compare the pages before deciding</td></tr>
+  <tr><td>Second URL has 10% to under 25% share, or average position is outside the top 20</td><td>Watch</td><td>Compare date windows and inspect existing internal links</td></tr>
   <tr><td>One URL takes almost all impressions and another has only a few</td><td>Low / noise</td><td>Check whether the second URL is genuinely targeting the same intent</td></tr>
 </table>
 <p>Not every shared query is a problem. A homepage and a category page may both appear for a broad query. Focus on pages with the same intent and meaningful impression share.</p>
@@ -126,20 +129,45 @@
   <li><strong>Refresh the stronger page:</strong> choose the URL with better position, clicks, internal links or conversion value, and improve it with missing subtopics and internal links.</li>
   <li><strong>Merge and redirect:</strong> if both pages contain unique value, combine them into one strong page and 301-redirect the weaker URL. Update navigation and internal links.</li>
   <li><strong>Differentiate:</strong> if the pages serve genuinely different intents, adjust titles, H1s, content and internal anchors so they target distinct queries.</li>
-  <li><strong>Stop creating duplicates:</strong> run a preflight before writing any new article. If an existing URL gets impressions for the topic, refresh it instead of publishing a new one.</li>
+  <li><strong>Stop creating duplicates:</strong> run a preflight before writing any new article. If an existing URL serves the proposed intent, review it as the first refresh candidate.</li>
 </ul>
 
 <h2>Pre-publish preflight</h2>
 <ol>
   <li>Take the proposed topic or main query.</li>
-  <li>Search your Pages export for slugs and queries that overlap.</li>
-  <li>If a page already ranks for the topic, stop and refresh that page.</li>
+  <li>Search the Pages export for relevant slugs and check the candidate pages’ titles and content.</li>
+  <li>If an existing page answers the same question, pause the new draft and scope a refresh.</li>
   <li>If two existing pages compete, resolve that before adding a third.</li>
   <li>Verify in Search Console with query filters, then review the live SERP.</li>
 </ol>
 
 <div class="callout"><b>Use the tool:</b> StrikingRank runs an exact cannibalization check with <code>--combined</code> query-page rows, and otherwise flags the limitation and recommends manual verification. Its topic preflight returns STOP, CAUTION or CLEAR before you write.</div>
-<p>Cannibalization checks are cheaper than new content. One query-level check can save you from publishing a page that undermines an existing winner.</p>
+
+<h2>Example: two tutorials appear for “export search console data”</h2>
+<p>Open Performance, select a completed date range and apply an exact query filter for the phrase. Switch to Pages and record the URL, clicks, impressions and average position for each tutorial. Repeat over two equal-length windows using the same search type, country and device settings. If the older tutorial leads in one window and the newer tutorial leads in the next, check whether the overall query gained visibility and whether either URL also serves a separate set of queries. For a larger review, see the <a href="/guides/google-search-console-api-vs-csv-vs-mcp/">comparison of CSV, API and MCP access</a>.</p>
+<figure class="article-figure"><img src="/assets/strikingrank/gsc.png" alt="Search Console Performance chart and Queries and Pages tabs" loading="lazy" width="1280" height="720"><figcaption>In Performance, select a query and switch to Pages to see reported URLs for that query.</figcaption></figure>
+<p>Read both tutorials. If each walks through the same manual export and one contains a useful troubleshooting section, you could fold that section into the preferred tutorial, redirect the retired URL to the equivalent page and update internal links. If the second tutorial is specifically about scheduled API exports, keep it if that job stands on its own. Make the title and opening clear about scheduled extraction and link from the manual tutorial where readers might need automation. Use the <a href="/guides/refresh-or-create-new-article/">refresh-or-create decision framework</a> to document the choice before editing.</p>
+<p>Record the change date and track the original exact query plus each retained page’s other relevant queries. Compare completed windows. A decline in the retired page is expected after a redirect, so evaluate the combined visibility and the retained page’s performance before drawing a conclusion.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Calling two URLs a conflict on sight.</strong> A documentation page and a product page can both answer different needs behind a broad query.</li>
+  <li><strong>Reading average position as a daily rank.</strong> Device, country and time can change the mix behind the average. Segment the comparison where the rows support it.</li>
+  <li><strong>Redirecting by impressions alone.</strong> Check the content, distinct queries and reader value of both pages before choosing a destination.</li>
+</ul>
+
+<h2>Quick checklist</h2>
+<ul class="checklist">
+  <li>Apply an exact query filter or retrieve both dimensions in the same row.</li>
+  <li>Compare matching completed windows and review the actual pages.</li>
+  <li>Document the preferred URL and why its intent fits.</li>
+  <li>Measure retained queries and pages after any change.</li>
+</ul>
+
+<h2>FAQ</h2><div class="faq">
+  <details><summary>Can I check cannibalization without API access?</summary><p>Yes. Filter for one exact query in Performance and open Pages. Repeat for priority queries and compare the returned URLs across periods.</p></details>
+  <details><summary>Does a second URL with impressions require a redirect?</summary><p>Review both pages and their other queries first. Redirect when retiring a page with a genuinely equivalent destination. Distinct reader tasks can justify keeping both URLs.</p></details>
+</div>
 
         <div class="cta-box">
           <div>
@@ -147,7 +175,7 @@
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

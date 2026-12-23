@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,15 +89,20 @@
         <p class="dek">Understand the difference between the Queries and Pages tabs in Google Search Console, why their totals differ, and when you need combined query-page rows.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>5 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/search-console-queries-vs-pages-report.png" alt="Queries and Pages as two views of Google Search Console performance" width="1200" height="630"></figure>
       <div class="article-body">
-        
+
 <p>Google Search Console’s Performance report has two views most SEOs use every day: <strong>Queries</strong> and <strong>Pages</strong>. They look similar because both show clicks, impressions, CTR and average position. They answer different questions, and mixing them up leads to bad decisions.</p>
+
+<figure class="article-figure"><img src="/assets/guides/search-console-queries-vs-pages-report-steps.svg" alt="Start from a query or URL, filter the report, then switch tabs to verify the relationship" width="1200" height="360" loading="lazy"><figcaption>Move from totals to a verified query and page pair.</figcaption></figure>
+
+<figure class="article-figure"><img src="/assets/strikingrank/gsc.png" alt="Google Search Console Performance report with search metrics and a results table" width="1280" height="720" loading="lazy"><figcaption>The Search Console Performance report is the starting point for this workflow.</figcaption></figure>
 
 <h2>The Queries tab</h2>
 <p>The Queries table groups performance by the search terms people typed. It is the right view for questions like:</p>
 <ul>
-  <li>Which search terms create demand I can serve?</li>
-  <li>Which queries are close to page one (positions 11–30)?</li>
+  <li>Which visible search terms suggest a need I can serve?</li>
+  <li>Which queries are candidates for a <a href="/guides/striking-distance-keywords-google-search-console/">striking-distance review</a>?</li>
   <li>Which query has high impressions but almost no clicks?</li>
   <li>Are non-branded queries growing or shrinking?</li>
 </ul>
@@ -108,10 +113,10 @@
 <ul>
   <li>Which page receives the most organic impressions or clicks?</li>
   <li>Which existing URL should I refresh instead of creating a new article?</li>
-  <li>Which page has a title or meta description problem?</li>
+  <li>Which page has low CTR that warrants a closer look?</li>
   <li>Which pages can be internal-link targets?</li>
 </ul>
-<p>Page rows aggregate every query that triggered that URL. A page can have thousands of impressions from dozens of keywords and still have a low average CTR.</p>
+<p>Page rows aggregate activity attributed to each URL, usually the canonical URL. A page can have thousands of impressions from dozens of keywords and still have a low average CTR.</p>
 
 <h2>Why the totals do not match</h2>
 <p>A query and a page are different dimensions. The sum of query rows and the sum of page rows can differ in the interface because of anonymized queries, table row limits and aggregation. More importantly, separate exports <strong>cannot tell you which query ranked for which page</strong>. Any analysis that claims “page X ranks at position 9 for query Y” from two separate CSVs is guessing.</p>
@@ -119,13 +124,18 @@
 <h2>How to get query + page pairs</h2>
 <ol>
   <li><strong>Search Analytics API:</strong> request both <code>query</code> and <code>page</code> in the dimensions array. This returns rows that contain both values together.</li>
-  <li><strong>Search Console MCP:</strong> some MCP servers expose query+page rows and let your agent filter them.</li>
+  <li><strong>Search Console MCP:</strong> some third-party or self-hosted MCP servers expose query and page together. Confirm the dimensions returned by the connector.</li>
   <li><strong>Interface check:</strong> filter Performance by one query, then open the Pages tab. The visible rows show pages that appeared for that query. Do this for high-priority queries when you do not need a full export.</li>
 </ol>
 
+<h2>Worked example: follow a query to its URLs</h2>
+<p>Imagine “count objects in photos” has 1,000 impressions in Queries. Pages separately shows 800 impressions for a tutorial and 600 for a product page. Those page totals include other searches. Similar wording, adjacent row positions, and similar metrics are all insufficient evidence for assigning impressions.</p>
+<p>In Queries, click the exact query row to apply it as a filter, then switch to Pages. Suppose the filtered table shows 720 impressions for the tutorial and 320 for the product page. The page sum can exceed the query total because Search Console may count both URLs as one property impression when both appear in the same results. Read the two levels at their own aggregation.</p>
+<p>Now reverse the check. Clear the query filter, filter to the product page, and open Queries to see the visible search terms bringing exposure to that page. If it mainly appears for product comparisons, retain that purpose and improve the tutorial for the instructional query. If both pages answer the same question and the preferred page keeps changing, investigate over equal windows before consolidating anything.</p>
+
 <h2>What you can still do with separate CSVs</h2>
 <ul>
-  <li>Rank queries by striking-distance opportunity.</li>
+  <li>Use the <a href="/guides/export-google-search-console-csv/">CSV export workflow</a> to save both tables, then rank queries by striking-distance opportunity.</li>
   <li>Rank pages by opportunity and use page-level evidence for internal links.</li>
   <li>Find slug overlap for a topic preflight (mark candidates as unverified until you check Search Console).</li>
   <li>Find cannibalization candidates by checking the same query in the interface with the Pages tab open.</li>
@@ -137,12 +147,31 @@
   <tr><th>Question</th><th>Use</th></tr>
   <tr><td>Which topical queries are worth targeting?</td><td>Queries table</td></tr>
   <tr><td>Which existing URL should I improve?</td><td>Pages table</td></tr>
-  <tr><td>Which query is cannibalized by two URLs?</td><td>Combined query+page rows (API, MCP or manual interface check)</td></tr>
+  <tr><td>Which URLs appear for the same query?</td><td>Combined query+page rows (API, MCP or manual interface check)</td></tr>
   <tr><td>Which page should receive internal links?</td><td>Pages table, with query evidence when available</td></tr>
 </table>
 
 <div class="callout"><b>Agent rule:</b> if your AI agent only has separate <code>Queries.csv</code> and <code>Pages.csv</code> files, it should mark query-to-page claims as unverified and ask for a combined export before making cannibalization decisions.</div>
-<p>Once you know which question you are answering, the right tab is obvious — and you avoid the classic mistake of trying to prove a query-page relationship with data that was never joined.</p>
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Joining on row order.</strong> Queries and Pages can be sorted independently and have different counts.</li>
+  <li><strong>Comparing mismatched views.</strong> After switching tabs, inspect the active filters. Clear an old page constraint before drawing a property-wide conclusion.</li>
+  <li><strong>Taking low page CTR as a diagnosis.</strong> A change in query mix can lower the overall rate. Look at the main query groups and their positions before editing the snippet.</li>
+</ul>
+
+<h2>Quick checklist</h2>
+<ul class="checklist">
+  <li>Choose Queries for search terms or Pages for URLs.</li>
+  <li>Use the same property, dates, and segment throughout.</li>
+  <li>Apply the exact query or URL filter before switching tabs.</li>
+  <li>Review overlap manually before recommending a new page or a consolidation.</li>
+</ul>
+
+<h2>FAQ</h2>
+<div class="faq">
+  <details><summary>Does a second URL prove cannibalization?</summary><p>It shows that two URLs appeared for the query in the selected scope. Check whether they serve the same intent and whether the preferred page is consistently visible.</p></details>
+  <details><summary>Why does a page report fewer visible queries than I expected?</summary><p>Privacy filtering and report limits hide some terms. The available rows are enough to inspect many priority searches, but they are an incomplete inventory.</p></details>
+</div>
 
         <div class="cta-box">
           <div>
@@ -150,7 +179,7 @@
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

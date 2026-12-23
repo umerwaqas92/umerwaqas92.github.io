@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,9 +89,12 @@
         <p class="dek">Compare three ways to access Google Search Console data — manual CSV exports, the Search Analytics API and MCP connections — with pros, cons and use cases.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>6 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/google-search-console-api-vs-csv-vs-mcp.png" alt="Google Search Console data access methods compared: CSV, Search Analytics API and MCP" width="1200" height="630"></figure>
       <div class="article-body">
         
 <p>There are three practical ways to get Google Search Console data into your analysis or AI workflow: download CSV files from the interface, query the Search Analytics API, or connect an MCP server to an AI client. They use the same underlying data, but they fit different jobs.</p>
+
+<figure class="article-figure"><img src="/assets/guides/google-search-console-api-vs-csv-vs-mcp-steps.svg" alt="Choose an access method, match the reporting filters, and verify the returned data" width="1200" height="360" loading="lazy"><figcaption>Choose the access method after deciding what each row needs to show.</figcaption></figure>
 
 <h2>Quick comparison</h2>
 <table>
@@ -102,18 +105,18 @@
 </table>
 
 <h2>CSV export: the fastest start</h2>
-<p>In <strong>Performance → Search results</strong>, use the Export button while viewing the Queries or Pages tab. You get columns for query or page, clicks, impressions, CTR and average position for the selected date window and filters.</p>
+<p>In <strong>Performance → Search results</strong>, use the Export button to download the report under the active filters. The CSV download contains separate tables for Queries and Pages. You get columns for query or page, clicks, impressions, CTR and average position for the selected date window and filters.</p>
 <p>The catch is structural: the Queries export and Pages export are separate aggregates. You cannot tell which query belonged to which page from those two files alone. CSV export is excellent for a quick striking-distance list or a first conversation with an AI agent, as long as you state that limitation clearly.</p>
 
 <h2>Search Analytics API: the flexible workhorse</h2>
 <p>The API lets you request dimensions such as <code>query</code>, <code>page</code>, <code>date</code>, <code>country</code> and <code>device</code>, apply filters and pull rows in pages. That makes it the right choice when you need:</p>
 <ul>
   <li>query and page in the same row;</li>
-  <li>daily trends over 3–16 months;</li>
+  <li>daily trends within the available performance history;</li>
   <li>recurring weekly or monthly reports;</li>
   <li>data flows into BigQuery, Looker Studio or your own tool.</li>
 </ul>
-<p>It requires a Google Cloud project and OAuth or a service account with access to the property. Handle pagination carefully; large properties can have many rows, and Google limits how far back data is retained (16 months).</p>
+<p>It requires a Google Cloud project and OAuth or a service account with access to the property. Use the read-only scope for analysis, increment <code>startRow</code> to page through results, and save the request parameters alongside the output. Pagination retrieves additional available rows, but the API can still omit lower-volume rows. See the <a href="https://developers.google.com/webmaster-tools/v1/searchanalytics/query">Search Analytics query reference</a>.</p>
 
 <h2>Search Console MCP: data for AI agents</h2>
 <p>An MCP server exposes Search Console tools to an AI client. Instead of exporting a CSV and uploading it, you ask the agent a question and it calls the server to fetch the rows. This is convenient for exploration and for agent workflows such as topic preflights and internal-link planning.</p>
@@ -123,7 +126,7 @@
 <ul>
   <li><strong>“I want to see my opportunities today.”</strong> Export CSVs and use the Prompts/Guides in this site or a skill like StrikingRank.</li>
   <li><strong>“I want query+page cannibalization and weekly reports.”</strong> Use the API or a read-only MCP server that returns both dimensions.</li>
-  <li><strong>“I want my AI agent to query Search Console while we work.”</strong> Connect a GSC MCP server and ask for evidence tables.</li>
+  <li><strong>“I want my AI agent to query Search Console while we work.”</strong> Connect a GSC MCP server and ask for the applied filters and raw evidence rows.</li>
   <li><strong>“I already have a script and just need less setup.”</strong> Start with CSV, move to the API when the manual step becomes annoying.</li>
 </ul>
 
@@ -136,7 +139,33 @@
 </ul>
 
 <div class="callout"><b>Best practice:</b> write the property, filters and window next to every number. An export or API response is only evidence when the context is recorded.</div>
-<p>Most teams do not need to pick one forever: use CSV for quick audits, the API for reliable joined data, and MCP when you want an AI agent to explore that data conversationally.</p>
+
+<h2>Example: investigate two help pages before changing either</h2>
+<p>Suppose you find “export search console data” in a Queries export and two export tutorials in the Pages export. You can prioritize the query and shortlist the tutorials, but those tables cannot tell you whether either tutorial appeared for that exact query. For a one-off check, select the query in Performance and switch to Pages. For a recurring check across many queries, request rows grouped by both <code>query</code> and <code>page</code> in the API, or verify that your MCP server can return the same grouping. The <a href="/guides/search-console-queries-vs-pages-report/">Queries vs Pages report guide</a> shows how to move between these views.</p>
+<figure class="article-figure"><img src="/assets/strikingrank/gsc.png" alt="Google Search Console Performance report with a trend chart and report tabs" loading="lazy" width="1280" height="720"><figcaption>Use the Search Console Performance report to spot-check an export or integration under matching filters.</figcaption></figure>
+<p>For an API or MCP integration, start with a completed date window and one exact query. Ask for the property, dates, search type, any country or device filters, grouping dimensions, and results. Reproduce that small request in Search Console. If numbers differ, compare like-for-like rows and check the aggregation level, date boundaries and recent data before widening the request. Preserve the raw response for a recurring report so a reviewer can trace any recommendation to its source.</p>
+<p>For an agent workflow, confirm who runs the server, where it stores credentials, and what property data reaches the AI client. Check the available tools before authorizing the connection. The <a href="/guides/google-search-console-mcp-guide/">Search Console MCP setup guide</a> covers the connection and verification steps.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Joining unrelated summaries.</strong> A keyword and a similar-looking URL can coexist in separate CSVs without ever appearing together in search.</li>
+  <li><strong>Treating an incomplete response as zero demand.</strong> Missing rows can reflect privacy filtering or row limits. Label the gap and verify important cases manually.</li>
+  <li><strong>Comparing totals at different grouping levels.</strong> A property total and summed page-level impressions can differ because they count appearances differently.</li>
+  <li><strong>Averaging CTR percentages.</strong> For equivalent, non-overlapping rows, divide total clicks by total impressions to calculate their combined CTR.</li>
+</ul>
+
+<h2>Quick checklist</h2>
+<ul class="checklist">
+  <li>Decide whether you need aggregate totals, query-page pairs, or scheduled retrieval.</li>
+  <li>Record the property, date window, search type, filters and grouping.</li>
+  <li>Use read-only access for analysis and validate a small sample in Search Console.</li>
+  <li>State which rows or periods may be incomplete.</li>
+</ul>
+
+<h2>FAQ</h2><div class="faq">
+  <details><summary>Can CSV alone show the pages for one query?</summary><p>Yes, if you apply an exact query filter before exporting the Pages table and record that filter with the file. Two unfiltered exports cannot reconstruct that mapping.</p></details>
+  <details><summary>Does MCP reveal data the API cannot?</summary><p>MCP is how the agent calls the selected server. Its coverage depends on the server’s data source, parameters and limits. Ask for the underlying rows before relying on a summary.</p></details>
+</div>
 
         <div class="cta-box">
           <div>
@@ -144,7 +173,7 @@
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

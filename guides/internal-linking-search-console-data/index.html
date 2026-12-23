@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,48 +89,56 @@
         <p class="dek">Use Search Console pages and queries to choose internal link targets, natural anchors and placement rules — with an evidence table for every link.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>6 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/internal-linking-search-console-data.png" alt="Internal link planning with Search Console page and query data" width="1200" height="630"></figure>
       <div class="article-body">
-        
-<p>Internal links help readers move through your site and help search engines understand which pages matter and what they are about. Most sites still plan them by instinct. Search Console gives you actual evidence for where a link should point.</p>
+<p>Use Search Console to decide which pages deserve a closer look, then read your site to decide where each link belongs. The goal is a plan an editor can publish: a verified source page, a useful destination, anchor text that sets the right expectation and a precise place to put the link.</p>
 
-<h2>Which pages deserve internal links?</h2>
-<p>Prioritize real URLs from your Pages export using three signals:</p>
-<ol>
-  <li><strong>Striking-distance pages (positions 11–30):</strong> they already rank for relevant queries and may gain the most from a few extra internal links.</li>
-  <li><strong>High-impression, low-CTR pages:</strong> they have demand; links from relevant content can reinforce topical relevance and send more qualified visits.</li>
-  <li><strong>Conversion or product pages:</strong> link when genuinely relevant to the topic — not in every article.</li>
-</ol>
-<p>Topical relevance comes first. A link from a how-to guide to an unrelated pricing page reads like an ad and helps nobody.</p>
+<figure class="article-figure"><img src="/assets/guides/internal-linking-search-console-data-steps.svg" alt="Shortlist destination pages, verify query evidence, find source passages and review links." width="1200" height="360" loading="lazy"><figcaption>Shortlist destination pages, verify query evidence, find source passages and review links.</figcaption></figure>
 
-<h2>Anchor text from real queries</h2>
-<p>Use the target page’s own ranking queries as anchor candidates. If a page already ranks for “inventory counting app”, that phrase is a natural descriptor. Vary anchors naturally, and avoid repeating the same exact-match anchor multiple times in one article or pointing every link to the same money page with the same phrase.</p>
-<p>Never invent a URL or an anchor from a page you have not seen in your data. If no real target matches, leave the link out.</p>
-
-<h2>How many links?</h2>
-<p>There is no magic number. For a typical 1,200–2,000 word article, <strong>4–8 contextual internal links</strong> is a practical range. Longer pillar pages may need more; short posts need fewer. Links should earn their place by helping the reader take the next step.</p>
+<h2>1. Shortlist destination pages</h2>
+<p>Open Performance, choose a date range long enough to capture typical demand and review the Pages table. Record the property, dates and filters. Use <a href="/guides/export-google-search-console-csv/">the Search Console CSV export guide</a> if you want to sort and annotate the rows in a spreadsheet.</p>
 <ul>
-  <li>Put links in the body where they support a claim, step or comparison.</li>
-  <li>Skip link stuffing in the conclusion and FAQ unless a question directly points to another page.</li>
-  <li>Never link two pages that compete for the same intent.</li>
+<li><strong>Relevant pages with some visibility.</strong> A page with meaningful impressions and average position around 11–30 can be a starting point. Read the <a href="/guides/striking-distance-keywords-google-search-console/">striking-distance keyword guide</a> for a fuller way to prioritize these leads. Average position is a heuristic across impressions.</li>
+<li><strong>Pages with demand and weak CTR.</strong> Review whether the destination serves its audience. A contextual link can give visitors elsewhere on your site a route to it. Investigate the search snippet separately.</li>
+<li><strong>Important pages with few usable routes.</strong> Include new guides, tools or product pages when they answer a question readers already encounter. A URL absent from a performance export can still be verified in your CMS or on the live site.</li>
+</ul>
+<p>Open each proposed destination and read the section the reader would land on. Check that the URL resolves to the intended page and use the preferred URL when several versions exist. If the page falls short of what the proposed link promises, fix the page or revise the anchor.</p>
+
+<h2>2. Verify the query evidence</h2>
+<p>Apply an exact page filter in Search Console, then open Queries. Save the relevant query, dates and filters beside the destination. Combined query-page rows can support the same check. Separate Queries.csv and Pages.csv exports describe different sets of rows and cannot prove that a specific query led to a specific page.</p>
+<p>With only separate exports, record page-level evidence and explain what you confirmed by reading the destination. You can still write a descriptive anchor. When several URLs seem to address the same task, use the <a href="/guides/keyword-cannibalization-search-console/">cannibalization guide</a> to check which pages appear for the query before choosing a preferred destination. Give genuinely different pages distinct anchors that explain their purpose.</p>
+
+<h2>3. Find the passage where the link helps</h2>
+<p>Look for source pages where the reader is already one step away from needing the destination. Start with related URLs in your Pages export, then check your CMS or site navigation for relevant pages that the export missed. Read the surrounding paragraph and identify the reader’s next decision. After an instruction to check stock levels, for example, a link to a photo-counting tutorial gives the reader a concrete way to carry out the instruction.</p>
+<p>Write an anchor that makes sense out of context. Use verified query language when it reads naturally. “Count inventory from photos” describes a tutorial better than “learn more.” Keep the anchor short enough to scan and use the same wording again only where it suits the sentence. The number of links depends on how many useful next steps the article offers.</p>
+
+<h2>4. Record enough detail for an editor</h2>
+<p>This hypothetical example shows how to document a link before publication. The page names are illustrative. In a production brief, use verified URLs and record the date range beside the query evidence.</p>
+<table>
+<thead><tr><th scope="col">Source and placement</th><th scope="col">Anchor and destination</th><th scope="col">Evidence and reason</th></tr></thead>
+<tbody>
+<tr><td>Stocktake checklist, after the shelf-count instruction</td><td>“count inventory from photos” → photo-counting tutorial</td><td>Page-filtered Queries shows a matching phrase. The tutorial demonstrates the next step.</td></tr>
+<tr><td>Photo-counting tutorial, after the worked count</td><td>“check the count against your stock list” → reconciliation guide</td><td>Manual destination review confirms the matching procedure. Query evidence is unavailable.</td></tr>
+</tbody>
+</table>
+<figure class="article-figure"><img src="/assets/strikingrank/linkplan.png" alt="StrikingRank internal link plan with suggested destinations and anchors" width="1280" height="720" loading="lazy"><figcaption>Example StrikingRank internal-link plan output from fixture data. Review each destination and placement against the live site.</figcaption></figure>
+<p>Open the source after publishing and click through to the destination. Record which links went live and when. Later, review the target page under the same Search Console filters and log any concurrent edits. Search Console search performance cannot isolate the effect of an individual internal link. If you track on-site link clicks separately, use those to see whether readers follow the new route.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Sending every link to a commercial page.</strong> Match the next step. A tutorial can be the right destination even when a product page exists.</li>
+<li><strong>Adding links without specifying placement.</strong> Quote the source sentence or name the exact step so the editor can judge the recommendation.</li>
+<li><strong>Planning only outgoing links.</strong> A new guide also needs paths from existing pages. Check whether a relevant overview, checklist or related tutorial can introduce it.</li>
 </ul>
 
-<h2>Build an evidence table</h2>
-<p>For every link in the article, record the anchor, target URL, GSC evidence, reason and placement:</p>
-<table>
-  <tr><th>Anchor</th><th>Target URL</th><th>Evidence (GSC)</th><th>Reason</th></tr>
-  <tr><td>AI object counting app</td><td>https://example.com/ai-object-counting-app</td><td>Query “ai object counting app” · pos 8.5 · 2,420 impressions</td><td>Striking distance + conversion page</td></tr>
-  <tr><td>inventory counting app</td><td>https://example.com/inventory-counting-app</td><td>Pos 17.8 · 280 impressions</td><td>Page-2 target for related intent</td></tr>
-  <tr><td>count objects in photos</td><td>https://example.com/count-objects-in-photos</td><td>Pos 13.2 · 3,900 impressions · CTR 0.6%</td><td>High impressions, low CTR</td></tr>
-</table>
+<h2>Quick checklist</h2>
+<ul class="checklist"><li>Verify the destination and the preferred URL.</li><li>Record page-level evidence and confirm any query-to-page claim.</li><li>Identify the exact source passage and test the proposed anchor.</li><li>Check the published link and record the change date.</li></ul>
 
-<h2>When you only have separate CSVs</h2>
-<p>Without query+page rows you can still use page-level metrics and slug relevance to pick targets. Mark the query evidence as unavailable, use natural slug-based anchors, and treat link recommendations as leads to verify.</p>
-
-<h2>Don’t forget links pointing to the page</h2>
-<p>A new or refreshed article also needs internal links from existing pages. Find related pages in your Pages export, suggest 2–5 natural links from them to the new URL with relevant anchors, and avoid dumping sitewide footer links instead of contextual ones.</p>
-
-<div class="callout"><b>Quick audit:</b> open an article that ranks position 8–20. Count how many internal links point to relevant deeper pages and whether anchors repeat. Fixing that single page is often faster than writing a new post.</div>
-<p>StrikingRank’s analyzer generates an internal-link plan with real URLs, suggested anchors, reasons and evidence from your supplied data — ready to paste into your content brief.</p>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>How many links should I add to each article?</summary><p>Review each proposed link against the reader’s task. A short article may need only one next step, while a detailed guide can support several links across different sections.</p></details>
+<details><summary>Can I plan links with Pages.csv alone?</summary><p>Yes. Use page metrics as leads, verify the source and destination manually and leave query evidence blank until you can confirm it.</p></details>
+</div>
 
         <div class="cta-box">
           <div>
@@ -138,7 +146,7 @@
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,14 +89,19 @@
         <p class="dek">How to set up a repeatable Claude Code SEO workflow with exports, a SKILL.md agent skill and an analyzer script — from GSC CSV to refreshed article.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>7 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/claude-code-seo-workflow-search-console.png" alt="Claude Code workflow for evidence-based SEO updates" width="1200" height="630"></figure>
       <div class="article-body">
         
 <p>Claude Code is strongest when it can read real project files and run small scripts. That makes it a good fit for an SEO workflow that starts with Google Search Console data instead of generic prompting.</p>
+
+<figure class="article-figure"><img src="/assets/guides/claude-code-seo-workflow-search-console-steps.svg" alt="Export Search Console data, run preflight, draft the update, and review it" width="1200" height="360" loading="lazy"><figcaption>Review the evidence and choose a target URL before Claude Code edits the article.</figcaption></figure>
 <p>This is the workflow used by the StrikingRank skill, but you can reproduce the steps manually in any coding agent that has file access.</p>
+
+<figure class="article-figure"><img src="/assets/strikingrank/report.png" alt="StrikingRank Search Console analysis report" width="1280" height="720" loading="lazy"><figcaption>Example StrikingRank report output from fixture data. Review its data notes before selecting a topic.</figcaption></figure>
 
 <h2>What you need</h2>
 <ul>
-  <li>A Google Search Console export: <code>Queries.csv</code> + <code>Pages.csv</code>, or a combined query–page CSV for exact cannibalization checks.</li>
+  <li>A Google Search Console export: <code>Queries.csv</code> + <code>Pages.csv</code>, or a combined query–page CSV to verify which URLs appeared for a query.</li>
   <li>A folder for the site with your content, or at least a list of your target URLs.</li>
   <li>Claude Code (or Codex, Cursor, OpenCode) with access to that folder.</li>
   <li>Optional: a skill folder containing <code>SKILL.md</code>, references and a read-only Python analyzer.</li>
@@ -127,7 +132,7 @@
 <ul>
   <li>a TL;DR and an answer-first opening;</li>
   <li>H2s built from real queries in the data;</li>
-  <li>4–8 internal links only to real URLs from the Pages export, with anchors drawn from ranking queries;</li>
+  <li>4–8 internal links only to real URLs from the Pages export, with natural anchors informed by verified ranking queries or page content;</li>
   <li>meta title ≤60 characters and meta description ≤155 characters;</li>
   <li>a link-evidence table, fact-check notes and self-QA.</li>
 </ul>
@@ -138,7 +143,7 @@
   <li>Open every internal-link target and confirm it resolves.</li>
   <li>Check the live top 5–10 results for the primary query to confirm the article format matches intent.</li>
   <li>Run a quick search for banned AI phrases, invented numbers and unsupported claims.</li>
-  <li>Publish, request indexing if needed, and set a 28-day reminder to compare GSC windows.</li>
+  <li>Publish after human review. Record the date and compare equal-length Search Console windows once enough finalized data is available.</li>
 </ol>
 
 <h2>Install the skill instead of rebuilding it</h2>
@@ -147,13 +152,39 @@
 <div class="callout"><b>Repeatability tip:</b> keep a short <code>seo-notes.md</code> in the project with your brand terms, excluded locales, product facts and date windows. The agent can read it every time, and you avoid repeating the same context in every prompt.</div>
 <p>The point of using Claude Code for SEO is not to type “write me a blog post.” It is to combine file access, a script that does honest math, and a writing prompt with guardrails — so every change is traceable to your own Search Console data.</p>
 
+
+<h2>Make each run reproducible</h2>
+<p>Keep the original export with a short note recording the property, date range, search type, device and country filters. If you need the files, follow the <a href="/guides/export-google-search-console-csv/">Search Console CSV export walkthrough</a>. Give Claude Code the path to the source content as well as the URL, since a published URL may map to a Markdown file, HTML template or CMS entry. Ask it to report the input filenames and mapping before editing anything.</p>
+<p>Run the initial pass as an analysis task. Ask for the evidence report, the proposed target, the reasons for that choice and the files it expects to edit. Confirm those paths first. A branch or local diff gives you a concrete review point for headline, body and metadata changes. Keep raw exports out of public site directories and review any staged changes before publication.</p>
+<h3>Worked example: refresh an export guide</h3>
+<p>Suppose the project already has a guide about exporting Search Console data and you want to cover “download Search Console queries to CSV.” In this illustrative run, a combined query-page report shows 420 impressions for that query on the existing guide during a complete 28-day period. Open the source file. If its instructions only explain a page export, the refresh can add a Queries-tab walkthrough and explain what each file contains. Keep the current URL and have Claude Code show the paragraphs and metadata it changed.</p>
+<p>With separate exports, the query count and the page count cannot establish that connection. Filter the existing URL in Search Console and inspect the Queries tab, or filter by the query and inspect Pages. Use the <a href="/guides/refresh-or-create-new-article/">refresh-or-create decision guide</a> if you find multiple candidates or genuinely different intents. A preflight warning gives you a review target. Decide from the actual page and query evidence whether a refresh fits.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Letting the drafting request choose a URL.</strong> Decide the target in the evidence pass and check the diff for unexpected new routes.</li>
+<li><strong>Exporting without recording the filters.</strong> Write them down so another person can reproduce the report and compare results later.</li>
+<li><strong>Trusting the draft’s self-check on its own.</strong> Verify claims against the approved brief and resolve links before release. The <a href="/guides/ai-write-seo-articles-without-invented-urls/">guide to preventing invented URLs and facts</a> gives a review procedure.</li>
+</ul>
+<h2>Quick checklist</h2>
+<ul class="checklist">
+<li>Record the export’s property, filters and dates.</li>
+<li>Review the report and verify the proposed URL and source file.</li>
+<li>Approve a specific scope and review the resulting diff.</li>
+<li>Log the publish date and compare complete windows with consistent filters.</li>
+</ul>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Can I run the workflow without StrikingRank?</summary><p>Yes. Inspect the export with a spreadsheet or your own script, document the refresh decision, and give Claude Code the approved evidence and file paths.</p></details>
+<details><summary>Can Claude Code publish the update for me?</summary><p>Publishing depends on your project and deployment tools. Keep the evidence pass, content edits and publishing approval as explicit steps so you can review the diff before release.</p></details>
+</div>
+
         <div class="cta-box">
           <div>
             <h3>Run this workflow with your own Search Console data</h3>
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

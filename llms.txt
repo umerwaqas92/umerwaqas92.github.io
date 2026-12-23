@@ -4,7 +4,7 @@
 
 ## Product
 - [https://umerwaqas92.github.io/strikingrank/](https://umerwaqas92.github.io/strikingrank/): Product overview, what's inside, FAQ, real output screenshots.
-- [https://quickaidev.gumroad.com/l/iwzjycz](https://quickaidev.gumroad.com/l/iwzjycz): Gumroad listing ($19).
+- [https://quickaidev.gumroad.com/l/iwzjycz](https://quickaidev.gumroad.com/l/iwzjycz): Gumroad listing ($4.99).
 
 ## Guides
 - [https://umerwaqas92.github.io/guides/](https://umerwaqas92.github.io/guides/): All 20 Search Console, AI SEO and content workflow guides.

@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,36 +89,41 @@
         <p class="dek">Practical guardrails for AI SEO writing: ground links in a real URL allowlist, require evidence tables, flag missing facts and add a verification checklist.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>6 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/ai-write-seo-articles-without-invented-urls.png" alt="Evidence checks for URLs and factual claims in AI-written SEO articles" width="1200" height="630"></figure>
       <div class="article-body">
         
 <p>AI writing agents are useful drafters, but left alone they will happily invent an internal URL that looks plausible, quote a statistic with no source, or claim a feature your product does not have. The fix is not a scarier prompt — it is a workflow with an allowlist, evidence requirements and a human review gate.</p>
 
+<figure class="article-figure"><img src="/assets/guides/ai-write-seo-articles-without-invented-urls-steps.svg" alt="Create a URL allowlist and fact brief, draft the article, and verify the evidence" width="1200" height="360" loading="lazy"><figcaption>Use the approved URLs and facts during drafting, then check them against the finished article.</figcaption></figure>
+
+<figure class="article-figure"><img src="/assets/strikingrank/linkplan.png" alt="StrikingRank internal link plan listing suggested targets and anchors" width="1280" height="720" loading="lazy"><figcaption>Example StrikingRank internal link plan output from fixture data. Review each destination and its supporting evidence.</figcaption></figure>
+
 <h2>1. Give the agent a closed world of URLs</h2>
-<p>Do not ask an agent to “link to relevant pages.” Give it the actual URL list from your Search Console Pages export or sitemap and tell it to choose only from that list. Better still, require a link table with evidence for every link:</p>
+<p>Do not ask an agent to “link to relevant pages.” Give it the actual URL list from your Search Console Pages export or sitemap and tell it to choose only from that list. Require a link table with evidence for every link. This illustrative table uses page labels and evidence sources you can replace with approved destinations.</p>
 <table>
   <tr><th>Anchor</th><th>Target URL</th><th>Evidence</th><th>Why</th></tr>
-  <tr><td>AI object counting app</td><td>https://example.com/ai-object-counting-app</td><td>Position 8.5 · 2,420 impressions</td><td>Striking distance and relevant conversion page</td></tr>
-  <tr><td>inventory counting app</td><td>https://example.com/inventory-counting-app</td><td>Position 17.8 · 280 impressions</td><td>Page-2 target for related queries</td></tr>
+  <tr><td>AI object counting app</td><td>Approved object counting product page</td><td>Approved CMS inventory</td><td>Explains the product covered by the article</td></tr>
+  <tr><td>inventory counting app</td><td>Approved inventory counting guide</td><td>Verified page content</td><td>Explains a related reader task</td></tr>
 </table>
 <p>If a target does not exist in the URL list, the agent must write “no matching real URL found” rather than filling the gap.</p>
 
 <h2>2. Separate source data from product claims</h2>
 <p>Search Console tells you nothing about your product features, pricing or guarantees. Pass those facts explicitly in a short brief, and add a list of prohibited claims. Tell the agent to flag anything missing as <code>MISSING FACT — NEEDS VERIFICATION</code> instead of making a best guess.</p>
 <ul>
-  <li>Good: “CountLens is a Flutter-based mobile app with on-device and optional cloud counting modes.” (from your brief)</li>
-  <li>Bad: “CountLens is the world’s most accurate object counting app.” (ranking/award claim with no source)</li>
+  <li>Supported example: describe an on-device mode when the approved product brief documents it.</li>
+  <li>Unsupported example: claiming worldwide accuracy leadership without comparative evidence.</li>
 </ul>
 
 <h2>3. Require evidence labels</h2>
 <p>Ask the agent to tag each number as <strong>VERIFIED — GSC</strong>, <strong>ESTIMATE</strong> or <strong>UNVERIFIED — MANUAL</strong>. A CTR benchmark or “missed clicks” calculation is an estimate. Whether an existing page is cannibalizing another requires query–page rows or a manual Search Console check.</p>
 
 <h2>4. Ban repeated exact-match anchors</h2>
-<p>Agents tend to repeat the same keyword phrase whenever they link to the same page. Give a rule instead: use the target page’s real ranking queries as anchor candidates, phrase them naturally, and do not repeat the same exact anchor more than once in an article. Never link two pages that compete for the same intent.</p>
+<p>Agents tend to repeat the same keyword phrase whenever they link to the same page. Give a rule instead: use verified ranking queries or the target’s actual content as anchor candidates, phrase them naturally, and do not repeat the same exact anchor more than once in an article. Never link two pages that compete for the same intent.</p>
 
 <h2>5. Make the article facts checkable</h2>
-<p>A small review checklist catches most hallucinations in a minute:</p>
+<p>Review the copy and its supporting evidence before approving it.</p>
 <ol>
-  <li>Search the article for every URL and confirm it exists and returns 200.</li>
+  <li>Search the article for every URL and confirm it exists and opens the intended page.</li>
   <li>Search for every number and check whether it came from the GSC export, the provided product brief or a named source.</li>
   <li>Look for claims like “best,” “#1,” “guaranteed,” “free” or “double traffic” and verify or remove them.</li>
   <li>Confirm the title/meta and H1 match what the article actually delivers.</li>
@@ -131,13 +136,39 @@
 <div class="callout"><b>Quick test:</b> ask your agent to write an article on a topic you already rank for. If it immediately drafts a new URL instead of asking about the existing page, it does not have a cannibalization rule. Add one.</div>
 <p>An AI agent that says “this fact is missing” or “I could not find a real URL for that” is more useful than one that produces confident fiction. Build the workflow so honesty is the easiest path.</p>
 
+
+<h2>Prepare two inputs the editor can verify</h2>
+<p>For the URL allowlist, start with published pages relevant to the article. Combine the Pages export with a maintained sitemap or CMS inventory if useful pages are missing from Search Console. Record the exact approved destination and a one-line description of what the page helps a reader do. Resolve redirects before approving URLs. If a destination loads but opens a generic listing or the wrong language, update the allowlist before drafting. The <a href="/guides/internal-linking-search-console-data/">internal link planning guide</a> shows how to use performance evidence when considering those destinations.</p>
+<p>For the fact brief, record each approved claim with its source, version or date, and any qualifier it needs. For example, if the supplied product documentation says a feature is available on Android, keep “on Android” in the draft and metadata. If the brief is silent about iOS, leave that claim pending. If a feature is available on a particular plan, keep that condition in the same sentence so it survives later editing.</p>
+<h2>Review what the draft actually says</h2>
+<p>Suppose the article teaches readers how to export Search Console reports. The agent finds a verified internal guide on interpreting Queries and Pages and wants to link to it from the section explaining the downloaded files. Ask it to quote the proposed sentence and show the exact approved target. If it claims the guide also provides a ready-made spreadsheet, inspect the destination. Keep the useful link and remove the spreadsheet promise if the page offers none. If the allowlist has no relevant link for a paragraph, publish that paragraph without a link.</p>
+<p>Next compare the list of claims with the final copy, including the description, image captions and FAQs. A draft may say a page had 600 impressions, while a later edit changes the sentence to “600 people searched for this.” Check the metric definition and restore the supported wording. Carry the date window and filter context into the evidence notes so a reviewer can find the same row. The <a href="/guides/seo-prompt-ai-agent-search-console/">Search Console-first prompt</a> includes a place to request these review notes up front.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Assuming a successful page load is enough.</strong> Check the destination’s intent, locale and final URL.</li>
+<li><strong>Letting broad claims slip into metadata.</strong> Check the title and description against the same brief as the body.</li>
+<li><strong>Mixing estimates with observations.</strong> Record the assumptions behind a missed-click estimate and keep it clearly labeled wherever it appears.</li>
+</ul>
+<h2>Quick checklist</h2>
+<ul class="checklist">
+<li>Give the agent exact approved destinations and a sourced fact brief.</li>
+<li>Check final anchors in context and follow each link.</li>
+<li>Match numbers, product claims and qualifiers to their sources.</li>
+<li>Resolve or remove unsupported claims before the article goes live.</li>
+</ul>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Can I use a URL with no Search Console impressions?</summary><p>Yes. If it is an approved, relevant destination, link to it for the reader. Record the source as your site inventory or CMS and leave performance evidence blank.</p></details>
+<details><summary>What if the sources disagree about a product feature?</summary><p>Flag the conflict and verify the current behavior with the product owner or approved documentation. Leave the claim out until you can support it with the applicable version and conditions.</p></details>
+</div>
+
         <div class="cta-box">
           <div>
             <h3>Run this workflow with your own Search Console data</h3>
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

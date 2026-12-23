@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,57 +89,52 @@
         <p class="dek">A practical monthly Search Console report structure: date windows, headline metrics, opportunities, actions taken and next-month recommendations — without vanity metrics.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>6 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/monthly-seo-report-search-console.png" alt="Monthly SEO reporting with Search Console metrics and an action plan" width="1200" height="630"></figure>
       <div class="article-body">
-        
-<p>A useful SEO report does more than screenshot four numbers. It should explain what changed, why it may have changed, what you are doing about it and what you will check next month — all with equal-length comparisons and clear caveats.</p>
+<p>A monthly SEO report should tell the reader what changed in Google Search, which explanations the evidence supports and what the team will do next. Use Search Console for the performance baseline, and give each action an owner, a review date and a way to judge the result.</p>
 
-<h2>Use equal finalized windows</h2>
-<p>Choose a monthly window ending 3 days before the report date, then compare it with the previous equal-length window. For example, last 28 days ending three days ago vs the 28 days before that. Do not compare a calendar month with a 28-day period, and always state the filters (country, device, search type).</p>
+<figure class="article-figure"><img src="/assets/guides/monthly-seo-report-search-console-steps.svg" alt="Set comparison windows, explain performance changes, prioritize actions and assign follow-up." width="1200" height="360" loading="lazy"><figcaption>Set comparison windows, explain performance changes, prioritize actions and assign follow-up.</figcaption></figure>
 
-<h2>Report sections</h2>
-<ol>
-  <li><strong>Headline metrics:</strong> clicks, impressions, CTR and average position with percentage change versus the previous window.</li>
-  <li><strong>Brand vs non-brand:</strong> split branded queries from the rest so demand shifts are not mistaken for SEO gains or losses.</li>
-  <li><strong>Top movers:</strong> pages and queries that gained or lost the most impressions and clicks, with a note on known causes (content updates, launches, seasonality).</li>
-  <li><strong>Striking-distance opportunities:</strong> pages and queries at positions 11–30 with meaningful impressions, plus the action proposed.</li>
-  <li><strong>Low-CTR targets:</strong> high-impression pages whose CTR is weak relative to position, with rewritten title/meta ideas.</li>
-  <li><strong>Content gaps and cannibalization:</strong> queries with demand but weak coverage; overlapping URLs that need consolidation.</li>
-  <li><strong>Internal-link plan:</strong> real target URLs with evidence.</li>
-  <li><strong>Actions taken last month and results:</strong> a concise log.</li>
-  <li><strong>Next month:</strong> 3–5 prioritized actions.</li>
-</ol>
+<h2>1. Define a comparison you can repeat</h2>
+<p>Choose a reporting cadence. Two consecutive 28-day windows give you equal lengths and the same mix of weekdays. If stakeholders need calendar months, show the actual dates and acknowledge differences in day count. For a seasonal business, add the corresponding prior-year period when available. End each comparison window on finalized data. Check the dates available in your property before exporting, since reporting lag can vary.</p>
+<p>Record the property, search type and any country, device or page filters. Save the data used for the report so another person can recreate it. The <a href="/guides/export-google-search-console-csv/">Search Console export guide</a> covers how to capture Pages and Queries as separate tables. Use the same filters each month unless a documented change in scope requires a new baseline.</p>
 
-<h2>Write findings with evidence labels</h2>
-<p>Keep a simple labeling habit:</p>
-<ul>
-  <li><strong>VERIFIED — GSC:</strong> directly from the exported rows.</li>
-  <li><strong>ESTIMATE:</strong> CTR benchmark or missed-clicks estimate.</li>
-  <li><strong>UNVERIFIED — MANUAL:</strong> SERP layout, indexation or content checks you have not done yet.</li>
-</ul>
-<p>This prevents a report from sounding more certain than the data allows.</p>
+<h2>2. Show the headline metrics and put them in context</h2>
+<table>
+<thead><tr><th scope="col">Metric</th><th scope="col">How to report it</th></tr></thead>
+<tbody>
+<tr><th scope="row">Clicks</th><td>Show the current and previous counts and their absolute change. Add percentage change when the prior count is greater than zero.</td></tr>
+<tr><th scope="row">Impressions</th><td>Show the same comparison, then name the page groups or visible queries where the biggest changes occurred.</td></tr>
+<tr><th scope="row">CTR</th><td>Use clicks divided by impressions for the reported scope. Express changes in percentage points and consider changes in the mix of impressions.</td></tr>
+<tr><th scope="row">Average position</th><td>Show the two averages and name the direction in words. A lower number is closer to the top on average. Query mix can shift the aggregate.</td></tr>
+</tbody>
+</table>
+<p>Use totals for the selected report scope. Filtered query rows can omit anonymized searches, so a branded versus non-branded split applies to the visible queries you classified. Save the brand patterns and examples of ambiguous terms, and disclose the coverage of that breakdown. If your audience asks about leads or revenue, use a separate analytics or sales source for those outcomes.</p>
 
-<h2>Example summary block</h2>
-<pre><code>Window: last 28 finalized days vs previous 28 days (Web, all countries)
-Clicks: 1,240 (+8.3%)  Impressions: 61,300 (+12.1%)
-CTR: 2.02% (flat)      Avg position: 12.4 (+0.6)
-Top opportunity: 6 pages at positions 11–20 with 18,200 impressions
-Low-CTR: 4 pages below expected CTR benchmark at their position
-Next actions: refresh /count-objects-in-photos; rewrite 2 titles;
-add internal links from 3 related pages to /inventory-counting-app</code></pre>
+<h2>3. Explain the largest useful changes</h2>
+<p>Start with pages that gained or lost the most clicks in absolute terms. Review impressions, CTR and position together, then filter to the important URL and inspect its queries. The <a href="/guides/search-console-queries-vs-pages-report/">Queries versus Pages guide</a> explains how to move between those views. Confirm overlaps with combined query-page evidence or filtered checks before calling a cannibalization issue.</p>
+<p>Label each finding in plain language. Give the observed change, a possible explanation and a verification step if needed. For example, a guide lost clicks while impressions held steady. Its CTR declined on mobile, and a snippet change is one possible explanation. The person investigating should inspect a representative mobile result and check the page’s deployment history before recommending an edit.</p>
 
-<h2>What to leave out</h2>
-<ul>
-  <li>Single-day spikes without context.</li>
-  <li>Rank tracking charts from outside tools with no connection to clicks.</li>
-  <li>Long keyword dumps nobody will read.</li>
-  <li>Claims like “double traffic” without evidence.</li>
-</ul>
+<h2>4. Turn opportunities into a short action list</h2>
+<p>Prioritize three to five actions the team can actually complete. Consider reader value, the amount of evidence, the effort and what could go wrong. Striking-distance terms, CTR curves and estimated missed clicks can help order a review queue. Keep observed metrics beside any estimate and explain how you calculated it. The <a href="/guides/search-console-low-ctr-pages/">low-CTR workflow</a> can help the editor validate candidates before drafting.</p>
+<figure class="article-figure"><img src="/assets/strikingrank/report.png" alt="StrikingRank Search Console analysis report with performance opportunities" width="1280" height="720" loading="lazy"><figcaption>Example StrikingRank GSC report output from fixture data. Use the tables as starting points for manual review.</figcaption></figure>
+<p>Use an automated export or an analyzer such as StrikingRank to assemble candidate tables. Have a reviewer trace each headline finding back to the source rows, verify URLs and flag unsupported explanations. Review last month’s actions alongside the data so the team can see what shipped and what remains open.</p>
 
-<h2>Automate the boring part</h2>
-<p>Use an analyzer such as StrikingRank’s <code>gsc_analyze.py</code> to produce the striking-distance list, low-CTR table, content gaps and internal-link plan from the monthly CSV export. Then write the narrative yourself or ask your AI agent to summarize the report with evidence labels and manual-check items.</p>
+<h2>Example monthly summary</h2>
+<p>In this hypothetical example, the same 28-day Web search scope shows clicks rising from 900 to 960 and impressions increasing from 30,000 to 32,000. CTR is 3.0% in both windows. The report can say that reach and clicks increased while overall CTR held steady. It would need query and page detail to say which content contributed most or why.</p>
+<p>Suppose a stocktake tutorial gained impressions while its primary visible query lost CTR. Assign an editor to verify the mobile result and check whether the title reflects the tutorial. Ask for the baseline query, proposed edit and publication date. At the next review, compare the same query and device against a finalized window with similar scope and log any material position change.</p>
 
-<div class="callout"><b>Best report habit:</b> end every report with the exact next actions, the URL they apply to and the date you will review them. A report without next actions is just a screenshot.</div>
-<p>Keep the format stable month to month so trend lines become meaningful, and always record the date window and any known events that could affect the numbers.</p>
+<h2>Common mistakes</h2>
+<ul><li><strong>Reporting percentages on tiny baselines.</strong> Give the underlying counts and emphasize changes that affect a decision.</li><li><strong>Attributing every move to your last release.</strong> Check seasonality, query mix and simultaneous changes.</li><li><strong>Ending with a keyword dump.</strong> Move supporting rows to an appendix and keep assignments in the main report.</li></ul>
+
+<h2>Quick checklist</h2>
+<ul class="checklist"><li>Record the dates, property and filters.</li><li>Check headline arithmetic and query breakdown coverage.</li><li>Verify the important page and query findings.</li><li>Assign each action an owner and a follow-up date.</li></ul>
+
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Should I report calendar months or rolling 28-day windows?</summary><p>Use calendar months when you need to align with business reporting. Use consecutive 28-day windows when equal length and weekday mix matter most. Label the dates either way.</p></details>
+<details><summary>Why do my query rows add up to less than the headline total?</summary><p>Search Console can omit anonymized queries from the visible rows. Report the overall total and describe the query breakdown as the visible portion.</p></details>
+</div>
 
         <div class="cta-box">
           <div>
@@ -147,7 +142,7 @@ add internal links from 3 related pages to /inventory-counting-app</code></pre>
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

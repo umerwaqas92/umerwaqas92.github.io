@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,13 +89,16 @@
         <p class="dek">Use your own Search Console queries and pages to find content gaps you can realistically win — without duplicating pages you already have.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>5 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/find-content-gaps-search-console.png" alt="Search Console queries reviewed for gaps in existing content" width="1200" height="630"></figure>
       <div class="article-body">
-        
-<p>“Content gap” usually means a topic your audience searches for that you have not covered well. You can pay for a competitor tool to find gaps, or you can start with something you already own: your Google Search Console data.</p>
+
+<p>“Content gap” usually means a topic your audience searches for that you have not covered well. Start with queries that already show impressions for your site, then check what the relevant pages cover and what readers still need.</p>
+
+<figure class="article-figure"><img src="/assets/guides/find-content-gaps-search-console-steps.svg" alt="Group related queries, verify existing coverage, and decide whether to refresh or publish" width="1200" height="360" loading="lazy"><figcaption>Validate the search intent and existing coverage before writing.</figcaption></figure>
 
 <h2>What counts as a gap in GSC?</h2>
 <ul>
-  <li><strong>Impression gap:</strong> a query receives impressions with a weak average position (often 15+ or not in the top 10) and no page answers it well.</li>
+  <li><strong>Impression gap:</strong> a query receives impressions with a weak average position for a query that fits your audience and no page answers it well.</li>
   <li><strong>Coverage gap:</strong> a query or question appears alongside your pages but no dedicated section addresses it.</li>
   <li><strong>Format gap:</strong> you rank with a page that does not match the dominant intent — for example, a product page showing up for a “how to” query.</li>
   <li><strong>Supporting-question gap:</strong> the main topic is covered, but related questions in the Queries report are missing from the page’s H2s and FAQs.</li>
@@ -104,7 +107,7 @@
 
 <h2>Step-by-step</h2>
 <ol>
-  <li>Export the last 3 months of Queries and Pages data.</li>
+  <li><a href="/guides/export-google-search-console-csv/">Export Queries and Pages</a> for a recent complete window, such as three months. Record any country and device filters.</li>
   <li>Filter queries with meaningful impressions (for example, 50–100+) and average position worse than 15, or position not yet in the top 10.</li>
   <li>Exclude branded queries and queries tied to locales or products you do not support.</li>
   <li>Group the remaining queries by topic in a spreadsheet or ask your AI agent to cluster them.</li>
@@ -113,28 +116,47 @@
 </ol>
 
 <h2>Example: from query list to content brief</h2>
-<p>Suppose your export shows a cluster like this:</p>
+<p>Suppose your export shows these fictional rows.</p>
 <table>
   <tr><th>Query</th><th>Position</th><th>Impressions</th><th>Interpretation</th></tr>
   <tr><td>count objects in video</td><td>18.0</td><td>500</td><td>Weakly covered; possible section gap</td></tr>
-  <tr><td>ai inventory count</td><td>19.0</td><td>300</td><td>Existing page exists for inventory counting; verify intent</td></tr>
+  <tr><td>ai inventory count</td><td>19.0</td><td>300</td><td>May need a separate workflow; verify intent</td></tr>
   <tr><td>what is object counting</td><td>21.0</td><td>350</td><td>Glossary-style answer; likely FAQ or short section</td></tr>
 </table>
 <p>The cluster does not automatically mean three new articles. It might mean one stronger page with a “video” section, an FAQ answer for the definition query, and a clear internal link from the inventory page.</p>
 
-<h2>Prioritize gaps you can prove</h2>
-<p>Score candidates by impressions, how close the current position is, topical fit with your product, and whether the query is commercial or informational. High-impression definition queries can be worth a section even if they rarely convert; bottom-of-funnel comparisons may deserve their own page.</p>
+<h2>Verify which page, if any, should cover the topic</h2>
+<p>Apply an exact query filter and open Pages. Repeat for representative variants in the cluster. The <a href="/guides/search-console-queries-vs-pages-report/">Queries vs Pages guide</a> shows how to verify those associations. Search your own site navigation or content inventory as well. An existing page may be a good match even when it is absent from the filtered results. Separate CSVs can suggest which URLs to inspect through their slugs or titles. Verify matches in Search Console or use rows with query and page together.</p>
+<p>Then read the candidate page and check the live search results for the main query. Someone asking “count objects in video” might need to track unique objects across frames, while a photo-counting tutorial may only explain a single image. If the current article has room to answer the video question with one example, extend it. If the reader needs a full workflow with tracking, error handling, and validation, check whether a dedicated tutorial can serve that task without duplicating the photo guide.</p>
 
-<h2>Check these before writing</h2>
+<h2>Turn the evidence into a brief</h2>
+<p>Record the representative search terms, impressions, dates, verified URLs, and the user task in one row per cluster. Describe the missing answer in a sentence. For the video example, a brief might ask the writer to show how to avoid counting the same object twice when it leaves and re-enters the frame. Specify an original demonstration the team can produce and which confirmed existing page should link to it.</p>
+<p>Prioritize gaps by relevance, the strength of the visibility signal, the effort needed to serve the intent, and whether you have direct evidence to add. A high-impression term about an unsupported use case can be excluded. A smaller cluster tied to a real user problem can justify a section. If a relevant URL already serves the intent and needs more depth, use the <a href="/guides/striking-distance-keywords-google-search-console/">striking-distance workflow</a> to evaluate the refresh.</p>
+
+<figure class="article-figure"><img src="/assets/strikingrank/preflight.png" alt="StrikingRank topic preflight showing a STOP result" width="1280" height="720" loading="lazy"><figcaption>Example StrikingRank preflight output from fixture data. Review the flagged overlap before drafting.</figcaption></figure>
+
+<h2>Common mistakes</h2>
 <ul>
-  <li><strong>Cannibalization:</strong> does another URL already receive impressions for the topic?</li>
-  <li><strong>Intent:</strong> does the query want a quick answer, a tutorial, a comparison or a tool?</li>
-  <li><strong>Evidence:</strong> can you add original examples, data or screenshots instead of repeating what already ranks?</li>
-  <li><strong>Internal links:</strong> which existing pages should link to the new section or page?</li>
+  <li><strong>Writing one page per wording variant.</strong> Combine queries when the same answer would satisfy them.</li>
+  <li><strong>Reading impressions as total search volume.</strong> Impressions reflect your site's recorded appearances in the selected scope. Topics you have never appeared for are outside this workflow.</li>
+  <li><strong>Assuming that multiple URLs require a merge.</strong> Review the page purpose and visibility across periods. If they serve distinct needs, preserve those roles.</li>
+  <li><strong>Letting an agent fill missing evidence.</strong> Give it the observed rows and real URL inventory. Ask it to flag uncertain matches for human review.</li>
 </ul>
 
-<div class="callout"><b>Guardrail:</b> never let an AI agent invent a URL or search volume. Give it the query rows and let it cluster them, then verify the live SERP yourself.</div>
-<p>Content gaps from Search Console are leads, not orders. Validate demand and intent, fix existing pages first when possible, and publish new URLs only when the topic is genuinely distinct.</p>
+<h2>Quick checklist</h2>
+<ul class="checklist">
+  <li>Use complete data and remove out-of-scope searches.</li>
+  <li>Group queries by the task the reader wants to complete.</li>
+  <li>Verify the URLs in Search Console and check the content inventory.</li>
+  <li>Decide on a section, refresh, distinct page, or no change.</li>
+  <li>Record the evidence and what the writer will add.</li>
+</ul>
+
+<h2>FAQ</h2>
+<div class="faq">
+  <details><summary>Can Search Console find topics I never appear for?</summary><p>Use it for topics adjacent to existing visibility. Look to customer questions or other research when there are no visible query rows.</p></details>
+  <details><summary>How many impressions make a gap worth pursuing?</summary><p>Set a threshold that fits your site and date range. Treat impressions as one signal alongside audience fit, intent, and the effort to deliver a useful answer.</p></details>
+</div>
 
         <div class="cta-box">
           <div>
@@ -142,7 +164,7 @@
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

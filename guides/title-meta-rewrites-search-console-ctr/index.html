@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,65 +89,51 @@
         <p class="dek">Use Search Console impressions, position and CTR to find snippet opportunities, write honest title and meta variants, and measure changes over 28 days.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>6 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/title-meta-rewrites-search-console-ctr.png" alt="Title and meta description editing informed by Search Console CTR" width="1200" height="630"></figure>
       <div class="article-body">
-        
-<p>A page can have all the content it needs and still earn fewer clicks than it deserves because the title and meta description do not match what the searcher wants. Search Console helps you find those pages and measure whether a rewrite worked.</p>
+<p>Start with a page that gets enough impressions to review and already serves the searcher’s intent. Use Google Search Console to see which queries drive its visibility, then check whether the title and description convey what the page offers. Measure the same page and query after publication to see whether the pattern changes.</p>
 
-<h2>Find snippet candidates</h2>
-<p>In <strong>Performance → Pages</strong> for a 28–90 day window, look for:</p>
-<ul>
-  <li>high impressions relative to other pages;</li>
-  <li>average position in the range where clicks are still realistic (roughly 4–20);</li>
-  <li>CTR noticeably lower than other pages at a similar position.</li>
-</ul>
-<p>You can do the same in the Queries tab. Treat CTR benchmarks as rough guides — SERP features, brand demand and query intent change what “normal” looks like.</p>
+<figure class="article-figure"><img src="/assets/guides/title-meta-rewrites-search-console-ctr-steps.svg" alt="Find low-CTR candidates, check search intent, rewrite the snippet fields and compare results." width="1200" height="360" loading="lazy"><figcaption>Find low-CTR candidates, check search intent, rewrite the snippet fields and compare results.</figcaption></figure>
 
-<h2>Diagnose before editing</h2>
-<p>Search for the query in an incognito window and compare your snippet with the competition. Ask:</p>
-<ul>
-  <li>Does my title contain the phrase people actually search for?</li>
-  <li>Is the promise specific, or generic marketing language?</li>
-  <li>Does the snippet look cut off or repetitive?</li>
-  <li>Is there an AI Overview, ads, a featured snippet or a rich result changing click behavior?</li>
-  <li>Does the page actually deliver what the title implies?</li>
-</ul>
+<h2>1. Find a candidate with a meaningful baseline</h2>
+<p>Open the Performance report, select Web search and use a recent range with enough finalized data. A 28-day window is a practical starting point. Expand it for quiet pages and record the filters you used. In Pages, shortlist URLs with meaningful impressions and relatively weak CTR. The <a href="/guides/search-console-low-ctr-pages/">low-CTR pages guide</a> walks through the initial triage.</p>
+<p>CTR is clicks divided by impressions. Average position summarizes the impressions included in the report, so two pages with similar averages can have very different mixes of queries, devices and countries. For a rough comparison, use a similar group of non-brand queries at comparable positions on the same device. Treat any CTR curve or missed-click calculation as a prioritization heuristic. A small row can look dramatic when only one click moves.</p>
+<figure class="article-figure"><img src="/assets/strikingrank/gsc.png" alt="Google Search Console Performance view showing search metrics" width="1280" height="720" loading="lazy"><figcaption>Use the Search Console Performance report to establish a baseline before inspecting individual pages and queries.</figcaption></figure>
 
-<h2>Write the title</h2>
-<ul>
-  <li>Aim for roughly 50–60 characters so it is not truncated on desktop.</li>
-  <li>Put the main query phrase near the start.</li>
-  <li>Add one truthful differentiator: a number of steps, the audience, a year or a concrete outcome.</li>
-  <li>Avoid all caps, vague curiosity gaps and unsupported superlatives.</li>
-</ul>
+<h2>2. Check the query and the result that appears</h2>
+<p>Filter the report to the exact page and open Queries. Identify the largest relevant queries and note whether a branded term, a broad question or a specific task explains most of the impressions. Use these steps to <a href="/guides/search-intent-google-search-console-queries/">match the page to search intent</a> if the queries point in different directions.</p>
+<p>Run a representative search and record the query, date and device. Check the title and snippet Google actually shows. Review whether ads, direct answers or other search features affect the context in which the result appears. Search results vary, so treat this check as a snapshot. Compare the snippet with the current title tag, meta description and visible heading. The edit may belong in the page’s opening copy if the displayed text comes from a weak or outdated passage.</p>
 
-<h2>Write the meta description</h2>
-<ul>
-  <li>Aim for roughly 140–155 characters.</li>
-  <li>Summarize the specific answer the page gives, using natural language from the query.</li>
-  <li>Mention one concrete detail (a step, a comparison or a use case).</li>
-  <li>Skip “click here” and fake urgency.</li>
-</ul>
+<h2>3. Write a title and description the page can deliver</h2>
+<p>Use the title to identify the subject and the task. Put words that distinguish the result early, especially if the site name appears at the end. Keep it concise enough to scan and align it with the visible heading. Forced query repetition and promises such as “instant” or “complete” require scrutiny. Use a date only when it helps the reader understand the scope and you can keep it accurate.</p>
+<p>Write a unique meta description that describes the answer, method or deliverable. A tangible detail such as a worked example helps a reader decide when the page actually contains it. Put that detail early. Display length varies, and Google can generate a different snippet for a particular query. After editing, inspect the rendered markup to verify that the CMS published both fields on the intended URL.</p>
 
-<h2>Example: honest rewrite</h2>
+<h2>Example: A tutorial for counting inventory from photos</h2>
+<p>In this hypothetical example, page-filtered queries include “how to count inventory from photos.” The page shows how to take a shelf photo and review the resulting tally. It also explains what to do when objects overlap. The original metadata gives readers little reason to expect those instructions.</p>
 <table>
-  <tr><th>Before</th><th>After</th></tr>
-  <tr><td>Object Counting Software — Our Blog</td><td>AI Object Counting App: How to Count Anything in Seconds</td></tr>
-  <tr><td>Read our latest post about counting objects.</td><td>Use your phone camera to count inventory, shelves or event items. See the exact steps, accuracy tips and CSV export.</td></tr>
+<thead><tr><th scope="col">Field</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+<tbody>
+<tr><th scope="row">Title</th><td>Object Counting Software | Blog</td><td>How to Count Inventory From Shelf Photos</td></tr>
+<tr><th scope="row">Description</th><td>Read our latest post about counting objects.</td><td>Take a usable shelf photo, review the tally and check overlapping items before recording your inventory count.</td></tr>
+</tbody>
 </table>
-<p>The “after” version is only valid if the page really explains the steps and export. If it does not, update the page first or keep the title modest.</p>
+<p>If the tutorial lacks a step for overlapping items, add the instruction after reviewing the method or remove that promise from the description. Treat the title and description as a single editorial change if you publish them together.</p>
 
-<h2>Measure the change</h2>
-<p>Note the URL, dates and old title/meta. After the edit, wait for 28 finalized days and compare last 28 days vs the previous 28 days in Search Console. Check CTR and position — sometimes a clearer title changes which query you rank for, which can move impressions too.</p>
+<h2>4. Measure the rewrite</h2>
+<p>Save the old and new wording, publication date, URL and baseline filters. For a focused test, log any other changes to the page. Allow time for Google to process the updated content and for performance data to settle. Compare equal-length finalized ranges, such as 28 days on each side, using the <a href="/guides/compare-search-console-date-ranges/">Search Console date comparison workflow</a>.</p>
+<p>Review clicks, impressions, CTR and average position for the page and its main query. If overall CTR rises while the main query’s CTR stays flat, inspect whether the page gained visibility for a different set of searches. If position moved materially, include that in the readout. A before-and-after comparison can support a decision to keep or revisit the edit. It cannot establish how much of the movement the rewrite caused.</p>
 
-<h2>When a rewrite is not the answer</h2>
-<ul>
-  <li>Position 1–3 with low CTR can be normal for navigational or brand queries.</li>
-  <li>AI Overviews and featured snippets may answer the question without a click.</li>
-  <li>If the page content is weak, a better title just produces a faster bounce.</li>
-</ul>
+<h2>Common mistakes</h2>
+<ul><li><strong>Applying a universal CTR target.</strong> Compare similar query and device groups and inspect the actual result layout.</li><li><strong>Editing a page with the wrong intent.</strong> If people need instructions and the page is a sales overview, improve coverage or review which page should serve the task.</li><li><strong>Calling the result after a few days.</strong> Wait for finalized data and check whether the changed text has appeared for the query you reviewed.</li></ul>
 
-<div class="callout"><b>Estimate, don’t promise:</b> impressions × the gap between actual CTR and an expected CTR at that position gives a rough missed-clicks estimate. Use it to rank opportunities, never as a forecast.</div>
-<p>Pair title/meta rewrites with the content refresh checklist and an internal-link pass so the page deserves the click once it gets it.</p>
+<h2>Quick checklist</h2>
+<ul class="checklist"><li>Save a finalized baseline and record the report filters.</li><li>Confirm the page’s important queries and inspect a representative result.</li><li>Write and verify metadata that reflects the page’s actual content.</li><li>Compare equal windows and report changes in position and query mix.</li></ul>
+
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Why does Google show a different title or description?</summary><p>Google can choose a title link or snippet using other signals and page text. Check what appears for the query you care about and make the title, heading and opening copy consistent.</p></details>
+<details><summary>Should I change the title and description together?</summary><p>Do both if the fields jointly misrepresent the page. Change one at a time if you want a clearer record of individual edits and have enough data to review each one.</p></details>
+</div>
 
         <div class="cta-box">
           <div>
@@ -155,7 +141,7 @@
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

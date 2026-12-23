@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,49 +89,51 @@
         <p class="dek">Find decaying or underperforming posts in Search Console, decide what to update and measure a content refresh over the following 28 days.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>6 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/update-old-blog-posts-seo-refresh.png" alt="Refreshing an existing blog post using Search Console performance data" width="1200" height="630"></figure>
       <div class="article-body">
-        
-<p>Not every post needs to be new. Refreshing an old URL that already has impressions, links or age can outperform publishing another article — and Search Console tells you which old posts are worth the time.</p>
+<p>Refresh an old blog post when it still serves a useful search intent and you can identify a concrete improvement. Search Console helps you find pages worth investigating. Read the page, verify its facts and check which queries changed before deciding how much to edit.</p>
 
-<h2>Find posts to refresh</h2>
-<ol>
-  <li>Export 3–6 months of Pages data.</li>
-  <li>Filter to pages with impressions and positions between 4 and 30.</li>
-  <li>Flag pages with high impressions but weak CTR, or positions slipping in a comparison of two equal windows.</li>
-  <li>Prioritize pages tied to your product or services over pure top-of-funnel topics.</li>
-</ol>
-<p>Check the publication or last-updated date too. A post that answers a 2022 tool landscape or an outdated price is a strong refresh candidate.</p>
+<figure class="article-figure"><img src="/assets/guides/update-old-blog-posts-seo-refresh-steps.svg" alt="Find declining posts, diagnose the change, publish targeted edits and review the results." width="1200" height="360" loading="lazy"><figcaption>Find declining posts, diagnose the change, publish targeted edits and review the results.</figcaption></figure>
 
-<h2>What to update</h2>
-<ul>
-  <li><strong>Answer-first opening:</strong> answer the main query in the first two sentences, then add a short TL;DR if the topic is complex.</li>
-  <li><strong>Missing subtopics:</strong> add H2 sections for real queries in your GSC data that the page does not cover.</li>
-  <li><strong>Outdated facts:</strong> update pricing, screenshots, dates, features and links; remove claims you cannot verify.</li>
-  <li><strong>Internal links:</strong> add 4–8 links to real relevant URLs using natural anchors from the target page’s ranking queries.</li>
-  <li><strong>Title and meta:</strong> if CTR is weak, rewrite using the CTR playbook and keep the title consistent with the content.</li>
-  <li><strong>Format:</strong> add steps, comparison table or FAQ if the current top results use that format.</li>
-</ul>
+<h2>1. Find a decline worth investigating</h2>
+<p>Review several months of Performance data to see whether the change is sustained. Compare two equal-length finalized windows with matching search type, device and country filters. Use the <a href="/guides/compare-search-console-date-ranges/">date range comparison walkthrough</a> to set a reproducible baseline. For seasonal posts, add an equivalent period from the prior year if you have it. A holiday buying guide can lose clicks when demand falls even if it still serves the same audience.</p>
+<p>In the Pages table, sort by click loss and prioritize posts important to the people you serve. Save each URL and both windows’ metrics. Include pages that still get relevant impressions but have an obvious content gap, such as a tutorial that ends before completing the task. Average positions around 4–30 can be a useful starting filter for opportunity reviews. Use the position range loosely so it does not hide an important loss.</p>
+<figure class="article-figure"><img src="/assets/strikingrank/gsc.png" alt="Google Search Console Performance report with clicks, impressions, CTR and average position" width="1280" height="720" loading="lazy"><figcaption>Use the Performance report to check whether a decline comes from reach, click-through rate or both.</figcaption></figure>
 
-<h2>What not to change casually</h2>
-<ul>
-  <li><strong>Keep the URL</strong> unless you have a strong reason to change it. If you must change it, implement a 301 redirect and update internal links.</li>
-  <li><strong>Don’t delete ranking passages</strong> without understanding what earned their relevance. Improve around them.</li>
-  <li><strong>Don’t stuff every keyword from the file</strong> into the page; use the ones that match the intent.</li>
-  <li><strong>Don’t mass-rewrite 50 posts</strong> in one day — you will not know what caused any change.</li>
-</ul>
+<h2>2. Diagnose the change at query level</h2>
+<p>Filter Performance to the exact URL and review Queries. Separate the main task from secondary and branded searches. Record which visible queries account for the loss. If you work from separate Queries and Pages exports, return to Search Console or obtain combined rows before making claims about individual queries and URLs.</p>
+<table>
+<thead><tr><th scope="col">What you see</th><th scope="col">What to check next</th></tr></thead>
+<tbody>
+<tr><td>Impressions decline on relevant queries while position is broadly steady</td><td>Check seasonal demand and whether the decline affects similar posts before expanding the article.</td></tr>
+<tr><td>Position declines on the post’s core task</td><td>Review whether the steps still work and whether a different URL on your site now addresses the same intent.</td></tr>
+<tr><td>Impressions hold up but CTR falls</td><td>Inspect the current result and the title’s promise. See the <a href="/guides/title-meta-rewrites-search-console-ctr/">title and meta rewrite workflow</a> for a focused test.</td></tr>
+</tbody>
+</table>
+<p>If an important URL disappears from the report or the loss begins after a migration, verify the live URL, redirects and indexing status before editing the copy. A technical issue has a different owner and review plan from an outdated tutorial.</p>
 
-<h2>Refresh log</h2>
-<p>Keep a simple record per page: URL, target query, previous metrics, change date, what changed and the measurement date 28 days later. Sample row:</p>
-<pre><code>URL: /blog/count-objects-in-photos
-Query: how to count objects in photos (pos 13.5, 4,900 impr, CTR 0.4%)
-Changed: added step-by-step section + 3 internal links + new title/meta
-Measure: 2027-01-20 vs previous 28-day window</code></pre>
+<h2>3. Scope the refresh around the reader’s task</h2>
+<p>Keep the existing URL where it still represents the topic. Preserve accurate passages that answer established questions. Rewrite the opening if it hides the answer, and add steps or examples when they close a specific gap. Re-run instructions and replace obsolete screenshots. Verify any prices, product details or dates before updating them. If the same article would have to serve a genuinely different task, use the <a href="/guides/refresh-or-create-new-article/">refresh versus new article decision guide</a> before widening its scope.</p>
+<p>Check the routes into and out of the post. Replace links that lead to obsolete instructions. Add links at points where readers need a related procedure, and look for existing guides that can send readers back to the refreshed post. If the URL must change, plan the permanent redirect and update references you control. Test the old and new URLs before calling the release complete.</p>
 
-<h2>Request indexing and measure</h2>
-<p>Use URL Inspection to request indexing after meaningful updates. Then wait for search engines to recrawl and collect 28 finalized days before judging results. Compare clicks, impressions, CTR and position for the target query and the page overall.</p>
+<h2>Example: Refreshing a shelf-photo tutorial</h2>
+<p>Suppose an older post explains how to count items from one photo, and its page-filtered queries show interest in counting items across multiple shelf photos. The two questions share a workflow, but the article leaves readers to figure out how to avoid duplicates. Keep the original single-photo walkthrough, then add an overlapping-photo example showing how to mark boundaries and review duplicate items. Update the opening to explain which method applies to one photo and which applies to several. Use screenshots from a procedure you actually ran.</p>
+<p>In the refresh log, record the verified URL, the exact query or query group, both baseline date ranges, the current metrics, the changes that shipped and the follow-up date. For this example, the first follow-up question is whether the multi-photo queries changed in visibility and clicks. The overall page comparison checks whether the original walkthrough still draws relevant traffic.</p>
 
-<div class="callout"><b>Set a reminder:</b> put the follow-up date in your calendar now. Most SEO changes are misjudged because nobody looks again after week one.</div>
-<p>StrikingRank’s analyzer and refresh playbook can generate a prioritized list of refresh candidates from your Search Console export, with the evidence and suggested internal links beside each one.</p>
+<h2>4. Publish, verify and measure</h2>
+<p>Open the published page and check the heading, screenshots, links and any changed metadata. Use URL Inspection to check indexing status and request indexing if appropriate. Build in time for recrawling and reporting lag. Review a comparable period, such as 28 finalized days after the update has had time to be processed. Note other site releases and changes in demand when explaining the results.</p>
+
+<h2>Common mistakes</h2>
+<ul><li><strong>Refreshing based on age alone.</strong> Identify a reader problem or an outdated claim first.</li><li><strong>Expanding for every query in the export.</strong> Add only material that helps complete the existing task.</li><li><strong>Publishing a large batch without an edit log.</strong> Record the date and scope of each change so the follow-up has useful context.</li></ul>
+
+<h2>Quick checklist</h2>
+<ul class="checklist"><li>Save like-for-like baseline windows.</li><li>Verify the queries for the exact URL and check indexing if the drop is abrupt.</li><li>Run the revised instructions and test links and screenshots.</li><li>Record what shipped and schedule the follow-up.</li></ul>
+
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Should I update the visible publication date?</summary><p>Use a clear updated date when readers need to know when substantial revisions were made. Keep the original publication date if your template displays both.</p></details>
+<details><summary>What if clicks fall after the refresh?</summary><p>Check whether the decline is concentrated in the original core queries. Review demand, position, indexing and the passages you changed before deciding whether to restore or revise anything.</p></details>
+</div>
 
         <div class="cta-box">
           <div>
@@ -139,7 +141,7 @@ Measure: 2027-01-20 vs previous 28-day window</code></pre>
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

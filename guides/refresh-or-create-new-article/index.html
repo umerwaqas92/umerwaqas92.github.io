@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,18 +89,21 @@
         <p class="dek">A simple decision framework using Search Console data to choose between refreshing an existing page, consolidating two pages or creating a new article.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>6 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/refresh-or-create-new-article.png" alt="Editorial decision between refreshing an existing article and creating a new page" width="1200" height="630"></figure>
       <div class="article-body">
         
 <p>Every content idea comes with a fork: improve a page you already have, or publish a new URL. Search Console data can make that decision much less subjective.</p>
+
+<figure class="article-figure"><img src="/assets/guides/refresh-or-create-new-article-steps.svg" alt="Check existing coverage, compare search intent, and decide whether to refresh, merge or create" width="1200" height="360" loading="lazy"><figcaption>Start with the reader’s task and the URLs that already serve it.</figcaption></figure>
 
 <h2>Start with the existing page evidence</h2>
 <p>Look up the topic’s main queries and the pages that already appear for them in Search Console. Then use this decision matrix:</p>
 <table>
   <tr><th>Situation</th><th>Best move</th><th>Why</th></tr>
-  <tr><td>An existing URL ranks in positions 1–20 for the topic’s main query</td><td><strong>Refresh it</strong></td><td>Google already trusts the URL; a new page would compete with it</td></tr>
-  <tr><td>An existing page has high impressions but low CTR</td><td><strong>Refresh title/meta + add answer-first block</strong></td><td>The page is visible but the snippet or content is not earning the click</td></tr>
-  <tr><td>Existing page ranks 21–40 and is thin or outdated</td><td><strong>Expand or rebuild it</strong></td><td>Faster than building a new page from zero if the URL is relevant</td></tr>
-  <tr><td>Two URLs compete for the same query</td><td><strong>Consolidate</strong></td><td>One stronger page beats two split pages</td></tr>
+  <tr><td>An existing URL appears for the main query and serves the same intent</td><td><strong>Refresh it</strong></td><td>The existing URL already addresses the task and can be improved</td></tr>
+  <tr><td>An existing page has high impressions but low CTR</td><td><strong>Refresh title/meta + add answer-first block</strong></td><td>Review the snippet and opening after checking position, device and query mix</td></tr>
+  <tr><td>A relevant page has limited visibility and outdated or incomplete content</td><td><strong>Expand or rebuild it</strong></td><td>The current URL gives readers a relevant starting point</td></tr>
+  <tr><td>Two URLs serve the same intent and substantially duplicate each other</td><td><strong>Consolidate</strong></td><td>Combining unique material gives readers one place to complete the task</td></tr>
   <tr><td>No relevant page in GSC data and live SERP shows a distinct intent</td><td><strong>Create a new article</strong></td><td>You are adding coverage rather than duplicating it</td></tr>
   <tr><td>Data is missing or the topic is vague</td><td><strong>Ask for data</strong></td><td>You cannot make this decision blind</td></tr>
 </table>
@@ -110,7 +113,7 @@
   <li>Write the proposed topic or query.</li>
   <li>Check your Pages export for slugs and titles that overlap with the topic tokens.</li>
   <li>Check query-page rows (or Search Console with a query filter) to see which URLs actually rank for the topic.</li>
-  <li>Inspect the live top 5–10 results to confirm the expected format and intent.</li>
+  <li>Inspect representative live results for the target market and note which formats and reader tasks recur. Use the <a href="/guides/search-intent-google-search-console-queries/">Search Console intent guide</a> if the query could mean several things.</li>
   <li>If the verdict is STOP, recommend a concrete refresh of the named URL instead of a new article.</li>
 </ol>
 
@@ -119,7 +122,7 @@
   <li>Add or rewrite the opening answer so the relevant query is answered in the first two sentences.</li>
   <li>Add missing H2 sections from queries already in your GSC data.</li>
   <li>Fix outdated examples, facts, screenshots and internal links.</li>
-  <li>Rewrite the title and meta description if CTR is weak relative to position.</li>
+  <li>Review whether the title and meta description accurately set expectations. Use CTR relative to comparable positions as a heuristic and inspect the live result before rewriting.</li>
   <li>Add internal links from related pages to the refreshed URL with natural anchors.</li>
 </ul>
 <p>A refresh does not need to keep every old sentence. Keep what already works — pages that rank often contain passages that earned relevance — and expand or update around them.</p>
@@ -128,10 +131,35 @@
 <p>Create a new URL only when the topic is genuinely distinct from existing pages: different intent, different audience, or a new format that does not fit an existing page. Even then, plan internal links to it from related pages so it is not orphaned.</p>
 
 <h2>After publishing or updating</h2>
-<p>Record the date and what changed, then wait for a full 28-day window in Search Console. Compare clicks, impressions, CTR and position against the previous equal-length window. If position drops or the page still underperforms, investigate intent and content before changing the title again.</p>
+<p>Record the date and what changed, then collect a completed post-change window in Search Console, such as 28 days for a page with regular impressions. Compare clicks, impressions, CTR and position against the previous equal-length window. If position drops or the page still underperforms, investigate intent and content before changing the title again.</p>
 
 <div class="callout"><b>Default rule for AI agents:</b> search first, write second. If the preflight verdict is STOP, the agent should not create a new URL — it should propose a refresh with the existing URL and its GSC metrics.</div>
-<p>Refresh-first is not laziness. It protects the pages you already earned visibility for and helps new content target genuinely uncovered topics.</p>
+
+<h2>Example: should a CSV export tutorial get its own page?</h2>
+<p>Imagine proposing an article called “How to export Search Console queries to CSV.” Your inventory already includes a manual export guide, and a query-filtered Pages check shows that guide appearing for the proposed phrase. On review, the guide explains exporting Pages but never tells readers how to select an exact query and see its URLs. Add that sequence and a screenshot to the existing article, then revise the opening to explain what the two export tables contain. Keep the parts readers still need, such as how to select the property and date range.</p>
+<figure class="article-figure"><img src="/assets/strikingrank/preflight.png" alt="StrikingRank topic preflight showing a STOP verdict" loading="lazy" width="1280" height="720"><figcaption>StrikingRank example output from fixture data showing a STOP verdict for a topic that needs an existing-page review.</figcaption></figure>
+<p>Now consider “automate a monthly Search Console API export.” If the live results suggest that readers expect a scheduled job, and your inventory has no page that covers authorization, grouping and recurring extraction, write a separate guide. Someone downloading a one-off file and someone maintaining a monthly job need different instructions. Link the guides at the point where the reader chooses between manual and automated export.</p>
+<p>When two existing guides already cover the same job, compare their query-page data and identify the useful passages in each. Pick a destination readers can use for the full task and move the unique material there. Plan equivalent redirects and update links if you retire a page. The <a href="/guides/keyword-cannibalization-search-console/">cannibalization check</a> walks through the evidence to gather first.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Treating missing Search Console rows as an inventory.</strong> A page can exist even when it has little visibility or falls outside the selected property or report filters. Check your CMS or URL inventory too.</li>
+  <li><strong>Using position as the decision threshold.</strong> A visible page may cover a different intent. A relevant page with weak visibility can still be the best URL to improve.</li>
+  <li><strong>Changing several unrelated things at once.</strong> Record which sections, titles or links changed so you can interpret the next comparison alongside seasonality and other site edits.</li>
+</ul>
+
+<h2>Quick checklist</h2>
+<ul class="checklist">
+  <li>Write the specific task the reader wants to complete.</li>
+  <li>Check the URL inventory and verify likely matches with query-page evidence.</li>
+  <li>Inspect live results and document the refresh, merge or new-page decision.</li>
+  <li>Record the baseline period, planned links and review date.</li>
+</ul>
+
+<h2>FAQ</h2><div class="faq">
+  <details><summary>What if the new keyword has no impressions?</summary><p>Check the site inventory and related queries, then inspect live results. Missing impressions alone tell you little about whether the task belongs on an existing page.</p></details>
+  <details><summary>Should I change the URL during a refresh?</summary><p>Keep a suitable URL when updating the same article. If consolidation requires retiring a URL, redirect it to the equivalent destination and update links that point to it.</p></details>
+</div>
 
         <div class="cta-box">
           <div>
@@ -139,7 +167,7 @@
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

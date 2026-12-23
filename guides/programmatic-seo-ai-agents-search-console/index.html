@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,9 +89,12 @@
         <p class="dek">How to use an AI agent for programmatic SEO without thin pages: validate patterns in GSC, use real data, review pages and monitor indexation and performance.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>7 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/programmatic-seo-ai-agents-search-console.png" alt="Programmatic SEO workflow combining Search Console evidence, structured data and human editorial review" width="1200" height="630"></figure>
       <div class="article-body">
         
 <p>Programmatic SEO means creating pages at scale from a structured dataset — for example “[service] in [city]”, “[tool A] vs [tool B]” or “template for [use case]”. AI agents can help research, draft and QA these pages, but scale magnifies mistakes. Search Console is the feedback loop that tells you whether the pattern is working.</p>
+
+<figure class="article-figure"><img src="/assets/guides/programmatic-seo-ai-agents-search-console-steps.svg" alt="Validate a query pattern, check existing coverage, review a pilot and monitor its performance" width="1200" height="360" loading="lazy"><figcaption>Validate the dataset and review a small pilot before expanding a page pattern.</figcaption></figure>
 
 <h2>Pick a pattern with real demand</h2>
 <p>Start from a dataset and a repeatable page template. Common patterns include:</p>
@@ -108,8 +111,8 @@
 <h2>Check your existing coverage first</h2>
 <ol>
   <li>Export Search Console queries and pages for the last 3–6 months.</li>
-  <li>Look for queries that already fit the pattern — both those you rank for and those with impressions but no dedicated page.</li>
-  <li>Check cannibalization: do not generate a new page when an existing URL already serves the query.</li>
+  <li>Look for queries that already fit the pattern — and shortlist candidate gaps. Verify landing pages with combined query-page rows or by filtering a query and opening Pages. Separate query and page totals cannot establish the mapping.</li>
+  <li>Check existing coverage in your CMS and use the <a href="/guides/keyword-cannibalization-search-console/">query-page overlap workflow</a> before assigning a new URL.</li>
   <li>Examine which current pages have high impressions, weak positions or low CTR.</li>
 </ol>
 <p>An AI agent can cluster queries and map them to candidate patterns, but it must show the query evidence for every proposed page.</p>
@@ -123,7 +126,7 @@
   <li>internal links to relevant parent, sibling and conversion pages using real URLs;</li>
   <li>honest limits: if data is unavailable, don’t fill the gap with invented facts.</li>
 </ul>
-<p>Google’s guidance on AI-generated content is not “never use AI”. It asks for helpful, original content and manual fact-checking of AI-generated material. Thin, duplicated pages are the risk.</p>
+<p>Google’s <a href="https://developers.google.com/search/docs/essentials/spam-policies">spam policies</a> address scaled content created primarily to manipulate rankings and offering little value. Require each page to support a specific task with evidence the reviewer can verify.</p>
 
 <h2>Where AI agents help — and where humans must stay</h2>
 <table>
@@ -135,17 +138,17 @@
 </table>
 
 <h2>Publish in batches and measure</h2>
-<p>Do not publish 500 pages and hope. Launch a small batch covering one branch of the pattern, then wait for a full 28–90 day window. Check in Search Console:</p>
+<p>Launch a small batch covering one branch of the pattern. Check indexing separately from performance, then review a completed measurement window long enough to gather usable data. Check in Search Console:</p>
 <ul>
   <li>Are the new URLs indexed?</li>
   <li>Do they get impressions? At what average position?</li>
-  <li>Is CTR reasonable for their position?</li>
+  <li>How does CTR compare with pages serving similar queries under comparable position and device mixes? Treat the comparison as a heuristic.</li>
   <li>Are they competing with existing pages for the same queries?</li>
   <li>Are any pages getting impressions but zero clicks, or no impressions at all?</li>
 </ul>
 <p>Use that feedback to improve the template or drop weak branches before scaling further.</p>
 
-<h2>Common programmatic pitfalls</h2>
+<h2>Common mistakes</h2>
 <ul>
   <li><strong>Thin pages:</strong> same copy with only the city or tool name swapped.</li>
   <li><strong>Fake facts:</strong> invented prices, reviews or local details.</li>
@@ -157,13 +160,32 @@
 <div class="callout"><b>Search Console-first rule:</b> every page in a programmatic batch should map to a real query cluster or a clearly validated SERP pattern. If you cannot explain which query the page serves, do not publish it.</div>
 <p>StrikingRank’s analyzer can help validate a batch’s topic coverage, striking-distance pages and internal links from your own GSC export before you scale.</p>
 
+<h2>Example: templates for different inventory tasks</h2>
+<p>Imagine a site that publishes downloadable inventory spreadsheets. Its Search Console queries suggest recurring interest in stock counts, equipment checkout and low-stock alerts. Check which pages already appear for those phrases and whether they support the requested task. A generic inventory guide might already have a usable stock-count template. Improve its instructions if the asset is already there. An equipment checkout page could justify a separate URL if the dataset includes a real workbook with assignee, checkout date and return status fields, along with a tested example of how to use them. Put a low-stock alert candidate on hold if no downloadable asset supports alerts.</p>
+<figure class="article-figure"><img src="/assets/strikingrank/report.png" alt="StrikingRank Search Console report with tables for reviewing search opportunities" loading="lazy" width="1280" height="720"><figcaption>StrikingRank example output from fixture data showing how opportunities can be reviewed before drafting a batch.</figcaption></figure>
+<p>In the pilot manifest, record the candidate query cluster, any existing URL, the approved destination, the asset and its version, the reviewer, and the evidence behind the decision. Have the agent draft from those fields and flag missing inputs. The <a href="/guides/ai-write-seo-articles-without-invented-urls/">guide to preventing invented facts and URLs</a> shows how to constrain drafting to verified material. Review the rendered page and download the workbook as a reader would. Test the example, confirm that linked destinations exist, and check whether someone can find the page through a relevant parent guide.</p>
+<p>Agree on what would pause expansion. If drafts regularly fail because the source dataset lacks required fields, fix the dataset or remove that branch from the pilot. If published pages are indexed but rarely appear for their intended queries, check the sample size, accumulated reporting lag and live result formats. Compare existing pages for the same query group before attributing a change to the pilot. Keep a record of pages approved, held or revised so reviewers can reproduce the decision.</p>
+
+<h2>Quick checklist</h2>
+<ul class="checklist">
+  <li>Map each candidate to a distinct reader task and a verified asset or dataset record.</li>
+  <li>Check existing coverage with a URL inventory and query-page evidence.</li>
+  <li>Require a human to verify facts, links and rendered pilot pages before publication.</li>
+  <li>Track indexing and performance separately and review the pilot before expanding.</li>
+</ul>
+
+<h2>FAQ</h2><div class="faq">
+  <details><summary>Does every candidate need existing impressions?</summary><p>A new topic may have no reported impressions. Record other evidence, such as a live results review and a useful verified asset, and mark the candidate as untested in your property.</p></details>
+  <details><summary>Can the agent publish the batch on its own?</summary><p>Use the agent to prepare briefs, drafts and QA findings. Have a reviewer approve individual pages and the batch release, especially where the template uses changing factual data.</p></details>
+</div>
+
         <div class="cta-box">
           <div>
             <h3>Run this workflow with your own Search Console data</h3>
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

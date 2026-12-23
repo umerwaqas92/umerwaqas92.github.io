@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,15 +89,18 @@
         <p class="dek">Use Search Console query wording, page data and live SERP checks to classify intent and choose the right article format before writing.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>5 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/search-intent-google-search-console-queries.png" alt="Search intent analysis using Google Search Console query wording and landing pages" width="1200" height="630"></figure>
       <div class="article-body">
         
 <p>Search Console tells you what people search for and where you appear. It does not tell you what kind of page currently satisfies them. Matching intent means using the data as one input and verifying the live SERP as another.</p>
+
+<figure class="article-figure"><img src="/assets/guides/search-intent-google-search-console-queries-steps.svg" alt="Group queries by reader task, verify landing pages and search results, then choose a page format" width="1200" height="360" loading="lazy"><figcaption>Use observed queries to form a hypothesis and live results to test it.</figcaption></figure>
 
 <h2>1. Read intent signals in the query text</h2>
 <table>
   <tr><th>Query pattern</th><th>Likely primary intent</th><th>Matching page format</th></tr>
   <tr><td>how to, how do I, steps, tutorial, guide</td><td>How-to / informational</td><td>Numbered steps early, prerequisites, screenshots, FAQ</td></tr>
-  <tr><td>best, top, tools, alternatives, examples</td><td>Listicle / evaluation</td><td>Name every option early, honest drawbacks, image placeholders</td></tr>
+  <tr><td>best, top, tools, alternatives, examples</td><td>Listicle / evaluation</td><td>Lead with the options and explain selection criteria and drawbacks</td></tr>
   <tr><td>X vs Y, comparison, difference, which</td><td>Comparison</td><td>Verdict early, criteria table, pick-X-if guidance</td></tr>
   <tr><td>for [industry/team], use cases</td><td>Use-case / commercial investigation</td><td>Problem → workflow → evidence → product fit</td></tr>
   <tr><td>what is, meaning, definition</td><td>Definition</td><td>Direct answer first, short examples, related questions</td></tr>
@@ -106,10 +109,10 @@
 <p>These are heuristics. A query can have modifiers that change intent — “best free” is different from “best for enterprise”. Use the actual queries from your GSC data and group them by wording.</p>
 
 <h2>2. Check which page already gets impressions</h2>
-<p>If GSC shows a product page ranking for a “how to” query, there is an intent mismatch. Usually the better fix is to create or improve a tutorial page and link to the product — not to force a product page into a tutorial by stuffing headings.</p>
+<p>In Performance, choose a completed window and select a representative query, then open Pages. To work in the opposite direction, filter by a candidate page and inspect its Queries tab. Preserve the active property and filters with your notes. The <a href="/guides/search-console-queries-vs-pages-report/">guide to Queries and Pages</a> explains the two views. Separate unfiltered exports cannot tell you which result served a particular query.</p><p>A product page appearing for a “how to” query gives you a candidate to inspect. Read the page to see whether someone could complete the task there. If the product page handles a distinct purchase decision and an existing tutorial can answer the procedural question, improve the tutorial and link the two where the connection helps.</p>
 
 <h2>3. Verify the live SERP</h2>
-<p>GSC does not show the SERP layout. Search the primary query in an incognito window using the target country and language, then record:</p>
+<p>GSC does not show the SERP layout. Search the primary query in the target country and language where possible. Record the date and device because results can vary. Capture:</p>
 <ul>
   <li>the dominant page type among the top 5–10 results;</li>
   <li>whether AI Overviews, People Also Ask, videos, shopping or local packs appear;</li>
@@ -121,9 +124,9 @@
 <p>Use queries from your data as H2s and FAQs when they match the article’s intent. For example, if your report shows “how to count objects in photos” and “count items in image” with impressions, those phrases can become sections or FAQ questions naturally — without keyword stuffing.</p>
 
 <h2>5. Match the opening answer</h2>
-<p>Every article should answer its main query in the first 100 words. For a how-to, that means a short summary of the steps; for a comparison, the verdict; for a list, a quick list of the items. Then the rest of the article provides the detail.</p>
+<p>Put the answer or next action near the opening, where a reader can find it quickly. For a how-to, that means a short summary of the steps; for a comparison, the verdict; for a list, a quick list of the items. Then the rest of the article provides the detail.</p>
 
-<h2>Common intent mistakes</h2>
+<h2>Common mistakes</h2>
 <ul>
   <li><strong>Writing a 2,000-word listicle</strong> for a query whose top results are short definitions.</li>
   <li><strong>Hiding the answer</strong> behind three paragraphs of background.</li>
@@ -132,7 +135,28 @@
 </ul>
 
 <div class="callout"><b>Evidence rule:</b> label anything you observe in the live SERP as a manual check. It is not in the CSV. If you did not check the SERP, say so instead of inventing what ranks.</div>
-<p>Match intent first, then write. An article that is well-structured and factually accurate can still fail if it is the wrong format for the query.</p>
+
+<h2>Example: “count objects in photos” can mean several jobs</h2>
+<p>Suppose a photo-counting product page receives impressions for “how to count objects in a photo,” “automatic object counter” and “object counter pricing.” Group the first phrase as a likely walkthrough, the second as a possible tool evaluation and the third as a commercial task. Check the landing URLs for each exact phrase and inspect representative live results. If tutorials recur for the first phrase, look for a help article that can show the full process with an actual photo, explain how to confirm the output, and describe when manual correction may be necessary.</p>
+<figure class="article-figure"><img src="/assets/strikingrank/gsc.png" alt="Google Search Console Performance view with report tabs used for intent research" loading="lazy" width="1280" height="720"><figcaption>The Performance report lets you inspect query wording and switch to the Pages view after filtering.</figcaption></figure>
+<p>For “automatic object counter,” record whether the results mainly offer runnable tools, comparisons or instructions. If the results are mixed, decide what action your page can support best. A product page might offer a working example and explain what it can count, while a tutorial can walk through a specific task. Pricing details belong where readers can verify the current terms. Use the <a href="/guides/refresh-or-create-new-article/">refresh-or-create framework</a> before proposing a separate URL for each phrase.</p>
+
+<h2>Put the evidence in the brief</h2>
+<p>Include the primary reader task, representative query wording, confirmed landing pages, and the results you sampled with their dates. Give the writer one sentence describing what someone should be able to do after reading. For a tutorial, list the inputs, steps and common failure cases. For a comparison, specify decision criteria and the evidence needed for each claim. Ask the reviewer to open the introduction and check whether it delivers on the title before examining secondary headings.</p>
+<p>After publication, compare the intended query group and the target page over comparable completed windows. Check position and device mix before interpreting CTR changes. If impressions shift toward a different task, review the page and the live results again. A handful of observations can help refine a brief, but avoid treating a small or unstable sample as a settled preference.</p>
+
+<h2>Quick checklist</h2>
+<ul class="checklist">
+  <li>Group queries by the task implied by their wording.</li>
+  <li>Verify the pages for representative queries with filters or combined data.</li>
+  <li>Record the result formats, date, market and device for your manual check.</li>
+  <li>Give the writer one primary task and check whether the draft delivers on it.</li>
+</ul>
+
+<h2>FAQ</h2><div class="faq">
+  <details><summary>Can Search Console classify intent for me?</summary><p>It supplies query text and performance data. Use wording to form a hypothesis, then verify it with the landing page and a manual review of live results.</p></details>
+  <details><summary>Can one page serve several queries?</summary><p>Yes. Cover variants together when readers need the same answer or workflow. Consider separate pages when the tasks need different content, formats or actions.</p></details>
+</div>
 
         <div class="cta-box">
           <div>
@@ -140,7 +164,7 @@
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

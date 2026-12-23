@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,47 +89,46 @@
         <p class="dek">Understand GEO and AEO, what Search Console can show about AI search visibility, and how to use query data to build answer-first pages without hype.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>6 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/geo-aeo-search-console-ai-search.png" alt="Finding answer-first content opportunities with Search Console query data" width="1200" height="630"></figure>
       <div class="article-body">
-        
-<p>GEO (generative engine optimization) and AEO (answer engine optimization) describe work aimed at being cited or surfaced in AI answers and other answer-first experiences. The terminology is new; the fundamentals are recognizable: clear answers, credible content, structured pages and real search demand.</p>
+<p>Generative engine optimization (GEO) and answer engine optimization (AEO) describe efforts to make content useful in generated answers and other answer-first experiences. Start with the questions readers already ask. Search Console can help you find those questions and assess visibility in Google Search, while an editorial review tells you where the page needs a clearer or more complete answer.</p>
 
-<h2>What Search Console can and cannot tell you about AI search</h2>
-<ul>
-  <li><strong>What it can show:</strong> when your property has access, Search Console’s generative AI features report and AI-related performance views provide impressions, clicks and page/query context for AI features on Google Search. Verify what is available in your property’s interface.</li>
-  <li><strong>What it may miss:</strong> citations or mentions in ChatGPT, Claude, Gemini, Perplexity or other assistants do not appear in Search Console. You need separate monitoring or manual checks for those surfaces.</li>
-  <li><strong>Query limits:</strong> AI prompts can be long, conversational and anonymized; average position and CTR behave differently from classic blue-link results.</li>
-</ul>
-<p>Treat Search Console as one source of evidence, not a complete picture of every AI surface.</p>
+<figure class="article-figure"><img src="/assets/guides/geo-aeo-search-console-ai-search-steps.svg" alt="Find real questions, verify their landing pages, improve the answer and measure by source." width="1200" height="360" loading="lazy"><figcaption>Find real questions, verify their landing pages, improve the answer and measure by source.</figcaption></figure>
 
-<h2>A practical GEO/AEO workflow</h2>
-<ol>
-  <li><strong>Look at real queries, not invented personas.</strong> In Search Console, filter for long, question-style queries (queries with many words or starting with who/what/when/where/why/how).</li>
-  <li><strong>Find pages with impressions but weak clicks.</strong> If a page is visible for a question but earns few clicks, the answer may be incomplete or poorly formatted for scanning.</li>
-  <li><strong>Check the answer is in the first 100 words.</strong> Give a direct 2–3 sentence answer, then expand with steps, evidence and examples.</li>
-  <li><strong>Use question-style H2s and FAQs</strong> from queries already in your data. Add concise answers underneath each.</li>
-  <li><strong>Strengthen trust signals:</strong> author expertise, real examples, dated updates, sources and clear contact/about pages.</li>
-  <li><strong>Organize with structured data where accurate:</strong> Article, FAQPage (only for visible FAQs), Product and Breadcrumb markup that matches the page content.</li>
-</ol>
+<h2>1. Define what your evidence measures</h2>
+<p>Use your property’s Performance report to record search visibility and clicks. If your property exposes a dedicated view for AI features, record the view name, the included surfaces, the date range and the metrics it defines. Use those definitions when interpreting the results. Keep aggregate Web search metrics under their own label, since a change in that total cannot identify the contribution of a particular answer surface.</p>
+<p>Track off-Google assistant mentions separately if those matter to your project. For a manual check, save the exact prompt, assistant, date and any citation URL you saw. Treat observations as samples because responses can vary across runs and contexts. Keep assisted referral data, if available in your analytics, separate from sampled citations and Search Console clicks.</p>
 
-<h2>Answer-first example</h2>
-<p>Before: “Object counting is a fascinating topic that has evolved significantly…”</p>
-<p>After: “Object counting is the process of detecting and tallying items in an image or video. An AI object counting app automates the tally by detecting each item and returning a count you can review and export.” Then add the detail.</p>
+<h2>2. Find questions with an answer worth improving</h2>
+<p>Start in Queries with visible phrases beginning with “how,” “what,” “why” or “can.” Include compact phrases such as “inventory count from photo” that imply a task. Look for repeated phrasing around the same problem. Group close variants by what the reader needs to do, and use impressions to help decide where to spend review time. Search Console exposes a subset of queries, so the export gives you leads with known coverage.</p>
+<p>Filter to a candidate URL and inspect its Queries tab, or use combined query-page rows. Separate query and page exports cannot establish the connection. Review the <a href="/guides/search-intent-google-search-console-queries/">search intent workflow</a> if the data points to both a quick definition and a step-by-step task. Choose the type of answer that helps the reader complete the task on that page.</p>
+<p>Read the target page and note what is missing. A useful finding identifies the query group, the current passage and the specific edit. Poor CTR alone gives too little diagnostic detail. The result layout, query mix and ranking can all affect it. If the answer requires a substantially different task, review <a href="/guides/refresh-or-create-new-article/">whether to refresh the current page or write a new one</a>.</p>
 
-<h2>Content types that tend to earn citations</h2>
-<ul>
-  <li>definitions with clear boundaries and examples;</li>
-  <li>step-by-step tutorials with screenshots;</li>
-  <li>comparisons with honest tradeoffs;</li>
-  <li>original data, tests or reference tables;</li>
-  <li>concise FAQs that answer one question each.</li>
-</ul>
-<p>This is also just good SEO. Pages that answer real questions clearly are easier for people and search systems to use.</p>
+<h2>3. Make the answer self-contained and verifiable</h2>
+<p>Put the direct answer near the start of the relevant section. Name the subject so the first sentence makes sense when read on its own. Add a condition or limitation where it affects the procedure. Follow with the detail a reader needs to act, such as steps, a comparison table or a screenshot from a test you actually ran. Short question headings can help readers scan a longer guide when they describe distinct tasks.</p>
+<p>Verify the facts behind the wording. For a walkthrough, test the method and record the environment or version when it matters. For a comparison, state the criteria and connect claims to sources or observations. Give visible FAQs answers that stand on their own. Use structured data only where it accurately describes the page and fits the applicable requirements.</p>
+<p>If an agent drafts the change, provide the confirmed query group, target page and evidence. Use the <a href="/guides/ai-write-seo-articles-without-invented-urls/">guide to preventing invented URLs and facts</a> to set boundaries for the draft. Ask the reviewer to open each destination, verify examples and remove unsubstantiated claims.</p>
+<figure class="article-figure"><img src="/assets/strikingrank/guide-preview.png" alt="StrikingRank article prompt guide preview" width="1280" height="720" loading="lazy"><figcaption>Example StrikingRank workflow material from fixture data. Use the prompt to brief an editor, then verify every claim and link.</figcaption></figure>
 
-<h2>Measure carefully</h2>
-<p>Track traditional Search Console metrics alongside any AI-feature report windows you have access to. Compare equal-length finalized windows. Ask whether changes were driven by new content, site changes, seasonality or demand shifts. Do not promise AI citations or rankings — nobody can guarantee how a model will respond.</p>
+<h2>Example: Answering a shelf-photo counting question</h2>
+<p>Suppose the visible query “how to count objects in shelf photos” maps to an inventory tutorial. The page explains how to take a photo but gives no advice for overlapping packages. Add an answer that describes a reproducible method:</p>
+<blockquote><p>Photograph one shelf section at a time and mark each counted item on the image. If packaging hides an item, take a second photo from another angle and reconcile the visible items before recording a total.</p></blockquote>
+<p>Then show one annotated example. Include the condition that prompted a second image and the check you used to avoid double-counting. If you mention an app or an export option, show it only after confirming that it works in the setup you describe. The example should let readers judge whether the procedure fits their own shelves.</p>
 
-<div class="callout"><b>Honest limitation:</b> if your Search Console property does not expose AI-feature data, or if you want to track ChatGPT/Claude mentions, use manual prompt checks and third-party tools. Say clearly what is measured and what is unknown.</div>
-<p>StrikingRank’s data-first workflow fits GEO/AEO because it starts with real queries, answer-first structure and fact safety — then lets Search Console show what actually gets visibility.</p>
+<h2>4. Review the outcome by source</h2>
+<p>Record the URL, question group, edit date and filters before you publish. Compare equal-length finalized windows after allowing time for recrawling and reporting lag. Report Google Search clicks and impressions for the page and relevant visible queries. If you also have feature-level data or manual assistant observations, name the source and dates beside each finding. Keep changes in position and demand in view when explaining any movement. A clearer answer gives readers a more useful page, and citation decisions remain outside the publisher’s control.</p>
+
+<h2>Common mistakes</h2>
+<ul><li><strong>Calling aggregate impressions AI mentions.</strong> Give each metric its source and scope.</li><li><strong>Adding a FAQ for every wording variant.</strong> Give one strong answer for each distinct question.</li><li><strong>Removing caveats to shorten the answer.</strong> Preserve any condition that changes what a reader should do.</li></ul>
+
+<h2>Quick checklist</h2>
+<ul class="checklist"><li>Save the real question and verify the landing page.</li><li>Write a direct answer with a tested example or clear source.</li><li>Review facts, links and any visible markup.</li><li>Record finalized Search Console dates and label other observations separately.</li></ul>
+
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Can I use Search Console for GEO and AEO without a dedicated AI view?</summary><p>Yes. Use ordinary queries and page performance to find questions to answer. Label those results as Google Search performance and preserve the scope of the report you used.</p></details>
+<details><summary>Does adding an FAQ guarantee a citation?</summary><p>No. Use an FAQ when it answers real follow-up questions. Check any citations separately and record the exact surface and prompt where you observed them.</p></details>
+</div>
 
         <div class="cta-box">
           <div>
@@ -137,7 +136,7 @@
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

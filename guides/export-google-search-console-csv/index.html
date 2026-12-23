@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,23 +89,28 @@
         <p class="dek">Step-by-step Google Search Console CSV exports for the Queries and Pages tables, plus the limits of separate exports and how to get query-page rows.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>5 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/export-google-search-console-csv.png" alt="Google Search Console Performance data prepared for CSV export" width="1200" height="630"></figure>
       <div class="article-body">
-        
+
 <p>CSV exports are the easiest way to analyze Search Console data in a spreadsheet or pipe it into an AI agent. The interface is simple, but there are a few details that decide whether your export is actually usable.</p>
+
+<figure class="article-figure"><img src="/assets/guides/export-google-search-console-csv-steps.svg" alt="Choose report filters, download the CSV archive, and check the Queries and Pages files" width="1200" height="360" loading="lazy"><figcaption>Export a repeatable snapshot of search performance.</figcaption></figure>
 
 <h2>Export Queries and Pages from the Performance report</h2>
 <ol>
   <li>Open Google Search Console and choose the site property.</li>
   <li>Click <strong>Performance → Search results</strong>.</li>
-  <li>Pick your date range with the date filter. For comparisons, export two equal-length finalized windows; ignore the latest 2–3 days because data can still settle.</li>
+  <li>Pick your date range with the date filter. For comparisons, export two equal-length finalized windows; exclude days marked preliminary.</li>
   <li>Choose <strong>Search type</strong> (Web is the usual default). Add Country or Device filters if you need them. Whatever filters are visible will apply to the export.</li>
-  <li>Open the <strong>Queries</strong> tab and click <strong>Export</strong>. Google lets you download a ZIP containing CSV files (or export to Google Sheets if that option is shown).</li>
-  <li>Switch to the <strong>Pages</strong> tab and export again. Keep both files.</li>
+  <li>Click <strong>Export</strong> and choose <strong>Download CSV</strong>.</li>
+  <li>Unzip the download and look for <code>Queries.csv</code> and <code>Pages.csv</code>. The Performance export contains tables for multiple dimensions, so start with one download for the chosen filter set.</li>
 </ol>
+
+<figure class="article-figure"><img src="/assets/strikingrank/gsc.png" alt="Google Search Console Performance report with search metrics and a results table" width="1280" height="720" loading="lazy"><figcaption>The Search Console Performance report is the starting point for this workflow.</figcaption></figure>
 
 <h2>What the files contain — and what they do not</h2>
 <p>The Queries export has columns such as <code>Top queries</code>, <code>Clicks</code>, <code>Impressions</code>, <code>CTR</code> and <code>Position</code>. The Pages export has <code>Top pages</code> and the same four metrics.</p>
-<p><strong>Important:</strong> the separate Queries and Pages exports are totals for each dimension. They do not tell you that a specific query triggered a specific page. That is why you cannot prove cannibalization from those two files alone. To analyze query–page pairs, export from the Search Analytics API with both <code>query</code> and <code>page</code> dimensions, or use a Search Console MCP connection that supports both.</p>
+<p><strong>Important:</strong> the separate Queries and Pages exports are totals for each dimension. They do not tell you that a specific query triggered a specific page. That is why you cannot prove cannibalization from those two files alone. To analyze query–page pairs, export from the Search Analytics API with both <code>query</code> and <code>page</code> dimensions, or manually filter to a query and inspect Pages. The guide to <a href="/guides/search-console-queries-vs-pages-report/">Queries vs Pages</a> explains how to verify the relationship.</p>
 
 <h2>Example CSV shape</h2>
 <pre><code>Top queries,Clicks,Impressions,CTR,Position
@@ -114,15 +119,19 @@ how to count objects in photos,18,4900,0.37%,13.5</code></pre>
 <pre><code>Top pages,Clicks,Impressions,CTR,Position
 https://example.com/ai-object-counting-app,53,2420,2.19%,8.5
 https://example.com/count-objects-in-photos,23,3900,0.59%,13.2</code></pre>
-<p>Search Console exports may wrap or split some reports depending on the date range and filters. If you get several CSVs, check their headers before combining. Also be aware that Google anonymizes rare queries and may omit some rows in the UI.</p>
+<p>These fictional rows show the two table shapes. The photo-counting query has 18 clicks and the photo-counting page has 23 clicks. The filenames and similar wording establish no relationship between those numbers. Open the exact query in Search Console and check the Pages tab if you need the number of clicks that query brought to the page. Query privacy and table row limits can also keep the sum of visible rows below the chart total.</p>
 
 <h2>Clean the data before analysis</h2>
 <ul>
-  <li>Strip tracking parameters such as <code>utm_*</code> and <code>gclid</code> from page URLs, and decide whether <code>www</code> and non-<code>www</code> versions should be merged.</li>
+  <li>Preserve the original URL column. If you want a normalized grouping column, verify that each variant represents the same content before merging paths, parameters, or hostnames.</li>
   <li>Exclude staging/test URLs, tag or author archives you do not want to optimize, and locale folders you do not manage.</li>
   <li>Keep a column for the date window and filters so you remember what the numbers represent.</li>
   <li>Remove branded queries if you are measuring organic acquisition from new searches, or keep them in a separate view.</li>
 </ul>
+
+<h2>Validate the download before sharing it</h2>
+<p>Keep the raw archive and work on a copy. Open each CSV and confirm that clicks and impressions import as counts, CTR as a percentage, and position as a decimal. Check that a query containing a comma still occupies one cell. Use a CSV-aware import if pasting shifts the columns. If your spreadsheet uses a different decimal separator, check a known row against the report before sorting or building formulas.</p>
+<p>Write down the exact start and end dates and all active filters. For a <a href="/guides/compare-search-console-date-ranges/">date-range comparison</a>, save one single-period export per window if your spreadsheet or agent expects standard metric column names. Keep the same search type and segmentation. Date ranges in filenames help prevent a fresh download from silently replacing your baseline.</p>
 
 <h2>Use the export with an AI agent</h2>
 <p>Point your agent at the files and require it to compute everything from them. A simple local analyzer is often enough:</p>
@@ -134,11 +143,30 @@ https://example.com/count-objects-in-photos,23,3900,0.59%,13.2</code></pre>
   <tr><th>Method</th><th>Best for</th><th>Watch out for</th></tr>
   <tr><td>CSV export</td><td>A quick one-off audit, sharing a snapshot with a team or agent</td><td>Separate totals, row limits, manual step</td></tr>
   <tr><td>Search Analytics API</td><td>Scheduled reporting, query+page rows, filters and automation</td><td>Requires Google Cloud / OAuth setup and pagination handling</td></tr>
-  <tr><td>Search Console MCP</td><td>Letting Claude, ChatGPT, Cursor or Codex query data interactively</td><td>Use read-only credentials, confirm property and date filters</td></tr>
+  <tr><td>Search Console MCP</td><td>Letting Claude, ChatGPT, Cursor or Codex query data interactively</td><td>Uses a third-party or self-hosted server. Verify its permissions, supported dimensions, and filters.</td></tr>
 </table>
 
-<div class="callout"><b>Accuracy tip:</b> write down the property, search type, date window and exclusions next to every exported file. “Position 12” means nothing if the window or filter changed between two exports.</div>
-<p>Once the CSV is clean, the analysis is usually straightforward: prioritize impressions with weak positions, check CTR against position, and always verify intent in the live results page before publishing or rewriting.</p>
+<div class="callout"><b>Accuracy tip:</b> write down the property, search type, date window and exclusions next to every exported file. Those settings are part of what each metric measures.</div>
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Leaving an old query filter active.</strong> Clear it if you intended to audit the whole property.</li>
+  <li><strong>Averaging CTR across rows.</strong> For a group of comparable rows, calculate total clicks divided by total impressions. A row with ten impressions should contribute less than one with a thousand.</li>
+  <li><strong>Passing normalized data as the raw export.</strong> Keep your cleaning decisions visible so another person can reproduce the analysis.</li>
+</ul>
+
+<h2>Quick checklist</h2>
+<ul class="checklist">
+  <li>Confirm the property, filters, and complete date window.</li>
+  <li>Extract both CSVs and verify their headers and metric types.</li>
+  <li>Save the original archive and record any exclusions.</li>
+  <li>Get paired data when an analysis requires query-to-page evidence.</li>
+</ul>
+
+<h2>FAQ</h2>
+<div class="faq">
+  <details><summary>Do I need to export twice?</summary><p>Start with one CSV download for the same report settings and inspect the archive for both dimension tables.</p></details>
+  <details><summary>Can I recover hidden queries by adding up Pages rows?</summary><p>No. The page totals can show activity across queries, but they cannot identify anonymized or omitted search terms.</p></details>
+</div>
 
         <div class="cta-box">
           <div>
@@ -146,7 +174,7 @@ https://example.com/count-objects-in-photos,23,3900,0.59%,13.2</code></pre>
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

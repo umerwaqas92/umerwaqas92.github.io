@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,9 +89,14 @@
         <p class="dek">Find high-impression, low-CTR pages in Google Search Console, diagnose why clicks are weak, and rewrite titles and meta descriptions without clickbait.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>6 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/search-console-low-ctr-pages.png" alt="Google Search Console guide to diagnosing low click-through rates" width="1200" height="630"></figure>
       <div class="article-body">
         
-<p>Clicks are impressions multiplied by click-through rate. A page with thousands of impressions and a poor CTR is leaving demand on the table — but CTR depends on position, query type, brand demand and SERP layout. The goal is not to hit a universal number; it is to spot pages where the snippet is underperforming its opportunity.</p>
+<p>Clicks are impressions multiplied by click-through rate. Position, query type, brand demand and search result layout all affect CTR. Start with pages that earn fewer clicks per impression than comparable pages and check whether the snippet explains what readers will get.</p>
+
+<figure class="article-figure"><img src="/assets/guides/search-console-low-ctr-pages-steps.svg" alt="Screen pages, inspect their queries, revise the snippet, and compare results" width="1200" height="360" loading="lazy"><figcaption>Follow the same page and query from diagnosis through measurement.</figcaption></figure>
+
+<figure class="article-figure"><img src="/assets/strikingrank/gsc.png" alt="Google Search Console Performance report" width="1280" height="720" loading="lazy"><figcaption>Use the Performance report to check impressions, clicks, CTR and position under the same filters.</figcaption></figure>
 
 <h2>Find the candidates</h2>
 <ol>
@@ -107,7 +112,7 @@
   <tr><th>Symptom</th><th>Possible cause</th><th>What to check</th></tr>
   <tr><td>Title is cut off or generic</td><td>No clear promise or query match</td><td>Search for the query and compare your snippet with competitors</td></tr>
   <tr><td>Position 1–3, CTR still low</td><td>Navigational intent, AI Overview, ads, rich result or brand mismatch</td><td>Live SERP layout; consider whether clicks are achievable</td></tr>
-  <tr><td>Meta description is missing</td><td>Google generates its own snippet</td><td>Write a 140–155 character description grounded in the page</td></tr>
+  <tr><td>Meta description is missing</td><td>Google generates its own snippet</td><td>Write a concise description grounded in the page</td></tr>
   <tr><td>Title matches the query but clicks are low</td><td>Page promise is weaker or outdated compared with competitors</td><td>Refresh the page content and snippet together</td></tr>
   <tr><td>Query has a different intent</td><td>Informational query served by a product page</td><td>Fix content or internal-link the right page instead of writing a misleading title</td></tr>
 </table>
@@ -116,10 +121,10 @@
 <ul>
   <li><strong>Title:</strong> roughly 50–60 characters, primary phrase near the start, one truthful differentiator (number of steps, audience, year, comparison).</li>
   <li><strong>Meta description:</strong> 140–155 characters. Summarize the actual answer and include the query phrase naturally; avoid vague marketing language.</li>
-  <li><strong>Consistency:</strong> the H1 and page body must deliver what the title promises. Otherwise the bounce becomes the next problem.</li>
+  <li><strong>Consistency:</strong> the H1 and page body must deliver what the title promises. Check that the answer promised in the snippet is easy to find on the page.</li>
   <li><strong>No clickbait:</strong> fake urgency, invented awards or misleading claims hurt trust and can break your own claims discipline.</li>
 </ul>
-<p>Example: a title like “Object Counting Software Guide” can become “AI Object Counting App: How to Count Anything in Seconds” when the page actually explains the steps. It is clearer about intent and still honest about the content.</p>
+<p>For a tutorial, use a title that names the task and a description that tells readers what they will learn. Treat the suggested character counts as editing targets. Display length can vary.</p>
 
 <h2>Test one change at a time</h2>
 <p>Write down the URL, query, current position, impressions, CTR and date. Update the title and meta. After 28 days, compare equal-length windows (last 28 days vs the previous 28 days) in Search Console. Keep an eye on position too: if position drops, the new title may not be the win you thought.</p>
@@ -134,13 +139,39 @@
 <div class="callout"><b>Useful estimate:</b> multiplying impressions by the gap between expected and actual CTR gives an order-of-magnitude “missed clicks” estimate. Treat it as a prioritization aid, not a forecast.</div>
 <p>Start with the pages where a small snippet improvement is plausible, fix the content to match, and measure one step at a time.</p>
 
+
+<h2>Build a review queue from comparable rows</h2>
+<p>Start with Web search and a recent date range with complete data. Turn on all four metrics, switch to Pages and sort by impressions. The impression and position thresholds above are starting points you can adjust to your site’s volume. If a candidate has only a few clicks, a small change in count can swing CTR sharply. A longer window can help, provided it represents the same season and page version.</p>
+<p>Click a candidate URL to filter to that page, then switch to Queries. Look for the queries responsible for most of its visible impressions. Keep branded and nonbranded queries in separate groups and check whether mobile results tell a different story from desktop. The <a href="/guides/search-console-queries-vs-pages-report/">Queries vs Pages guide</a> explains how to move between these views. Separate unfiltered exports give you two sets of totals without a shared query-to-page key.</p>
+<h3>Worked example</h3>
+<p>Suppose a CSV export guide gets 40 clicks from 2,000 impressions for “export search console queries to csv,” with average position near 7. That is a 2% CTR for this example row. If comparable nonbranded how-to queries on your site earn about 3% at similar positions, the difference amounts to about 20 clicks at the same impression volume. Use the estimate to decide whether the page deserves a closer look.</p>
+<p>Open the page and inspect the live results for that query. If the title reads “Search Performance Reporting” and the content already walks through exporting queries and pages, a title like “How to Export Search Console Queries and Pages to CSV” describes the actual task. If the steps only cover queries, either narrow the title or add and verify the missing steps. The <a href="/guides/title-meta-rewrites-search-console-ctr/">title and meta rewrite guide</a> covers turning this diagnosis into copy.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Comparing a brand query with a generic how-to query.</strong> The searcher’s familiarity and available results can differ even at a similar average position.</li>
+<li><strong>Assuming one average position represents every impression.</strong> Inspect the query and device segments before concluding that the snippet is weak.</li>
+<li><strong>Attributing the entire change to the title.</strong> Record other edits and check whether the query mix or rankings moved over the same period. Use the <a href="/guides/compare-search-console-date-ranges/">date range comparison guide</a> to align the windows and filters.</li>
+</ul>
+<h2>Quick checklist</h2>
+<ul class="checklist">
+<li>Record the URL, priority query, filters, dates and baseline metrics.</li>
+<li>Check the current snippet, live search results and page content.</li>
+<li>Write a title and description the page can deliver, then log the edit date.</li>
+<li>Compare equivalent periods with complete data and review changes in position and impressions alongside CTR.</li>
+</ul>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>What is a good Search Console CTR?</summary><p>Use comparable rows from your own site as a working baseline. Position, device, query intent and search layout all affect CTR, so a universal cutoff can send you to the wrong pages.</p></details>
+<details><summary>Will Google display the title and description I write?</summary><p>Google can select different title or snippet text. Check what appears for the priority query when you review results after the edit.</p></details>
+</div>
+
         <div class="cta-box">
           <div>
             <h3>Run this workflow with your own Search Console data</h3>
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

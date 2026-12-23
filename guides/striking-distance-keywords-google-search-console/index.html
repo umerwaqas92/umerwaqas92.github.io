@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,19 +89,22 @@
         <p class="dek">Find striking-distance keywords in Google Search Console, prioritize positions 11–30 by impressions, and turn them into a practical refresh or content plan.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>6 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/striking-distance-keywords-google-search-console.png" alt="A shortlist of striking-distance queries to check in Google Search Console" width="1200" height="630"></figure>
       <div class="article-body">
-        
-<p>Striking-distance keywords are queries where your site already ranks just outside the top results — usually positions 11–30, or roughly 4–25 for pages that need a small push. It is not an official Google metric. It is a prioritization heuristic that works because Google already associates your URL with the query, so a focused refresh or a few relevant internal links often has less work to do than a brand-new article.</p>
+
+<p>To find striking-distance keywords in Google Search Console, shortlist relevant queries with meaningful impressions and average positions around 11–30. Filter the report to each query, open Pages, and check what the visible URLs actually offer. The position band is an editorial heuristic. Use it to decide what to inspect first.</p>
+
+<figure class="article-figure"><img src="/assets/guides/striking-distance-keywords-google-search-console-steps.svg" alt="Filter queries by position and impressions, verify the ranking page, choose an edit, and measure the result" width="1200" height="360" loading="lazy"><figcaption>From a query shortlist to a measured page refresh.</figcaption></figure>
 <p>Search Console gives you everything you need to find these opportunities yourself. The key is to filter by <strong>position and impressions</strong>, then inspect the actual page and search intent before changing anything.</p>
 
 <h2>Step 1 — Pull a clean Search Console window</h2>
 <ol>
   <li>Open Google Search Console and pick your property.</li>
   <li>Go to <strong>Performance → Search results</strong>.</li>
-  <li>Set a date range such as the last 3 months (or 28 days for a faster feedback loop). Use finalized data; the latest 2–3 days can still change.</li>
+  <li>Set a date range such as the last 3 months (or 28 days for a faster feedback loop). Use complete days and exclude any dates marked preliminary.</li>
   <li>Set <strong>Search type</strong> to Web, and add country or device filters only if they match your actual audience.</li>
 </ol>
-<p>Export both the <strong>Queries</strong> and <strong>Pages</strong> tables. They are separate files with totals — keep that limitation in mind because they do not show which query belongs to which page.</p>
+<p>Follow the guide to <a href="/guides/export-google-search-console-csv/">export Queries and Pages to CSV</a> if you want to sort the data in a spreadsheet. They are separate files with totals — keep that limitation in mind because they do not show which query belongs to which page.</p>
 
 <h2>Step 2 — Filter for striking distance</h2>
 <p>In the Queries tab, filter or export to a spreadsheet and keep rows that meet a simple rule:</p>
@@ -110,30 +113,36 @@
   <li><strong>Impressions:</strong> at least 50–100. A position-12 keyword with 900 impressions matters more than one with 8.</li>
   <li><strong>Non-branded queries:</strong> exclude your own brand terms so you do not prioritize searches that already know you.</li>
 </ul>
-<p>A useful prioritization score is impressions multiplied by closeness to the top of the band. For example, 900 impressions at position 13 scores higher than 1,200 impressions at position 29. The exact weights are yours; the point is to combine demand and how close the page already is.</p>
+<p>Sort by impressions within narrower position bands, such as 11–15, above 15 through 20, and above 20 through 30. This lets you compare candidates with reasonably similar visibility. Keep the threshold proportional to your site. On a small specialist site, a handful of impressions for an exact product use case may justify a review. On a larger site, start with the rows that have enough activity to compare over time.</p>
 
 <h2>Step 3 — Check the page and intent</h2>
-<p>For each promising query, open the Pages tab or filter Performance by that query to find the ranking URL. Then check:</p>
+<p>For each promising query, apply an exact query filter in Performance, then open Pages to see the URLs reported for that query. Then check:</p>
 <ul>
   <li><strong>Does the page actually answer the query?</strong> If the query asks “how to”, the page should give steps, not just a product pitch.</li>
   <li><strong>Is the title clear?</strong> A page ranking 11–20 with a vague title may only need a clearer title and meta description.</li>
-  <li><strong>Is there a cannibalization problem?</strong> If two URLs receive impressions for the same query, fix that before adding more content.</li>
+  <li><strong>Is there a cannibalization problem?</strong> If two URLs appear, compare their intent and performance across periods. A guide and a product page may both serve useful roles.</li>
   <li><strong>What does the live SERP look like?</strong> Search for the query in an incognito window and note whether results are guides, comparisons, videos, forums, or AI Overviews.</li>
 </ul>
 
 <h2>Step 4 — Choose the smallest useful action</h2>
 <table>
   <tr><th>What you see</th><th>Best next move</th></tr>
-  <tr><td>Position 11–20, relevant page, thin content</td><td>Refresh the page: answer the query in the first 100 words, add missing subtopics, and add real internal links</td></tr>
+  <tr><td>Position 11–20, relevant page, thin content</td><td>Refresh the page: bring the answer forward, add missing subtopics, and add real internal links</td></tr>
   <tr><td>Position 11–20, strong content, weak snippet</td><td>Rewrite the title and meta description to match the query and the page’s actual promise</td></tr>
-  <tr><td>Position 21–30, page does not match intent</td><td>Either rebuild the page around the intent or create a clearly different URL and link it from the old page</td></tr>
+  <tr><td>Position 21–30, page does not match intent</td><td>Check whether a different existing URL is a better fit before planning new content</td></tr>
   <tr><td>No relevant page for a high-impression query</td><td>Treat it as a content-gap candidate, but validate demand and intent before publishing</td></tr>
 </table>
 
-<h2>Step 5 — Measure one change at a time</h2>
-<p>Make a note of the query, URL, current position, impressions and CTR. After 28 days, compare equal-length finalized windows in Search Console (last 28 days vs the previous 28 days). Position averages are noisy, especially for low-volume terms — read them together with impressions and clicks rather than chasing a single day’s number.</p>
+<h2>Worked example: pick the page before the edit</h2>
+<p>Suppose “how to count objects in photos” has 900 impressions at average position 13, while “automated inventory counting” has 1,200 at position 29. The first query goes on the review list because the site already has a relevant photo-counting tutorial. Apply the exact query filter and inspect Pages. If the tutorial receives most of the visible impressions, read it alongside the results users see.</p>
+<p>Imagine the tutorial describes the software but skips how to correct a count when objects overlap. Add a worked example with an annotated photo and explain when the reader should verify the count by hand. If a second product URL appears in the report, record it and see whether its purpose overlaps with the tutorial. Use the <a href="/guides/search-console-queries-vs-pages-report/">Queries and Pages walkthrough</a> to check the two URLs separately before changing either one.</p>
 
-<div class="callout"><b>Do this with less manual work:</b> StrikingRank’s analyzer reads <code>Queries.csv</code> and <code>Pages.csv</code> and builds the striking-distance table, low-CTR list and topic preflight from your export. It also prints the evidence beside every recommendation.</div>
+<h2>Step 5 — Measure one change at a time</h2>
+<p>Make a note of the query, URL, current position, impressions and CTR. After 28 days, <a href="/guides/compare-search-console-date-ranges/">compare equal-length finalized windows in Search Console</a> (last 28 days vs the previous 28 days). Position averages are noisy, especially for low-volume terms — read them together with impressions and clicks rather than chasing a single day’s number.</p>
+
+<div class="callout"><b>Do this with less manual work:</b> StrikingRank’s analyzer reads <code>Queries.csv</code> and <code>Pages.csv</code> and builds the striking-distance table, low-CTR list and topic preflight from your export. Review the shortlist against the live report before assigning a query to a URL.</div>
+
+<figure class="article-figure"><img src="/assets/strikingrank/report.png" alt="StrikingRank report showing Search Console analysis" width="1280" height="720" loading="lazy"><figcaption>Example StrikingRank report output from fixture data.</figcaption></figure>
 
 <h2>Common mistakes</h2>
 <ul>
@@ -142,7 +151,19 @@
   <li><strong>Comparing windows of different lengths.</strong> A 7-day period versus a 28-day period is not a fair comparison.</li>
   <li><strong>Rewriting everything at once.</strong> You cannot tell what worked if you change titles, content and URLs in the same week.</li>
 </ul>
-<p>Striking distance is one input into a content plan. Pair it with real search intent, a cannibalization check and a measurement window, and you have a repeatable workflow instead of a list of guesses.</p>
+<h2>Quick checklist</h2>
+<ul class="checklist">
+  <li>Record the property, dates, search type, and audience filters.</li>
+  <li>Shortlist by impressions, position, and relevance.</li>
+  <li>Verify each priority query against the Pages tab.</li>
+  <li>Record the chosen edit and baseline metrics.</li>
+</ul>
+
+<h2>FAQ</h2>
+<div class="faq">
+  <details><summary>Can a position of 13 tell me where everyone saw the result?</summary><p>Average position summarizes recorded impressions. Check device and country segments when the overall average hides the audience you care about.</p></details>
+  <details><summary>Should I estimate missed clicks?</summary><p>A CTR curve can give a rough scenario for prioritization. Treat the result as a heuristic and use comparable queries when choosing a benchmark.</p></details>
+</div>
 
         <div class="cta-box">
           <div>
@@ -150,7 +171,7 @@
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

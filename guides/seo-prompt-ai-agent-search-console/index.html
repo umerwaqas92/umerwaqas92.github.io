@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,9 +89,14 @@
         <p class="dek">A copy-ready SEO prompt for AI agents that reads Google Search Console data, checks cannibalization, plans real internal links and flags missing facts.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>6 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/seo-prompt-ai-agent-search-console.png" alt="Search Console-first SEO prompt for AI agents" width="1200" height="630"></figure>
       <div class="article-body">
         
 <p>Most “SEO prompts” are writing prompts with a keyword slot. They produce fluent copy and guesses: invented internal links, made-up statistics and a brand-new article for a topic your site already ranks for. The fix is to change the order — read the data first, decide second, write last.</p>
+
+<figure class="article-figure"><img src="/assets/guides/seo-prompt-ai-agent-search-console-steps.svg" alt="Provide Search Console evidence, review the topic decision, then draft and verify" width="1200" height="360" loading="lazy"><figcaption>Run the evidence and topic review before approving a draft.</figcaption></figure>
+
+<figure class="article-figure"><img src="/assets/strikingrank/guide-preview.png" alt="Preview of the StrikingRank article prompt guide" width="1280" height="720" loading="lazy"><figcaption>The StrikingRank prompt guide shows how to structure the article brief and drafting instructions.</figcaption></figure>
 
 <h2>The prompt structure that works</h2>
 <ol>
@@ -114,16 +119,16 @@ page URLs, brand voice, target country/language.
 
 STEP 1 — READ THE GSC DATA BEFORE WRITING
 Normalize URLs (strip tracking parameters). Exclude branded queries
-and test/staging/locale URLs. Check cannibalization first: if an
-existing page already gets impressions for the topic, especially at
-positions 1–30, STOP and recommend refreshing that URL with its
-metrics. If separate Queries.csv and Pages.csv were supplied, say
-query-to-page mapping is UNVERIFIED and ask for a combined export.
+and test/staging/locale URLs. Check cannibalization first: if a verified existing page already serves the same intent,
+STOP new drafting and recommend reviewing that URL for a refresh.
+Show its available metrics and treat position as a heuristic. If separate Queries.csv and Pages.csv were supplied, say
+query-to-page mapping is UNVERIFIED. Request combined rows or a
+manual Search Console check.
 Pick 4–8 internal link targets from real URLs only: page-2 pages
 (positions 11–30), high-impression/low-CTR pages, and relevant
-conversion pages first when topically relevant. Anchors come from the
-target page's real ranking queries, phrased naturally. Never invent a
-URL. Never link two pages competing for the same intent.
+conversion pages first when topically relevant. Use natural anchors based on verified ranking queries or page
+content. Use approved URLs only and pick the best destination
+for each reader task.
 
 STEP 2 — STRUCTURE
 Classify intent (how-to, listicle, comparison, use-case, definition,
@@ -156,7 +161,7 @@ every link comes from the data, no invented facts, no banned phrases.
 Fix failures before returning.</code></pre>
 
 <h2>Why the cannibalization clause matters most</h2>
-<p>Without it, an agent sees “write about AI object counting” and produces a fresh article even when your existing page already sits at position 8. With the clause, it has to stop, name the URL and recommend a refresh. That is often worth more than any new post.</p>
+<p>Without it, an agent sees “write about AI object counting” and produces a fresh article even when your existing page already answers that search intent. With the clause, it has to stop, name the URL and recommend a refresh. The editor can then confirm whether the current article needs an update.</p>
 
 <h2>What to give the agent besides the prompt</h2>
 <ul>
@@ -169,13 +174,37 @@ Fix failures before returning.</code></pre>
 <div class="callout"><b>Human step:</b> always inspect the live top 5–10 results for the primary query before publishing. GSC data shows demand, not the current SERP layout.</div>
 <p>This prompt is included in the StrikingRank skill along with the analyzer script and reference guides — ready to run inside Claude Code, Codex, Cursor or OpenCode.</p>
 
+
+<h2>Run the prompt in two passes</h2>
+<p>First ask for a decision memo. It should show the property, analysis dates and filters, identify the files used, and list any gaps that prevent a decision. Give it a short inventory of page titles or content alongside the metrics. Similar wording between two queries can suggest a topic, but reading the target pages is how you check whether they solve the same problem.</p>
+<p>Then approve a target and request the draft. For example, suppose the proposed topic is “compare two date ranges in Search Console,” and your existing reporting guide explains only monthly totals. A matching query in a combined export gives you a reason to inspect the guide. If readers need a full side-by-side tutorial and the reporting guide can accommodate it, approve a refresh with a comparison walkthrough. If the existing page already has two unrelated purposes, review the <a href="/guides/refresh-or-create-new-article/">refresh-or-create criteria</a> before assigning the draft.</p>
+<p>For the draft pass, give the agent the approved URL and the source file, then specify the new material it should add. Ask the agent to connect each planned link to the reader’s next task. Where you have only page totals, the anchor can come from verified page content. It should be recorded as editorial wording, with query evidence left unverified. Follow the <a href="/guides/internal-linking-search-console-data/">Search Console internal linking guide</a> for building that evidence.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Filling every section from keyword variations.</strong> Combine queries that express the same need and use headings that help the reader complete the task.</li>
+<li><strong>Treating a preflight signal as proof of cannibalization.</strong> Check combined query-page rows or filter manually in Search Console and inspect the pages themselves.</li>
+<li><strong>Reading the article without reading the evidence table.</strong> Review each claim and URL as described in the <a href="/guides/ai-write-seo-articles-without-invented-urls/">guide to avoiding invented URLs and facts</a>.</li>
+</ul>
+<h2>Quick checklist</h2>
+<ul class="checklist">
+<li>Supply the property, filters, dates, URL inventory and approved facts.</li>
+<li>Review the topic decision and verify query-to-page claims.</li>
+<li>Give the agent an explicit target and approve the scope before drafting.</li>
+<li>Resolve missing facts and verify every final link before publishing.</li>
+</ul>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>What if the topic has no visible Search Console queries?</summary><p>Record that gap and inspect the site inventory and live results. A new topic, low volume or incomplete data can all lead to limited evidence. Document what supports the editorial decision.</p></details>
+<details><summary>Do I have to use four to eight links?</summary><p>Treat the range as a planning target. Use the links that help readers take a next step and that you can verify.</p></details>
+</div>
+
         <div class="cta-box">
           <div>
             <h3>Run this workflow with your own Search Console data</h3>
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

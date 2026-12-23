@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,24 +89,29 @@
         <p class="dek">A clean method for comparing two Google Search Console periods: equal windows, finalized data, branded vs non-branded splits, and how to read changes.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>5 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/compare-search-console-date-ranges.png" alt="Two Google Search Console performance periods prepared for comparison" width="1200" height="630"></figure>
       <div class="article-body">
-        
+
 <p>“Clicks are down 12%” means very little until you know what you are comparing them to. Search Console has a built-in comparison mode, and a small amount of discipline makes it far more useful.</p>
+
+<figure class="article-figure"><img src="/assets/guides/compare-search-console-date-ranges-steps.svg" alt="Choose equal finalized periods, hold filters constant, and investigate changes by query or page" width="1200" height="360" loading="lazy"><figcaption>Set up the comparison before diagnosing the change.</figcaption></figure>
 
 <h2>Use the Compare feature</h2>
 <ol>
   <li>Open <strong>Performance → Search results</strong>.</li>
   <li>Click the date filter at the top.</li>
-  <li>Pick a primary range — for example, the last 28 days ending 3 days ago.</li>
-  <li>Turn on <strong>Compare</strong> and choose an equal-length earlier range, such as the preceding 28 days.</li>
-  <li>Apply the same search type, country and device filters to both ranges.</li>
+  <li>Select <strong>Compare</strong> in the date picker.</li>
+  <li>Choose a preset or enter two custom ranges. For a weekly review, select two complete 28-day windows with the same weekday mix.</li>
+  <li>Apply the comparison and leave search type, country, device, and any other filters consistent for both windows.</li>
 </ol>
-<p>Search Console then shows two lines or bars and percentage changes for clicks, impressions, CTR and position. You can also export both periods if you want to work in a spreadsheet or hand the files to an agent.</p>
+<p>Enable clicks, impressions, CTR, and average position. Read the comparison chart for timing, then use the difference columns in Queries or Pages to find the rows driving the change.</p>
+
+<figure class="article-figure"><img src="/assets/strikingrank/gsc.png" alt="Google Search Console Performance report with search metrics and a results table" width="1280" height="720" loading="lazy"><figcaption>The Search Console Performance report is the starting point for this workflow.</figcaption></figure>
 
 <h2>Rules that make comparisons trustworthy</h2>
 <ul>
-  <li><strong>Equal lengths.</strong> Compare 28 days with 28 days, or 3 months with 3 months. Never compare a 7-day window with a 28-day one.</li>
-  <li><strong>Finalized data.</strong> GSC updates over the last 2–3 days. End both windows a few days back, or at least don’t panic over the latest day.</li>
+  <li><strong>Equal lengths.</strong> Use equal day counts when interpreting raw changes. If the business reports by calendar month, disclose differences in length and compare per-day counts alongside totals.</li>
+  <li><strong>Finalized data.</strong> Check the report for provisional data and end the window on the latest complete day appropriate for your analysis.</li>
   <li><strong>Same filters.</strong> A country filter or search type change between exports makes the numbers incomparable.</li>
   <li><strong>Watch seasonality.</strong> A week containing a holiday, a product launch or a Google core update can distort short windows. Note known events next to the comparison.</li>
   <li><strong>Separate brand and non-brand.</strong> Branded demand moves for reasons outside SEO; put branded queries in a separate view or exclude them from the main table.</li>
@@ -120,16 +125,38 @@
   <tr><td>Position worse, impressions down</td><td>Lost rankings or demand drop</td><td>Which queries/pages lost; check indexing and cannibalization</td></tr>
   <tr><td>Everything down in one week</td><td>Could be normal volatility or a tracking/date problem</td><td>Confirm filters, look at 28-day trend, check analytics as a second source</td></tr>
 </table>
-<p>Average position is impression-weighted, not a simple average of daily ranks. A single high-volume day can move it, so treat small changes as noise and focus on direction over several weeks.</p>
+<p>Average position reflects the positions recorded across impressions. A single high-volume day can move it, so treat small changes as noise and focus on direction over several weeks.</p>
 
-<h2>Making a proper before/after report</h2>
-<p>If you changed titles or refreshed content on a date, compare the 28 days before the change with the 28 days after (once the after window has 28 finalized days). Save both exports with dates in the filenames and note every change you made. Without a change log you cannot connect cause and effect.</p>
+<h2>Worked example: more impressions, fewer clicks</h2>
+<p>For a hypothetical 28-day comparison, suppose a tutorial went from 200 clicks on 5,000 impressions to 180 clicks on 6,000 impressions. That is 20 fewer clicks, a 10% decline, alongside 1,000 more impressions, a 20% increase. CTR moved from 4% to 3%, a decline of one percentage point. Reporting all three changes makes the next check clearer than saying traffic fell.</p>
+<p>Filter to the tutorial and open Queries. If the additional impressions came from new searches where its average position is weaker, the page-wide CTR can fall while performance on the original terms holds steady. If a large existing query lost clicks at similar visibility, inspect the search results and the page’s title and snippet. Segment by device or country if the aggregate hides a change in the main audience. The <a href="/guides/search-console-queries-vs-pages-report/">Queries vs Pages guide</a> explains how to switch views without losing the scope of your analysis.</p>
 
-<h2>What CSV exports cannot do</h2>
-<p>The GSC export gives one date range at a time. To compare periods in a spreadsheet, export each period separately and join by query or page. The StrikingRank analyzer works on one snapshot per run, so run it for the current window and the previous window separately, then compare the opportunity lists.</p>
+<p>Sort the Pages table by the click difference to find the largest absolute losses. Then check the impression difference to see which pages lost exposure. For a site-wide report, note whether a change is concentrated in a single directory or spread across unrelated sections. Those patterns help you choose between investigating a specific page and reviewing shared changes such as navigation or a template release.</p>
 
-<div class="callout"><b>Simple rule:</b> only call something a trend when it holds across two equal finalized windows and survives excluding branded queries.</div>
-<p>Do this consistently and Search Console becomes a feedback tool instead of a dashboard you glance at and misinterpret.</p>
+<h2>Build a before-and-after report</h2>
+<p>Record the change date, affected URLs, and what shipped. If a release happened mid-day, omit that transition day from both windows and select equal complete periods. Use a longer baseline when the affected pages receive few impressions. Mark holidays, promotions, and other changes that could alter demand. For strongly seasonal pages, add a comparable period from the prior year if it is available.</p>
+<p><a href="/guides/export-google-search-console-csv/">Save a separate CSV export for each period</a> if your spreadsheet or analyzer expects one snapshot per run. Join query tables on exact query text and page tables on the reported URL. Keep rows that appear in only one period and label them as missing from the other export. A missing row can reflect a limit or privacy filtering. If you run StrikingRank on both snapshots, compare the resulting shortlists only after confirming the same filters and settings.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+  <li><strong>Using relative change with a zero baseline.</strong> State the absolute change and leave the percentage undefined.</li>
+  <li><strong>Treating non-brand as a perfect subtraction.</strong> Use a documented list of brand variants. Query filters can exclude hidden rows, so the two visible segments may fail to sum to the unfiltered total.</li>
+  <li><strong>Attributing every change to the last edit.</strong> Check whether similar pages you left alone moved as well, and document other plausible explanations.</li>
+</ul>
+
+<h2>Quick checklist</h2>
+<ul class="checklist">
+  <li>Choose the same number of complete days and comparable weekdays.</li>
+  <li>Confirm the property and keep filters consistent.</li>
+  <li>Report clicks, impressions, CTR, and average position together.</li>
+  <li>Identify the driving queries or pages and log relevant changes.</li>
+</ul>
+
+<h2>FAQ</h2>
+<div class="faq">
+  <details><summary>Should I compare with the previous period or last year?</summary><p>Use the previous period for recent changes and a year-over-year view for recurring demand. When possible, inspect both and account for holidays shifting dates.</p></details>
+  <details><summary>Can I average daily CTR to get the period CTR?</summary><p>Use total clicks divided by total impressions over the period. A quiet day and a busy day otherwise get the same weight.</p></details>
+</div>
 
         <div class="cta-box">
           <div>
@@ -137,7 +164,7 @@
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>

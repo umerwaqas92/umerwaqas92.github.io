@@ -75,7 +75,7 @@
 <body>
 <header class="site-header"><div class="inner">
   <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
-  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $4.99</a></nav>
 </div></header>
 <main>
   <article>
@@ -89,17 +89,21 @@
         <p class="dek">A practical guide to Google Search Console MCP servers, what data they expose, how to stay read-only, and the first questions to ask Claude, Cursor or Codex.</p>
         <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>7 min read</span></div>
       </header>
+      <figure class="article-hero-img"><img src="/assets/guides/google-search-console-mcp-guide.png" alt="Connecting an AI agent to Google Search Console through MCP" width="1200" height="630"></figure>
       <div class="article-body">
         
 <p>Model Context Protocol (MCP) is a standard that lets AI tools call external tools and data sources. A <strong>Search Console MCP</strong> connects an AI assistant such as Claude, ChatGPT, Cursor or Codex to Search Console data, so your agent can query clicks, impressions, CTR, position, sitemaps and URL inspection status during a conversation.</p>
+
+<figure class="article-figure"><img src="/assets/guides/google-search-console-mcp-guide-steps.svg" alt="Choose a Search Console MCP server, authorize read-only access, and verify a test query" width="1200" height="360" loading="lazy"><figcaption>Verify a small request before using the connection for analysis.</figcaption></figure>
 <p>Think of it as the difference between asking an AI “what does my Search Console data say?” and giving it a read-only connection so it can check the data itself.</p>
 
+<figure class="article-figure"><img src="/assets/strikingrank/gsc.png" alt="Search Console Performance report for checking MCP query results" width="1280" height="720" loading="lazy"><figcaption>Compare the agent’s first result against the same slice in Search Console.</figcaption></figure>
+
 <h2>How Search Console access usually works</h2>
-<p>Google provides the Search Console API. Google does not currently host an official Search Console MCP endpoint in its public documentation, so the MCP layer is usually one of these:</p>
+<p>Google provides the Search Console API. Google documents the Search Console API and does not currently list an official Google-hosted Search Console MCP endpoint. Available MCP integrations are third-party or self-hosted.</p>
 <ul>
   <li><strong>Self-hosted MCP server:</strong> a small open-source project runs locally and talks to Google’s API with your OAuth credentials.</li>
   <li><strong>Hosted MCP service:</strong> a third-party server handles OAuth and exposes the data over a URL you add to your AI tool.</li>
-  <li><strong>CLI-based skill:</strong> a skill or CLI authenticates once and runs queries from your agent’s terminal.</li>
 </ul>
 <p>Whichever you choose, check whether it is <strong>read-only</strong>. Your SEO agent needs to read analytics; it should not need permission to change site settings, delete sitemaps or edit Google Ads.</p>
 
@@ -119,7 +123,7 @@
   <li><strong>Use a property you manage.</strong> Select the right domain property or URL-prefix property.</li>
   <li><strong>Prefer read-only OAuth scope.</strong> If the server asks for write permissions when it only needs analytics, reconsider.</li>
   <li><strong>Add it to your AI tool.</strong> Claude Code, Claude Desktop, Cursor and Codex each accept MCP server configuration differently; follow the server’s instructions.</li>
-  <li><strong>Run a sanity check.</strong> Ask for one known page’s clicks and impressions over a certified date range and compare with the GSC interface.</li>
+  <li><strong>Run a sanity check.</strong> Ask for one known page’s clicks and impressions over a finalized date range and compare with the GSC interface.</li>
 </ol>
 <p>If you are self-hosting, keep credentials out of shared documents and skill files. Use environment variables or your OS keychain, and revoke access when you stop using the server.</p>
 
@@ -137,14 +141,39 @@ I can verify it before changing anything.</code></pre>
 
 <h2>Limits to state honestly</h2>
 <ul>
-  <li><strong>Data lag:</strong> Search Console data settles over 2–3 days; ask for finalized windows.</li>
-  <li><strong>Anonymized queries:</strong> rare queries may be missing or grouped.</li>
+  <li><strong>Data lag:</strong> Recent data can be incomplete. Check freshness and use finalized dates for comparisons.</li>
+  <li><strong>Anonymized queries:</strong> Some query rows are omitted for privacy.</li>
   <li><strong>No automatic action:</strong> the MCP gives the agent data, not judgment. You still need a workflow and human review.</li>
   <li><strong>SERP layout is not in the data:</strong> you must check the live results for intent and AI Overviews.</li>
 </ul>
 
 <div class="callout"><b>Do not paste secrets into prompts.</b> Keep OAuth tokens in your MCP configuration or secret manager, and ask the server for read-only access wherever possible.</div>
-<p>Used carefully, a GSC MCP turns Search Console from a tab you check occasionally into raw evidence your AI agent can reason over — with every number traceable to a real query row.</p>
+<p>Ask the agent to distinguish returned rows, property totals and derived calculations in its answer.</p>
+
+
+<h2>Configure the connection and run a controlled test</h2>
+<p>Start with the server’s tool list. For performance analysis you need a tool that can read Search Analytics with the dimensions and filters you care about. If the server can return only property totals, it cannot answer which page ranked for a query. Inspection and sitemap tools depend on the server you choose. A terminal skill that calls the API directly can support similar work and uses a different integration path. Compare the trade-offs in <a href="/guides/google-search-console-api-vs-csv-vs-mcp/">Search Console API vs CSV vs MCP</a>.</p>
+<p>For a local server, follow its setup instructions for enabling the Search Console API and configuring OAuth. For a hosted service, confirm who operates it and how it handles your tokens, query data and logs before completing authorization. When the server uses OAuth, look for the <code>https://www.googleapis.com/auth/webmasters.readonly</code> scope. Use the client’s documented way to register the local server command or remote address, then confirm which tools are available. See <a href="https://developers.google.com/webmaster-tools/v1/how-tos/authorizing">Google’s Search Console API authorization guide</a> for the scope definitions.</p>
+<p>For a first run, pick a known landing page in the Search Console interface. Choose seven complete days and record the property, Web search type, exact page filter, clicks and impressions. Ask the agent to retrieve totals for that same slice and print the parameters it sent. If it reports 47 clicks while the interface shows 52, compare property identifiers and filters first. Then check whether the agent summed individual query rows in place of fetching page totals. Anonymized queries and limited returned rows can make those numbers differ. The 47 and 52 counts are illustrative.</p>
+<p>For an analysis you need to reproduce, save the request parameters and a dated result snapshot. Ask the agent to identify any missing dimensions or truncated rows before drawing conclusions. A repeatable <a href="/guides/claude-code-seo-workflow-search-console/">Claude Code SEO workflow</a> can use exports when you want a fixed input for review.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Approving a broad scope for a reporting task.</strong> Check the actual OAuth scope and server tools. Asking an agent to behave as read-only is a workflow instruction.</li>
+<li><strong>Comparing different aggregations.</strong> Match the property, filters and grouping before using the interface as a reference.</li>
+<li><strong>Assuming an empty response proves no demand.</strong> Check filters, data freshness and row coverage first.</li>
+</ul>
+<h2>Quick checklist</h2>
+<ul class="checklist">
+<li>Confirm the operator, client compatibility and exposed tools.</li>
+<li>Approve read-only access to data you are authorized to use and store credentials securely.</li>
+<li>Match one page’s clicks and impressions against Search Console.</li>
+<li>Ask for query and page dimensions together when evaluating overlapping URLs.</li>
+</ul>
+<h2>FAQ</h2>
+<div class="faq">
+<details><summary>Do I need MCP to analyze Search Console data with an agent?</summary><p>No. An export is enough for many one-off reviews, and a direct API integration also works. MCP is useful when you want a compatible agent to call the connection during a session.</p></details>
+<details><summary>Can a connector see every query?</summary><p>Search Console omits some query data, and the API does not guarantee all rows. Treat unusual gaps as questions to investigate and record the limits of what was returned.</p></details>
+</div>
 
         <div class="cta-box">
           <div>
@@ -152,7 +181,7 @@ I can verify it before changing anything.</code></pre>
             <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
           </div>
           <div class="actions">
-            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $4.99</a>
             <a class="btn ghost" href="/strikingrank/">See what's inside</a>
           </div>
         </div>
