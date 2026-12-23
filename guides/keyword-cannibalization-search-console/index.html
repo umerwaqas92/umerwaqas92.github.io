@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Check Keyword Cannibalization in Google Search Console | StrikingRank Guides</title>
+  <meta name="description" content="Learn what keyword cannibalization looks like in Search Console, why separate CSV exports cannot prove it, and how to decide whether to merge, refresh or redirect.">
+  <link rel="canonical" href="https://umerwaqas92.github.io/guides/keyword-cannibalization-search-console/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Check Keyword Cannibalization in Google Search Console | StrikingRank Guides">
+  <meta property="og:description" content="Learn what keyword cannibalization looks like in Search Console, why separate CSV exports cannot prove it, and how to decide whether to merge, refresh or redirect.">
+  <meta property="og:url" content="https://umerwaqas92.github.io/guides/keyword-cannibalization-search-console/">
+  <meta property="og:image" content="https://umerwaqas92.github.io/assets/strikingrank/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Check Keyword Cannibalization in Google Search Console | StrikingRank Guides">
+  <meta name="twitter:description" content="Learn what keyword cannibalization looks like in Search Console, why separate CSV exports cannot prove it, and how to decide whether to merge, refresh or redirect.">
+  <meta name="twitter:image" content="https://umerwaqas92.github.io/assets/strikingrank/cover.png">
+  <meta name="theme-color" content="#f4f1e8">
+  <link rel="icon" type="image/png" href="/assets/strikingrank/thumb.png">
+  <link rel="stylesheet" href="/assets/sr.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to check keyword cannibalization in Google Search Console",
+    "description": "Learn what keyword cannibalization looks like in Search Console, why separate CSV exports cannot prove it, and how to decide whether to merge, refresh or redirect.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Person",
+      "name": "Umer Waqas",
+      "url": "https://umerwaqas92.github.io/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Umer Waqas",
+      "url": "https://umerwaqas92.github.io/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://umerwaqas92.github.io/guides/keyword-cannibalization-search-console/"
+    },
+    "image": "https://umerwaqas92.github.io/assets/strikingrank/cover.png",
+    "articleSection": "Strategy"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://umerwaqas92.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guides",
+        "item": "https://umerwaqas92.github.io/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "How to check keyword cannibalization in Google Search Console",
+        "item": "https://umerwaqas92.github.io/guides/keyword-cannibalization-search-console/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+</div></header>
+<main>
+  <article>
+    <div class="narrow">
+      <header class="article-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Strategy</span>
+        </nav>
+        <span class="pill blue">Strategy</span>
+        <h1>How to check keyword cannibalization in Google Search Console</h1>
+        <p class="dek">Learn what keyword cannibalization looks like in Search Console, why separate CSV exports cannot prove it, and how to decide whether to merge, refresh or redirect.</p>
+        <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>6 min read</span></div>
+      </header>
+      <div class="article-body">
+        
+<p>Keyword cannibalization happens when multiple pages on the same site compete for the same search intent. Google has to choose between them, rankings fluctuate, and neither page may reach its potential. Search Console is the best place to catch it before you publish another competing article.</p>
+
+<h2>What it looks like in GSC</h2>
+<ul>
+  <li><strong>One query, multiple URLs:</strong> in the Queries or Performance view, a query receives impressions from more than one URL on your property.</li>
+  <li><strong>Alternating rankings:</strong> the URL ranking for the query changes over time, or two URLs sit near each other in position.</li>
+  <li><strong>Overlapping queries:</strong> two pages have very similar sets of ranking queries and similar titles/slugs.</li>
+  <li><strong>Split clicks:</strong> impressions are high but clicks are split across URLs, leaving both weaker.</li>
+</ul>
+
+<h2>The critical data requirement</h2>
+<p>To prove cannibalization you need <strong>query + page pairs</strong>. Separate <code>Queries.csv</code> and <code>Pages.csv</code> exports only contain totals per query and per page. You cannot tell from them which URL ranked for a query.</p>
+<p>Ways to get pairs:</p>
+<ol>
+  <li>Export query+page rows from the Search Analytics API (request both dimensions).</li>
+  <li>Use a Search Console MCP server that exposes both dimensions.</li>
+  <li>Check manually in Search Console: set a filter for the query, then open the Pages tab to see which URLs appeared. Do this for your highest-priority queries.</li>
+</ol>
+<p>If you only have separate CSVs, an agent can still flag slug overlap and topic preflight candidates, but it must label cannibalization as <strong>UNVERIFIED</strong>.</p>
+
+<h2>How to quantify it</h2>
+<p>For each query, group rows by page and compare impression share. A simple rule you can adjust:</p>
+<table>
+  <tr><th>Pattern</th><th>Severity</th><th>Next check</th></tr>
+  <tr><td>Two URLs in top 20, second has ≥25% impression share</td><td>High — likely cannibalizing</td><td>Verify live results and content overlap, then consolidate</td></tr>
+  <tr><td>Second URL has 10–25% share or ranks 20+</td><td>Watch</td><td>Strengthen the primary page and redirect internal links to it</td></tr>
+  <tr><td>One URL takes almost all impressions and another has only a few</td><td>Low / noise</td><td>Check whether the second URL is genuinely targeting the same intent</td></tr>
+</table>
+<p>Not every shared query is a problem. A homepage and a category page may both appear for a broad query. Focus on pages with the same intent and meaningful impression share.</p>
+
+<h2>What to do about it</h2>
+<ul>
+  <li><strong>Refresh the stronger page:</strong> choose the URL with better position, clicks, internal links or conversion value, and improve it with missing subtopics and internal links.</li>
+  <li><strong>Merge and redirect:</strong> if both pages contain unique value, combine them into one strong page and 301-redirect the weaker URL. Update navigation and internal links.</li>
+  <li><strong>Differentiate:</strong> if the pages serve genuinely different intents, adjust titles, H1s, content and internal anchors so they target distinct queries.</li>
+  <li><strong>Stop creating duplicates:</strong> run a preflight before writing any new article. If an existing URL gets impressions for the topic, refresh it instead of publishing a new one.</li>
+</ul>
+
+<h2>Pre-publish preflight</h2>
+<ol>
+  <li>Take the proposed topic or main query.</li>
+  <li>Search your Pages export for slugs and queries that overlap.</li>
+  <li>If a page already ranks for the topic, stop and refresh that page.</li>
+  <li>If two existing pages compete, resolve that before adding a third.</li>
+  <li>Verify in Search Console with query filters, then review the live SERP.</li>
+</ol>
+
+<div class="callout"><b>Use the tool:</b> StrikingRank runs an exact cannibalization check with <code>--combined</code> query-page rows, and otherwise flags the limitation and recommends manual verification. Its topic preflight returns STOP, CAUTION or CLEAR before you write.</div>
+<p>Cannibalization checks are cheaper than new content. One query-level check can save you from publishing a page that undermines an existing winner.</p>
+
+        <div class="cta-box">
+          <div>
+            <h3>Run this workflow with your own Search Console data</h3>
+            <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn ghost" href="/strikingrank/">See what's inside</a>
+          </div>
+        </div>
+      </div>
+      <section class="related">
+        <h2>Related guides</h2>
+        <div class="related-grid"><a class="related-card" href="/guides/refresh-or-create-new-article/"><span>Strategy</span>Refresh or Write New? How to Decide Before Publishing</a><a class="related-card" href="/guides/search-intent-google-search-console-queries/"><span>Strategy</span>How to Match Search Intent Using Search Console Queries</a><a class="related-card" href="/guides/programmatic-seo-ai-agents-search-console/"><span>Strategy</span>Programmatic SEO With AI Agents: A Search Console-First Workflow</a></div>
+      </section>
+    </div>
+  </article>
+</main>
+<footer class="site-footer"><div class="inner">
+  <div>© 2026 Umer Waqas · <a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">StrikingRank on Gumroad</a> · <a href="/strikingrank/">Product</a> · <a href="/guides/">20 guides</a></div>
+  <div class="links"><a href="/">Outpost</a><a href="/sitemap.xml">Sitemap</a><a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Gumroad</a></div>
+</div></footer>
+</body>
+</html>

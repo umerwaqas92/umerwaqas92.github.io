@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Claude Code SEO Workflow Using Google Search Console | StrikingRank Guides</title>
+  <meta name="description" content="How to set up a repeatable Claude Code SEO workflow with exports, a SKILL.md agent skill and an analyzer script — from GSC CSV to refreshed article.">
+  <link rel="canonical" href="https://umerwaqas92.github.io/guides/claude-code-seo-workflow-search-console/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A Claude Code SEO Workflow Using Google Search Console | StrikingRank Guides">
+  <meta property="og:description" content="How to set up a repeatable Claude Code SEO workflow with exports, a SKILL.md agent skill and an analyzer script — from GSC CSV to refreshed article.">
+  <meta property="og:url" content="https://umerwaqas92.github.io/guides/claude-code-seo-workflow-search-console/">
+  <meta property="og:image" content="https://umerwaqas92.github.io/assets/strikingrank/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Claude Code SEO Workflow Using Google Search Console | StrikingRank Guides">
+  <meta name="twitter:description" content="How to set up a repeatable Claude Code SEO workflow with exports, a SKILL.md agent skill and an analyzer script — from GSC CSV to refreshed article.">
+  <meta name="twitter:image" content="https://umerwaqas92.github.io/assets/strikingrank/cover.png">
+  <meta name="theme-color" content="#f4f1e8">
+  <link rel="icon" type="image/png" href="/assets/strikingrank/thumb.png">
+  <link rel="stylesheet" href="/assets/sr.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "A Claude Code SEO workflow using Google Search Console",
+    "description": "How to set up a repeatable Claude Code SEO workflow with exports, a SKILL.md agent skill and an analyzer script — from GSC CSV to refreshed article.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Person",
+      "name": "Umer Waqas",
+      "url": "https://umerwaqas92.github.io/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Umer Waqas",
+      "url": "https://umerwaqas92.github.io/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://umerwaqas92.github.io/guides/claude-code-seo-workflow-search-console/"
+    },
+    "image": "https://umerwaqas92.github.io/assets/strikingrank/cover.png",
+    "articleSection": "AI agents"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://umerwaqas92.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guides",
+        "item": "https://umerwaqas92.github.io/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "A Claude Code SEO workflow using Google Search Console",
+        "item": "https://umerwaqas92.github.io/guides/claude-code-seo-workflow-search-console/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+</div></header>
+<main>
+  <article>
+    <div class="narrow">
+      <header class="article-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>AI agents</span>
+        </nav>
+        <span class="pill blue">AI agents</span>
+        <h1>A Claude Code SEO workflow using Google Search Console</h1>
+        <p class="dek">How to set up a repeatable Claude Code SEO workflow with exports, a SKILL.md agent skill and an analyzer script — from GSC CSV to refreshed article.</p>
+        <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>7 min read</span></div>
+      </header>
+      <div class="article-body">
+        
+<p>Claude Code is strongest when it can read real project files and run small scripts. That makes it a good fit for an SEO workflow that starts with Google Search Console data instead of generic prompting.</p>
+<p>This is the workflow used by the StrikingRank skill, but you can reproduce the steps manually in any coding agent that has file access.</p>
+
+<h2>What you need</h2>
+<ul>
+  <li>A Google Search Console export: <code>Queries.csv</code> + <code>Pages.csv</code>, or a combined query–page CSV for exact cannibalization checks.</li>
+  <li>A folder for the site with your content, or at least a list of your target URLs.</li>
+  <li>Claude Code (or Codex, Cursor, OpenCode) with access to that folder.</li>
+  <li>Optional: a skill folder containing <code>SKILL.md</code>, references and a read-only Python analyzer.</li>
+</ul>
+
+<h2>Step 1 — Put the data in the project</h2>
+<p>Unzip the export into a folder such as <code>gsc-export/</code>. Do not paste thousands of rows into the chat. Let the agent read files so its computations are reproducible.</p>
+<pre><code>you: Here is my Search Console export in ./gsc-export.
+     Use only this data. First summarize the date window and row counts.</code></pre>
+
+<h2>Step 2 — Let a script compute the evidence</h2>
+<p>Ask the agent to run a read-only analyzer instead of doing arithmetic in its head. With StrikingRank installed, that is one command:</p>
+<pre><code>python3 scripts/gsc_analyze.py --gsc-dir ./gsc-export \
+  --topic "your article topic" \
+  --branded "yourbrand" \
+  --exclude-url "/staging/|/tag/" \
+  --out report.md</code></pre>
+<p>The output lists data hygiene notes, striking-distance pages, low-CTR targets, content gaps, a topic preflight verdict and an internal-link plan. If you only have separate Queries and Pages CSVs, the script marks cannibalization as unavailable.</p>
+
+<h2>Step 3 — Make a decision before drafting</h2>
+<p>Read the preflight section first. If it says STOP because an existing URL already targets the topic, do not ask for a new article. Ask for a refresh plan for that URL instead. This single rule prevents one of the most common AI SEO mistakes: publishing a near-duplicate page that competes with your own content.</p>
+<pre><code>you: Read report.md. If the preflight verdict is STOP, do not write
+     a new article. Recommend how to refresh the existing URL and
+     list the evidence and internal links to add.</code></pre>
+
+<h2>Step 4 — Draft with evidence</h2>
+<p>Once the topic is clear, give the agent verified product facts and ask for a structured article. A good output includes:</p>
+<ul>
+  <li>a TL;DR and an answer-first opening;</li>
+  <li>H2s built from real queries in the data;</li>
+  <li>4–8 internal links only to real URLs from the Pages export, with anchors drawn from ranking queries;</li>
+  <li>meta title ≤60 characters and meta description ≤155 characters;</li>
+  <li>a link-evidence table, fact-check notes and self-QA.</li>
+</ul>
+<p>If a fact is missing, the agent should flag it rather than invent it. Give it only approved product facts and a short list of prohibited claims.</p>
+
+<h2>Step 5 — Verify before publishing</h2>
+<ol>
+  <li>Open every internal-link target and confirm it resolves.</li>
+  <li>Check the live top 5–10 results for the primary query to confirm the article format matches intent.</li>
+  <li>Run a quick search for banned AI phrases, invented numbers and unsupported claims.</li>
+  <li>Publish, request indexing if needed, and set a 28-day reminder to compare GSC windows.</li>
+</ol>
+
+<h2>Install the skill instead of rebuilding it</h2>
+<p>StrikingRank packages this workflow as a skill you can drop into Claude Code, Codex, Cursor or OpenCode. It includes the SKILL.md rules, six reference guides, an analyzer script and sample fixtures. Download it from <a href="https://quickaidev.gumroad.com/l/iwzjycz">the StrikingRank Gumroad page</a> and install the folder in your agent’s skills directory.</p>
+
+<div class="callout"><b>Repeatability tip:</b> keep a short <code>seo-notes.md</code> in the project with your brand terms, excluded locales, product facts and date windows. The agent can read it every time, and you avoid repeating the same context in every prompt.</div>
+<p>The point of using Claude Code for SEO is not to type “write me a blog post.” It is to combine file access, a script that does honest math, and a writing prompt with guardrails — so every change is traceable to your own Search Console data.</p>
+
+        <div class="cta-box">
+          <div>
+            <h3>Run this workflow with your own Search Console data</h3>
+            <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn ghost" href="/strikingrank/">See what's inside</a>
+          </div>
+        </div>
+      </div>
+      <section class="related">
+        <h2>Related guides</h2>
+        <div class="related-grid"><a class="related-card" href="/guides/google-search-console-mcp-guide/"><span>AI agents</span>Google Search Console MCP: What It Is and How to Connect Your AI Agent</a><a class="related-card" href="/guides/seo-prompt-ai-agent-search-console/"><span>AI agents</span>The SEO Prompt for AI Agents That Reads Search Console First</a><a class="related-card" href="/guides/ai-write-seo-articles-without-invented-urls/"><span>AI agents</span>How to Make an AI Agent Write SEO Articles Without Inventing URLs or Facts</a></div>
+      </section>
+    </div>
+  </article>
+</main>
+<footer class="site-footer"><div class="inner">
+  <div>© 2026 Umer Waqas · <a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">StrikingRank on Gumroad</a> · <a href="/strikingrank/">Product</a> · <a href="/guides/">20 guides</a></div>
+  <div class="links"><a href="/">Outpost</a><a href="/sitemap.xml">Sitemap</a><a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Gumroad</a></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Find and Fix Low-CTR Pages in Google Search Console | StrikingRank Guides</title>
+  <meta name="description" content="Find high-impression, low-CTR pages in Google Search Console, diagnose why clicks are weak, and rewrite titles and meta descriptions without clickbait.">
+  <link rel="canonical" href="https://umerwaqas92.github.io/guides/search-console-low-ctr-pages/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Find and Fix Low-CTR Pages in Google Search Console | StrikingRank Guides">
+  <meta property="og:description" content="Find high-impression, low-CTR pages in Google Search Console, diagnose why clicks are weak, and rewrite titles and meta descriptions without clickbait.">
+  <meta property="og:url" content="https://umerwaqas92.github.io/guides/search-console-low-ctr-pages/">
+  <meta property="og:image" content="https://umerwaqas92.github.io/assets/strikingrank/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Find and Fix Low-CTR Pages in Google Search Console | StrikingRank Guides">
+  <meta name="twitter:description" content="Find high-impression, low-CTR pages in Google Search Console, diagnose why clicks are weak, and rewrite titles and meta descriptions without clickbait.">
+  <meta name="twitter:image" content="https://umerwaqas92.github.io/assets/strikingrank/cover.png">
+  <meta name="theme-color" content="#f4f1e8">
+  <link rel="icon" type="image/png" href="/assets/strikingrank/thumb.png">
+  <link rel="stylesheet" href="/assets/sr.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to find and fix low-CTR pages in Search Console",
+    "description": "Find high-impression, low-CTR pages in Google Search Console, diagnose why clicks are weak, and rewrite titles and meta descriptions without clickbait.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Person",
+      "name": "Umer Waqas",
+      "url": "https://umerwaqas92.github.io/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Umer Waqas",
+      "url": "https://umerwaqas92.github.io/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://umerwaqas92.github.io/guides/search-console-low-ctr-pages/"
+    },
+    "image": "https://umerwaqas92.github.io/assets/strikingrank/cover.png",
+    "articleSection": "Search Console"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://umerwaqas92.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guides",
+        "item": "https://umerwaqas92.github.io/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "How to find and fix low-CTR pages in Search Console",
+        "item": "https://umerwaqas92.github.io/guides/search-console-low-ctr-pages/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+</div></header>
+<main>
+  <article>
+    <div class="narrow">
+      <header class="article-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Search Console</span>
+        </nav>
+        <span class="pill blue">Search Console</span>
+        <h1>How to find and fix low-CTR pages in Search Console</h1>
+        <p class="dek">Find high-impression, low-CTR pages in Google Search Console, diagnose why clicks are weak, and rewrite titles and meta descriptions without clickbait.</p>
+        <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>6 min read</span></div>
+      </header>
+      <div class="article-body">
+        
+<p>Clicks are impressions multiplied by click-through rate. A page with thousands of impressions and a poor CTR is leaving demand on the table — but CTR depends on position, query type, brand demand and SERP layout. The goal is not to hit a universal number; it is to spot pages where the snippet is underperforming its opportunity.</p>
+
+<h2>Find the candidates</h2>
+<ol>
+  <li>Open <strong>Performance → Search results → Pages</strong> and set a 3-month window.</li>
+  <li>Look for pages with meaningful impressions (for example, 200+).</li>
+  <li>Focus on average positions where clicks are realistic — often positions 4–20. A page ranking 80 with 100 impressions is not a CTR problem.</li>
+  <li>Compare each page’s CTR with typical performance at its position. As a rough heuristic, higher positions usually earn more clicks, but benchmarks vary a lot between niches.</li>
+</ol>
+<p>The Queries tab can add context: the same page can have a healthy CTR for one query and a weak CTR for another, depending on what the searcher expects.</p>
+
+<h2>Diagnose before rewriting</h2>
+<table>
+  <tr><th>Symptom</th><th>Possible cause</th><th>What to check</th></tr>
+  <tr><td>Title is cut off or generic</td><td>No clear promise or query match</td><td>Search for the query and compare your snippet with competitors</td></tr>
+  <tr><td>Position 1–3, CTR still low</td><td>Navigational intent, AI Overview, ads, rich result or brand mismatch</td><td>Live SERP layout; consider whether clicks are achievable</td></tr>
+  <tr><td>Meta description is missing</td><td>Google generates its own snippet</td><td>Write a 140–155 character description grounded in the page</td></tr>
+  <tr><td>Title matches the query but clicks are low</td><td>Page promise is weaker or outdated compared with competitors</td><td>Refresh the page content and snippet together</td></tr>
+  <tr><td>Query has a different intent</td><td>Informational query served by a product page</td><td>Fix content or internal-link the right page instead of writing a misleading title</td></tr>
+</table>
+
+<h2>Rewrite titles and meta descriptions properly</h2>
+<ul>
+  <li><strong>Title:</strong> roughly 50–60 characters, primary phrase near the start, one truthful differentiator (number of steps, audience, year, comparison).</li>
+  <li><strong>Meta description:</strong> 140–155 characters. Summarize the actual answer and include the query phrase naturally; avoid vague marketing language.</li>
+  <li><strong>Consistency:</strong> the H1 and page body must deliver what the title promises. Otherwise the bounce becomes the next problem.</li>
+  <li><strong>No clickbait:</strong> fake urgency, invented awards or misleading claims hurt trust and can break your own claims discipline.</li>
+</ul>
+<p>Example: a title like “Object Counting Software Guide” can become “AI Object Counting App: How to Count Anything in Seconds” when the page actually explains the steps. It is clearer about intent and still honest about the content.</p>
+
+<h2>Test one change at a time</h2>
+<p>Write down the URL, query, current position, impressions, CTR and date. Update the title and meta. After 28 days, compare equal-length windows (last 28 days vs the previous 28 days) in Search Console. Keep an eye on position too: if position drops, the new title may not be the win you thought.</p>
+
+<h2>When CTR is not the real problem</h2>
+<ul>
+  <li><strong>Brand and navigational queries:</strong> people may click the first result regardless of your snippet.</li>
+  <li><strong>AI Overviews and featured snippets:</strong> answers in the SERP can reduce clicks even when impressions grow.</li>
+  <li><strong>Thin content:</strong> a better title can get a click, but a weak page will not keep the visitor.</li>
+</ul>
+
+<div class="callout"><b>Useful estimate:</b> multiplying impressions by the gap between expected and actual CTR gives an order-of-magnitude “missed clicks” estimate. Treat it as a prioritization aid, not a forecast.</div>
+<p>Start with the pages where a small snippet improvement is plausible, fix the content to match, and measure one step at a time.</p>
+
+        <div class="cta-box">
+          <div>
+            <h3>Run this workflow with your own Search Console data</h3>
+            <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn ghost" href="/strikingrank/">See what's inside</a>
+          </div>
+        </div>
+      </div>
+      <section class="related">
+        <h2>Related guides</h2>
+        <div class="related-grid"><a class="related-card" href="/guides/striking-distance-keywords-google-search-console/"><span>Search Console</span>How to Find Striking-Distance Keywords in Google Search Console</a><a class="related-card" href="/guides/export-google-search-console-csv/"><span>Search Console</span>How to Export Google Search Console Data to CSV (Queries &amp; Pages)</a><a class="related-card" href="/guides/search-console-queries-vs-pages-report/"><span>Search Console</span>Queries vs Pages Report in Search Console: What Each One Tells You</a></div>
+      </section>
+    </div>
+  </article>
+</main>
+<footer class="site-footer"><div class="inner">
+  <div>© 2026 Umer Waqas · <a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">StrikingRank on Gumroad</a> · <a href="/strikingrank/">Product</a> · <a href="/guides/">20 guides</a></div>
+  <div class="links"><a href="/">Outpost</a><a href="/sitemap.xml">Sitemap</a><a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Gumroad</a></div>
+</div></footer>
+</body>
+</html>

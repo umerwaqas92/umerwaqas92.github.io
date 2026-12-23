@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Make an AI Agent Write SEO Articles Without Inventing URLs or Facts | StrikingRank Guides</title>
+  <meta name="description" content="Practical guardrails for AI SEO writing: ground links in a real URL allowlist, require evidence tables, flag missing facts and add a verification checklist.">
+  <link rel="canonical" href="https://umerwaqas92.github.io/guides/ai-write-seo-articles-without-invented-urls/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Make an AI Agent Write SEO Articles Without Inventing URLs or Facts | StrikingRank Guides">
+  <meta property="og:description" content="Practical guardrails for AI SEO writing: ground links in a real URL allowlist, require evidence tables, flag missing facts and add a verification checklist.">
+  <meta property="og:url" content="https://umerwaqas92.github.io/guides/ai-write-seo-articles-without-invented-urls/">
+  <meta property="og:image" content="https://umerwaqas92.github.io/assets/strikingrank/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Make an AI Agent Write SEO Articles Without Inventing URLs or Facts | StrikingRank Guides">
+  <meta name="twitter:description" content="Practical guardrails for AI SEO writing: ground links in a real URL allowlist, require evidence tables, flag missing facts and add a verification checklist.">
+  <meta name="twitter:image" content="https://umerwaqas92.github.io/assets/strikingrank/cover.png">
+  <meta name="theme-color" content="#f4f1e8">
+  <link rel="icon" type="image/png" href="/assets/strikingrank/thumb.png">
+  <link rel="stylesheet" href="/assets/sr.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to make an AI agent write SEO articles without invented URLs or facts",
+    "description": "Practical guardrails for AI SEO writing: ground links in a real URL allowlist, require evidence tables, flag missing facts and add a verification checklist.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Person",
+      "name": "Umer Waqas",
+      "url": "https://umerwaqas92.github.io/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Umer Waqas",
+      "url": "https://umerwaqas92.github.io/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://umerwaqas92.github.io/guides/ai-write-seo-articles-without-invented-urls/"
+    },
+    "image": "https://umerwaqas92.github.io/assets/strikingrank/cover.png",
+    "articleSection": "AI agents"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://umerwaqas92.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guides",
+        "item": "https://umerwaqas92.github.io/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "How to make an AI agent write SEO articles without invented URLs or facts",
+        "item": "https://umerwaqas92.github.io/guides/ai-write-seo-articles-without-invented-urls/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+</div></header>
+<main>
+  <article>
+    <div class="narrow">
+      <header class="article-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>AI agents</span>
+        </nav>
+        <span class="pill blue">AI agents</span>
+        <h1>How to make an AI agent write SEO articles without invented URLs or facts</h1>
+        <p class="dek">Practical guardrails for AI SEO writing: ground links in a real URL allowlist, require evidence tables, flag missing facts and add a verification checklist.</p>
+        <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>6 min read</span></div>
+      </header>
+      <div class="article-body">
+        
+<p>AI writing agents are useful drafters, but left alone they will happily invent an internal URL that looks plausible, quote a statistic with no source, or claim a feature your product does not have. The fix is not a scarier prompt — it is a workflow with an allowlist, evidence requirements and a human review gate.</p>
+
+<h2>1. Give the agent a closed world of URLs</h2>
+<p>Do not ask an agent to “link to relevant pages.” Give it the actual URL list from your Search Console Pages export or sitemap and tell it to choose only from that list. Better still, require a link table with evidence for every link:</p>
+<table>
+  <tr><th>Anchor</th><th>Target URL</th><th>Evidence</th><th>Why</th></tr>
+  <tr><td>AI object counting app</td><td>https://example.com/ai-object-counting-app</td><td>Position 8.5 · 2,420 impressions</td><td>Striking distance and relevant conversion page</td></tr>
+  <tr><td>inventory counting app</td><td>https://example.com/inventory-counting-app</td><td>Position 17.8 · 280 impressions</td><td>Page-2 target for related queries</td></tr>
+</table>
+<p>If a target does not exist in the URL list, the agent must write “no matching real URL found” rather than filling the gap.</p>
+
+<h2>2. Separate source data from product claims</h2>
+<p>Search Console tells you nothing about your product features, pricing or guarantees. Pass those facts explicitly in a short brief, and add a list of prohibited claims. Tell the agent to flag anything missing as <code>MISSING FACT — NEEDS VERIFICATION</code> instead of making a best guess.</p>
+<ul>
+  <li>Good: “CountLens is a Flutter-based mobile app with on-device and optional cloud counting modes.” (from your brief)</li>
+  <li>Bad: “CountLens is the world’s most accurate object counting app.” (ranking/award claim with no source)</li>
+</ul>
+
+<h2>3. Require evidence labels</h2>
+<p>Ask the agent to tag each number as <strong>VERIFIED — GSC</strong>, <strong>ESTIMATE</strong> or <strong>UNVERIFIED — MANUAL</strong>. A CTR benchmark or “missed clicks” calculation is an estimate. Whether an existing page is cannibalizing another requires query–page rows or a manual Search Console check.</p>
+
+<h2>4. Ban repeated exact-match anchors</h2>
+<p>Agents tend to repeat the same keyword phrase whenever they link to the same page. Give a rule instead: use the target page’s real ranking queries as anchor candidates, phrase them naturally, and do not repeat the same exact anchor more than once in an article. Never link two pages that compete for the same intent.</p>
+
+<h2>5. Make the article facts checkable</h2>
+<p>A small review checklist catches most hallucinations in a minute:</p>
+<ol>
+  <li>Search the article for every URL and confirm it exists and returns 200.</li>
+  <li>Search for every number and check whether it came from the GSC export, the provided product brief or a named source.</li>
+  <li>Look for claims like “best,” “#1,” “guaranteed,” “free” or “double traffic” and verify or remove them.</li>
+  <li>Confirm the title/meta and H1 match what the article actually delivers.</li>
+  <li>Check that the article format matches the top 5 live results for the main query.</li>
+</ol>
+
+<h2>6. Put these rules in your skill, not only in the chat</h2>
+<p>When the instructions live in a reusable skill file, every new session inherits the same guardrails. StrikingRank’s <code>SKILL.md</code> and prompt guide include the URL, evidence, fact-safety and self-QA rules by default, plus an analyzer that outputs real URLs and their metrics.</p>
+
+<div class="callout"><b>Quick test:</b> ask your agent to write an article on a topic you already rank for. If it immediately drafts a new URL instead of asking about the existing page, it does not have a cannibalization rule. Add one.</div>
+<p>An AI agent that says “this fact is missing” or “I could not find a real URL for that” is more useful than one that produces confident fiction. Build the workflow so honesty is the easiest path.</p>
+
+        <div class="cta-box">
+          <div>
+            <h3>Run this workflow with your own Search Console data</h3>
+            <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn ghost" href="/strikingrank/">See what's inside</a>
+          </div>
+        </div>
+      </div>
+      <section class="related">
+        <h2>Related guides</h2>
+        <div class="related-grid"><a class="related-card" href="/guides/google-search-console-mcp-guide/"><span>AI agents</span>Google Search Console MCP: What It Is and How to Connect Your AI Agent</a><a class="related-card" href="/guides/claude-code-seo-workflow-search-console/"><span>AI agents</span>A Claude Code SEO Workflow Using Google Search Console</a><a class="related-card" href="/guides/seo-prompt-ai-agent-search-console/"><span>AI agents</span>The SEO Prompt for AI Agents That Reads Search Console First</a></div>
+      </section>
+    </div>
+  </article>
+</main>
+<footer class="site-footer"><div class="inner">
+  <div>© 2026 Umer Waqas · <a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">StrikingRank on Gumroad</a> · <a href="/strikingrank/">Product</a> · <a href="/guides/">20 guides</a></div>
+  <div class="links"><a href="/">Outpost</a><a href="/sitemap.xml">Sitemap</a><a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Gumroad</a></div>
+</div></footer>
+</body>
+</html>

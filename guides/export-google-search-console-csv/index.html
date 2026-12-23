@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Export Google Search Console Data to CSV (Queries &amp; Pages) | StrikingRank Guides</title>
+  <meta name="description" content="Step-by-step Google Search Console CSV exports for the Queries and Pages tables, plus the limits of separate exports and how to get query-page rows.">
+  <link rel="canonical" href="https://umerwaqas92.github.io/guides/export-google-search-console-csv/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Export Google Search Console Data to CSV (Queries &amp; Pages) | StrikingRank Guides">
+  <meta property="og:description" content="Step-by-step Google Search Console CSV exports for the Queries and Pages tables, plus the limits of separate exports and how to get query-page rows.">
+  <meta property="og:url" content="https://umerwaqas92.github.io/guides/export-google-search-console-csv/">
+  <meta property="og:image" content="https://umerwaqas92.github.io/assets/strikingrank/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Export Google Search Console Data to CSV (Queries &amp; Pages) | StrikingRank Guides">
+  <meta name="twitter:description" content="Step-by-step Google Search Console CSV exports for the Queries and Pages tables, plus the limits of separate exports and how to get query-page rows.">
+  <meta name="twitter:image" content="https://umerwaqas92.github.io/assets/strikingrank/cover.png">
+  <meta name="theme-color" content="#f4f1e8">
+  <link rel="icon" type="image/png" href="/assets/strikingrank/thumb.png">
+  <link rel="stylesheet" href="/assets/sr.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to export Google Search Console data to CSV",
+    "description": "Step-by-step Google Search Console CSV exports for the Queries and Pages tables, plus the limits of separate exports and how to get query-page rows.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Person",
+      "name": "Umer Waqas",
+      "url": "https://umerwaqas92.github.io/"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Umer Waqas",
+      "url": "https://umerwaqas92.github.io/"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://umerwaqas92.github.io/guides/export-google-search-console-csv/"
+    },
+    "image": "https://umerwaqas92.github.io/assets/strikingrank/cover.png",
+    "articleSection": "Search Console"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://umerwaqas92.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guides",
+        "item": "https://umerwaqas92.github.io/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "How to export Google Search Console data to CSV",
+        "item": "https://umerwaqas92.github.io/guides/export-google-search-console-csv/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <a class="brand" href="/strikingrank/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 9 L14 13 L20 5" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>StrikingRank</span></a>
+  <nav class="site-nav" aria-label="Main navigation"><a class="" href="/strikingrank/">StrikingRank</a><a class="" href="/guides/">Guides</a><a class="nav-cta" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get the skill — $19</a></nav>
+</div></header>
+<main>
+  <article>
+    <div class="narrow">
+      <header class="article-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span>/</span><a href="/guides/">Guides</a><span>/</span><span>Search Console</span>
+        </nav>
+        <span class="pill blue">Search Console</span>
+        <h1>How to export Google Search Console data to CSV</h1>
+        <p class="dek">Step-by-step Google Search Console CSV exports for the Queries and Pages tables, plus the limits of separate exports and how to get query-page rows.</p>
+        <div class="article-meta"><span>By <strong>Umer Waqas</strong></span><span>·</span><span>Updated December 23, 2026</span><span>·</span><span>5 min read</span></div>
+      </header>
+      <div class="article-body">
+        
+<p>CSV exports are the easiest way to analyze Search Console data in a spreadsheet or pipe it into an AI agent. The interface is simple, but there are a few details that decide whether your export is actually usable.</p>
+
+<h2>Export Queries and Pages from the Performance report</h2>
+<ol>
+  <li>Open Google Search Console and choose the site property.</li>
+  <li>Click <strong>Performance → Search results</strong>.</li>
+  <li>Pick your date range with the date filter. For comparisons, export two equal-length finalized windows; ignore the latest 2–3 days because data can still settle.</li>
+  <li>Choose <strong>Search type</strong> (Web is the usual default). Add Country or Device filters if you need them. Whatever filters are visible will apply to the export.</li>
+  <li>Open the <strong>Queries</strong> tab and click <strong>Export</strong>. Google lets you download a ZIP containing CSV files (or export to Google Sheets if that option is shown).</li>
+  <li>Switch to the <strong>Pages</strong> tab and export again. Keep both files.</li>
+</ol>
+
+<h2>What the files contain — and what they do not</h2>
+<p>The Queries export has columns such as <code>Top queries</code>, <code>Clicks</code>, <code>Impressions</code>, <code>CTR</code> and <code>Position</code>. The Pages export has <code>Top pages</code> and the same four metrics.</p>
+<p><strong>Important:</strong> the separate Queries and Pages exports are totals for each dimension. They do not tell you that a specific query triggered a specific page. That is why you cannot prove cannibalization from those two files alone. To analyze query–page pairs, export from the Search Analytics API with both <code>query</code> and <code>page</code> dimensions, or use a Search Console MCP connection that supports both.</p>
+
+<h2>Example CSV shape</h2>
+<pre><code>Top queries,Clicks,Impressions,CTR,Position
+ai object counting app,92,5400,1.70%,8.2
+how to count objects in photos,18,4900,0.37%,13.5</code></pre>
+<pre><code>Top pages,Clicks,Impressions,CTR,Position
+https://example.com/ai-object-counting-app,53,2420,2.19%,8.5
+https://example.com/count-objects-in-photos,23,3900,0.59%,13.2</code></pre>
+<p>Search Console exports may wrap or split some reports depending on the date range and filters. If you get several CSVs, check their headers before combining. Also be aware that Google anonymizes rare queries and may omit some rows in the UI.</p>
+
+<h2>Clean the data before analysis</h2>
+<ul>
+  <li>Strip tracking parameters such as <code>utm_*</code> and <code>gclid</code> from page URLs, and decide whether <code>www</code> and non-<code>www</code> versions should be merged.</li>
+  <li>Exclude staging/test URLs, tag or author archives you do not want to optimize, and locale folders you do not manage.</li>
+  <li>Keep a column for the date window and filters so you remember what the numbers represent.</li>
+  <li>Remove branded queries if you are measuring organic acquisition from new searches, or keep them in a separate view.</li>
+</ul>
+
+<h2>Use the export with an AI agent</h2>
+<p>Point your agent at the files and require it to compute everything from them. A simple local analyzer is often enough:</p>
+<pre><code>python3 scripts/gsc_analyze.py --gsc-dir ./gsc-export --topic "your article topic"</code></pre>
+<p>The script reads <code>Queries.csv</code> and <code>Pages.csv</code>, finds striking-distance rows, low-CTR targets and content gaps, and states clearly when cannibalization cannot be verified without query–page rows. If you have a combined query–page CSV, pass <code>--combined</code> instead.</p>
+
+<h2>When to use the API or MCP instead</h2>
+<table>
+  <tr><th>Method</th><th>Best for</th><th>Watch out for</th></tr>
+  <tr><td>CSV export</td><td>A quick one-off audit, sharing a snapshot with a team or agent</td><td>Separate totals, row limits, manual step</td></tr>
+  <tr><td>Search Analytics API</td><td>Scheduled reporting, query+page rows, filters and automation</td><td>Requires Google Cloud / OAuth setup and pagination handling</td></tr>
+  <tr><td>Search Console MCP</td><td>Letting Claude, ChatGPT, Cursor or Codex query data interactively</td><td>Use read-only credentials, confirm property and date filters</td></tr>
+</table>
+
+<div class="callout"><b>Accuracy tip:</b> write down the property, search type, date window and exclusions next to every exported file. “Position 12” means nothing if the window or filter changed between two exports.</div>
+<p>Once the CSV is clean, the analysis is usually straightforward: prioritize impressions with weak positions, check CTR against position, and always verify intent in the live results page before publishing or rewriting.</p>
+
+        <div class="cta-box">
+          <div>
+            <h3>Run this workflow with your own Search Console data</h3>
+            <p>StrikingRank packages the GSC analyzer, cannibalization preflight, internal-link plan and article prompt into one AI agent skill for Claude Code, Codex, Cursor and OpenCode.</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Get StrikingRank — $19</a>
+            <a class="btn ghost" href="/strikingrank/">See what's inside</a>
+          </div>
+        </div>
+      </div>
+      <section class="related">
+        <h2>Related guides</h2>
+        <div class="related-grid"><a class="related-card" href="/guides/striking-distance-keywords-google-search-console/"><span>Search Console</span>How to Find Striking-Distance Keywords in Google Search Console</a><a class="related-card" href="/guides/search-console-queries-vs-pages-report/"><span>Search Console</span>Queries vs Pages Report in Search Console: What Each One Tells You</a><a class="related-card" href="/guides/compare-search-console-date-ranges/"><span>Search Console</span>How to Compare Two Date Ranges in Google Search Console</a></div>
+      </section>
+    </div>
+  </article>
+</main>
+<footer class="site-footer"><div class="inner">
+  <div>© 2026 Umer Waqas · <a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">StrikingRank on Gumroad</a> · <a href="/strikingrank/">Product</a> · <a href="/guides/">20 guides</a></div>
+  <div class="links"><a href="/">Outpost</a><a href="/sitemap.xml">Sitemap</a><a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Gumroad</a></div>
+</div></footer>
+</body>
+</html>
