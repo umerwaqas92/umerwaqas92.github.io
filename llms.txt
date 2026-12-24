@@ -1,13 +1,13 @@
 # StrikingRank — StrikingRank site
 
-> StrikingRank is an AI agent skill that reads Google Search Console exports to find striking-distance opportunities, check cannibalization, plan real internal links, draft answer-first SEO articles, and run a 72-check SEO/AEO/GEO launch audit.
+> StrikingRank is an AI agent skill that reads Google Search Console exports to find striking-distance opportunities, check cannibalization, plan real internal links, draft answer-first SEO articles, run a 72-check SEO/AEO/GEO launch audit, and run a 10-part AI search visibility audit with GA4/Bing tracking templates.
 
 ## Product
 - [https://umerwaqas92.github.io/strikingrank/](https://umerwaqas92.github.io/strikingrank/): Product overview, what's inside, FAQ, real output screenshots.
 - [https://quickaidev.gumroad.com/l/iwzjycz](https://quickaidev.gumroad.com/l/iwzjycz): Gumroad listing ($4.99).
 
 ## Guides
-- [https://umerwaqas92.github.io/guides/](https://umerwaqas92.github.io/guides/): All 24 Search Console, AI SEO, AEO and GEO guides.
+- [https://umerwaqas92.github.io/guides/](https://umerwaqas92.github.io/guides/): All 26 Search Console, AI SEO, AEO and GEO guides.
 - [How to Find Striking-Distance Keywords in Google Search Console](https://umerwaqas92.github.io/guides/striking-distance-keywords-google-search-console/): Find striking-distance keywords in Google Search Console, prioritize positions 11–30 by impressions, and turn them into a practical refresh or content plan.
 - [How to Export Google Search Console Data to CSV (Queries & Pages)](https://umerwaqas92.github.io/guides/export-google-search-console-csv/): Step-by-step Google Search Console CSV exports for the Queries and Pages tables, plus the limits of separate exports and how to get query-page rows.
 - [Queries vs Pages Report in Search Console: What Each One Tells You](https://umerwaqas92.github.io/guides/search-console-queries-vs-pages-report/): Understand the difference between the Queries and Pages tabs in Google Search Console, why their totals differ, and when you need combined query-page rows.
@@ -32,3 +32,5 @@
 - [Search Console Regex Queries for Long-Tail, Question and Pricing Keywords](https://umerwaqas92.github.io/guides/search-console-regex-queries/): Copy-ready Google Search Console regex filters for 8+ word long-tail queries, questions, pricing and comparisons — plus how to turn results into edits.
 - [Bing Webmaster Tools AI Performance: How to Find Copilot Citation Gaps](https://umerwaqas92.github.io/guides/bing-webmaster-tools-ai-performance/): Use Bing Webmaster Tools AI Performance grounding queries to find pages Copilot cites but Bing barely ranks, and pages that rank without citations.
 - [How to Refresh Content Without Fake Freshness (2026 Guide)](https://umerwaqas92.github.io/guides/content-refresh-fake-freshness/): Google's 2026 quality rater guidelines flag fake dates and outdated pages. Here's how to refresh content honestly, what to change, and how to measure it.
+- [AI Search Visibility Audit: 10 Checks for ChatGPT, Perplexity and Copilot](https://umerwaqas92.github.io/guides/ai-search-visibility-audit/): Run a 10-part AI search visibility audit: crawler access, raw HTML, buyer questions, answer-first pages, schema, mentions, GBP, indexing and tracking.
+- [How to Track AI Visibility: GA4, Bing Webmaster Tools and Prompt Checks](https://umerwaqas92.github.io/guides/ai-visibility-tracking-ga4-bing/): Track AI visibility with GA4's AI Assistant channel, Bing Webmaster Tools AI Performance citations, a weekly buyer-prompt sheet, IndexNow and monthly comparisons.

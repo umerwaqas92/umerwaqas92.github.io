@@ -133,7 +133,7 @@
 
 <h2>AI crawler access and trust signals</h2>
 <ul>
-<li><strong>Crawl access first.</strong> Check <code>robots.txt</code>, meta robots and <code>X-Robots-Tag</code>; confirm Googlebot is not blocked. For AI search crawlers, read current vendor documentation for user-agent names (for example OAI-SearchBot and PerplexityBot) before changing rules, and record which ones you allow.</li>
+<li><strong>Crawl access first.</strong> Check <code>robots.txt</code>, meta robots and <code>X-Robots-Tag</code>; confirm Googlebot is not blocked. For AI search agents, verify current user-agent names in vendor docs (<code>OAI-SearchBot</code>, <code>PerplexityBot</code>, <code>Claude-SearchBot</code>; training crawlers such as <code>GPTBot</code> and <code>ClaudeBot</code> are separate) and test each with <code>curl -sI -A "&lt;bot&gt;" https://yourdomain.com/</code>. Record status codes and check CDN/WAF rules. Then confirm the answer exists in raw HTML without JavaScript (a Dec 2024 Vercel + MERJ study found major AI crawlers did not render JS).</li>
 <li><strong>Firewall and CDN.</strong> Some WAF and bot-fight settings block crawlers with 403s or challenge pages. Test key URLs with the intended user-agents.</li>
 <li><strong>Public, text-readable answers.</strong> A page behind a login wall or an answer rendered only in an image or client-side widget is hard to quote. Keep the core answer in crawlable HTML.</li>
 <li><strong>Trust signals are content, not markup.</strong> A real About page, Contact page, named author with a verifiable profile, accurate publish and update dates, and cited primary sources do more for credibility than another FAQ block.</li>
@@ -146,6 +146,10 @@
 
 <h2>Find the questions with Search Console regex</h2>
 <p>Before writing a single answer, pull long-tail queries (8+ words), question starts, pricing/buyer-intent and comparison queries from Performance → Search results → Query → Custom (regex). The <a href="/guides/search-console-regex-queries/">Search Console regex query guide</a> has the exact patterns and a worked example. Look for high impressions, low clicks and positions 4–20, confirm the page that already ranks, and answer the question near the top.</p>
+
+<h2>Run the 10-part AI search visibility audit</h2>
+<p>For a complete audit, use the <a href="/guides/ai-search-visibility-audit/">AI Search Visibility Audit: 10 Checks for ChatGPT, Perplexity and Copilot</a>. It covers crawler access, raw-HTML rendering, buyer-question mapping, answer-first structure, optional schema, off-site mentions, Google Business Profile, indexing and internal links, tracking and the monthly report.</p>
+<p>Measure the results with the <a href="/guides/ai-visibility-tracking-ga4-bing/">AI visibility tracking guide</a>: GA4's AI Assistant channel (recognized referrers only — a floor), Bing Webmaster Tools AI Performance citations, a weekly buyer-prompt sheet, IndexNow after changes, and month-to-month comparisons. Treat every assistant citation as a dated sample, not a guaranteed placement.</p>
 
 <h2>Common mistakes</h2>
 <ul><li><strong>Calling aggregate impressions AI mentions.</strong> Give each metric its source and scope.</li><li><strong>Adding a FAQ for every wording variant.</strong> Give one strong answer for each distinct question.</li><li><strong>Removing caveats to shorten the answer.</strong> Preserve any condition that changes what a reader should do.</li></ul>
@@ -178,7 +182,7 @@
   </article>
 </main>
 <footer class="site-footer"><div class="inner">
-  <div>© 2026 Umer Waqas · <a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">StrikingRank on Gumroad</a> · <a href="/strikingrank/">Product</a> · <a href="/guides/">24 guides</a></div>
+  <div>© 2026 Umer Waqas · <a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">StrikingRank on Gumroad</a> · <a href="/strikingrank/">Product</a> · <a href="/guides/">26 guides</a></div>
   <div class="links"><a href="/">Outpost</a><a href="/sitemap.xml">Sitemap</a><a href="https://quickaidev.gumroad.com/l/iwzjycz" target="_blank" rel="noopener">Gumroad</a></div>
 </div></footer>
 </body>
