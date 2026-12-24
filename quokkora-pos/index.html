@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quokkora POS — Documentation</title>
+<meta name="description" content="Quokkora POS help documentation: installation, requirements, demo and production setup, POS hardware, AI assistant, payments, WhatsApp, integrations, deployment and troubleshooting." />
+<style>
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --ink: #16181d;
+  --muted: #5b6472;
+  --line: #e2e6ec;
+  --brand: #ea580c;
+  --brand-soft: #fff3e8;
+  --code: #f2f4f7;
+  --ok: #0f7a45;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.68;
+  font-size: 15.5px;
+}
+a { color: #b44408; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1320px; margin: 0 auto; padding: 12px 22px;
+  display: flex; align-items: center; gap: 12px; justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.badge { display: inline-flex; align-items: center; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--muted); background: #fff; }
+.layout { max-width: 1320px; margin: 0 auto; padding: 26px 22px 70px; display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 26px; }
+nav.toc {
+  position: sticky; top: 74px; align-self: start; max-height: calc(100vh - 96px); overflow: auto;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 14px;
+  font-size: 13px;
+}
+nav.toc:before { content: "On this page"; display: block; font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.toc ul { list-style: none; margin: 0; padding-left: 0; }
+.toc ul ul { padding-left: 12px; margin-top: 2px; border-left: 1px solid var(--line); margin-left: 4px; }
+.toc li { margin: 2px 0; }
+.toc a { color: var(--muted); display: block; padding: 2px 6px; border-radius: 6px; }
+.toc a:hover { color: var(--brand); background: var(--brand-soft); text-decoration: none; }
+main { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 34px 38px; box-shadow: 0 8px 30px rgba(20, 25, 35, .04); }
+h1 { font-size: 34px; line-height: 1.18; letter-spacing: -.02em; margin: 0 0 12px; }
+h2 { font-size: 25px; letter-spacing: -.01em; margin: 42px 0 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 26px 0 8px; }
+h4 { font-size: 16px; margin: 18px 0 6px; }
+h1 + p { color: var(--muted); font-size: 16px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 8px 0 16px 22px; padding: 0; }
+li { margin: 5px 0; }
+strong { font-weight: 700; }
+blockquote { margin: 18px 0; padding: 14px 18px; border-left: 4px solid var(--brand); background: var(--brand-soft); border-radius: 0 10px 10px 0; }
+blockquote p:last-child { margin-bottom: 0; }
+pre { background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow: auto; font-size: 13px; line-height: 1.55; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: var(--code); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+pre code { border: 0; background: transparent; padding: 0; }
+img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 6px 22px rgba(20,25,35,.08); margin: 8px 0 6px; }
+p > em { color: var(--muted); font-size: 13px; display: block; margin-bottom: 18px; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0 22px; font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--code); font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
+.footnote { color: var(--muted); font-size: 12.5px; }
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; padding-top: 18px; }
+  nav.toc { position: static; max-height: 280px; }
+  main { padding: 24px 18px; }
+  h1 { font-size: 28px; }
+}
+@media print {
+  .topbar, nav.toc { display: none; }
+  .layout { display: block; max-width: none; padding: 0; }
+  main { border: 0; box-shadow: none; padding: 0; }
+  body { background: #fff; font-size: 12px; }
+  h2 { break-after: avoid; }
+  img { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="q" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#q)"/><circle cx="236" cy="232" r="118" fill="none" stroke="#fff" stroke-width="46"/><rect x="184" y="198" width="104" height="20" rx="10" fill="#fff"/><rect x="184" y="248" width="68" height="20" rx="10" fill="#fff"/><path d="M326 322 L410 406" stroke="#fff" stroke-width="48" stroke-linecap="round"/></svg>
+      Quokkora POS Documentation
+    </span>
+    <span class="badge">Version 2.0.2</span>
+  </div>
+</header>
+<div class="layout">
+  <nav class="toc" aria-label="Table of contents"><div class="toc">
+<ul>
+<li><a href="#what-is-included">What is included</a></li>
+<li><a href="#screenshots">Screenshots</a></li>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#support">Support</a></li>
+<li><a href="#third-party-credits-and-licensing">Third-party credits and licensing</a></li>
+<li><a href="#installation-setup-guide">Installation &amp; Setup Guide</a></li>
+<li><a href="#quick-start-demo-in-5-minutes">Quick start — demo in 5 minutes</a></li>
+<li><a href="#1-what-you-need">1. What you need</a><ul>
+<li><a href="#server-computer">Server / computer</a></li>
+<li><a href="#software">Software</a></li>
+</ul>
+</li>
+<li><a href="#2-package-contents">2. Package contents</a></li>
+<li><a href="#3-install-prerequisites">3. Install prerequisites</a><ul>
+<li><a href="#31-install-bun-recommended">3.1 Install Bun (recommended)</a></li>
+<li><a href="#32-install-and-start-postgresql">3.2 Install and start PostgreSQL</a></li>
+<li><a href="#33-optional-install-ocr-tools">3.3 Optional: install OCR tools</a></li>
+</ul>
+</li>
+<li><a href="#4-configure-env">4. Configure .env</a></li>
+<li><a href="#5-choose-your-installation-path">5. Choose your installation path</a><ul>
+<li><a href="#option-a-demo-install">Option A — Demo install</a></li>
+<li><a href="#option-b-clean-production-install-recommended-for-a-real-store">Option B — Clean production install (recommended for a real store)</a></li>
+<li><a href="#running-in-production">Running in production</a></li>
+</ul>
+</li>
+<li><a href="#6-first-login-and-essential-settings">6. First login and essential settings</a><ul>
+<li><a href="#demo-accounts-option-a-only">Demo accounts (Option A only)</a></li>
+<li><a href="#essential-setup-checklist">Essential setup checklist</a></li>
+<li><a href="#connecting-payment-gateways">Connecting payment gateways</a></li>
+</ul>
+</li>
+<li><a href="#7-ai-assistant-openrouter-optional">7. AI Assistant (OpenRouter, optional)</a><ul>
+<li><a href="#71-create-an-openrouter-api-key">7.1 Create an OpenRouter API key</a></li>
+<li><a href="#72-configure-the-assistant-in-the-app">7.2 Configure the assistant in the app</a></li>
+<li><a href="#73-speed-and-model-choice">7.3 Speed and model choice</a></li>
+<li><a href="#75-using-the-assistant">7.5 Using the assistant</a></li>
+<li><a href="#75-disable-the-assistant">7.5 Disable the assistant</a></li>
+</ul>
+</li>
+<li><a href="#8-ocr-photo-receipt-scanning-optional">8. OCR photo / receipt scanning (optional)</a><ul>
+<li><a href="#install-tesseract">Install Tesseract</a></li>
+<li><a href="#how-to-use-it">How to use it</a></li>
+</ul>
+</li>
+<li><a href="#9-email-smtp">9. Email &amp; SMTP</a></li>
+<li><a href="#10-scheduler-automated-jobs">10. Scheduler / automated jobs</a><ul>
+<li><a href="#set-the-secret">Set the secret</a></li>
+<li><a href="#trigger-every-minute">Trigger every minute</a></li>
+</ul>
+</li>
+<li><a href="#11-pos-hardware-and-terminals">11. POS hardware and terminals</a><ul>
+<li><a href="#terminals">Terminals</a></li>
+<li><a href="#common-hardware">Common hardware</a></li>
+<li><a href="#store-specific-modes">Store-specific modes</a></li>
+</ul>
+</li>
+<li><a href="#12-one-command-vps-deployment-deploysh">12. One-command VPS deployment (deploy.sh)</a><ul>
+<li><a href="#what-it-installs-on-the-vps">What it installs on the VPS</a></li>
+<li><a href="#requirements_1">Requirements</a></li>
+<li><a href="#run-it">Run it</a></li>
+<li><a href="#what-it-asks">What it asks</a></li>
+<li><a href="#after-it-finishes">After it finishes</a></li>
+<li><a href="#redeploying-updating">Redeploying / updating</a></li>
+<li><a href="#notes-and-limits">Notes and limits</a></li>
+</ul>
+</li>
+<li><a href="#13-production-deployment-checklist">13. Production deployment checklist</a><ul>
+<li><a href="#application">Application</a></li>
+<li><a href="#process-manager-examples">Process manager examples</a></li>
+<li><a href="#backups">Backups</a></li>
+<li><a href="#security-notes">Security notes</a></li>
+</ul>
+</li>
+<li><a href="#14-troubleshooting">14. Troubleshooting</a></li>
+<li><a href="#15-reset-reinstall-and-backups">15. Reset, reinstall and backups</a><ul>
+<li><a href="#reset-to-a-clean-database-destructive-deletes-all-data">Reset to a clean database (destructive — deletes all data)</a></li>
+<li><a href="#re-run-the-installer">Re-run the installer</a></li>
+<li><a href="#backups_1">Backups</a></li>
+<li><a href="#demo-credentials-and-security">Demo credentials and security</a></li>
+</ul>
+</li>
+<li><a href="#16-post-install-verification-checklist">16. Post-install verification checklist</a></li>
+<li><a href="#17-command-cheat-sheet">17. Command cheat sheet</a></li>
+<li><a href="#need-more-help">Need more help?</a></li>
+<li><a href="#customizing-the-application">Customizing the application</a><ul>
+<li><a href="#brand-colours-icons-and-landing-page">Brand, colours, icons and landing page</a></li>
+<li><a href="#store-types-and-modules">Store types and modules</a></li>
+<li><a href="#users-roles-and-permissions">Users, roles and permissions</a></li>
+<li><a href="#languages-and-right-to-left-support">Languages and right-to-left support</a></li>
+<li><a href="#payments-whatsapp-and-sales-channels">Payments, WhatsApp and sales channels</a></li>
+<li><a href="#running-behind-a-sub-path-or-custom-domain">Running behind a sub-path or custom domain</a></li>
+<li><a href="#adding-a-new-guide-to-the-in-app-docs">Adding a new guide to the in-app docs</a></li>
+</ul>
+</li>
+<li><a href="#license-support-and-credits">License, support and credits</a></li>
+</ul>
+</div>
+</nav>
+  <main>
+<h1 id="quokkora-pos-documentation">Quokkora POS — Documentation</h1>
+<p><strong>Version 2.0.2</strong> · Next.js 16 · React 19 · TypeScript · Prisma · PostgreSQL</p>
+<p>Quokkora POS is a complete self-hosted Point of Sale, Inventory, Restaurant and Accounting system. Run retail shops, supermarkets, pharmacies, cafés and restaurants from one modern dashboard — with an offline-ready POS, barcode and camera scanning, batch and expiry tracking, purchasing, loyalty, quotations, self-order kiosk, customer display, double-entry accounting, 31 reports and a built-in AI assistant.</p>
+<p>Buyers receive the full source code, demo seed data, a one-command VPS deploy script, a 52-page in-app user guide and this documentation. No monthly subscription and no per-store fees.</p>
+<h2 id="what-is-included">What is included</h2>
+<ul>
+<li>Full Next.js 16 source code (<code>src/</code>, <code>prisma/</code>, <code>public/</code>, <code>scripts/</code>), TypeScript strict mode, Tailwind CSS v4 and shadcn/ui.</li>
+<li>Prisma schema and demo seed for PostgreSQL.</li>
+<li>One-command Ubuntu/Debian VPS installer (<code>deploy.sh</code>) with Nginx, HTTPS, Bun and optional Tesseract OCR.</li>
+<li>In-app documentation at <code>/docs</code> (52 guides, FAQ, troubleshooting and glossary) plus this offline help file.</li>
+<li><code>CHANGELOG.md</code>, <code>Documentation/THIRD_PARTY_LICENSES.md</code> and online documentation for quick access.</li>
+<li>Seller&rsquo;s Envato Market license (Regular or Extended, as purchased on CodeCanyon).</li>
+</ul>
+<blockquote>
+<p><strong>Demo accounts (included seed data):</strong>
+- Admin: <code>admin@example.com</code> / <code>admin123</code>
+- Cashier: <code>cashier@example.com</code> / <code>cashier123</code></p>
+<p>On a real installation, sign in with the account you create in the installer and change any demo passwords before going live.</p>
+</blockquote>
+<h2 id="screenshots">Screenshots</h2>
+<p><img alt="Quokkora Assistant" src="screenshots/07-assistant.jpg" /></p>
+<p><em>Quokkora Assistant — built-in OpenRouter AI agent that answers from live store data and can create, update, bulk-import or delete records with permission checks and audit logs.</em></p>
+<p><img alt="Dashboard" src="screenshots/01-dashboard.jpg" /></p>
+<p><em>Dashboard — daily sales, profit, low-stock alerts, top products and recent activity.</em></p>
+<p><img alt="Point of Sale" src="screenshots/02-pos.jpg" /></p>
+<p><em>Point of Sale — search, barcode scanning, order discount, split payments and receipts.</em></p>
+<p><img alt="Inventory" src="screenshots/03-inventory.jpg" /></p>
+<p><em>Inventory — multi-store stock, low-stock alerts, batches, adjustments, transfers and stock takes.</em></p>
+<p><img alt="Reports" src="screenshots/04-reports.jpg" /></p>
+<p><em>Reports — 31 built-in reports with CSV, Excel and PDF export.</em></p>
+<p><img alt="Restaurant" src="screenshots/05-restaurant.jpg" /></p>
+<p><em>Restaurant workspace — floor, tables, KOTs, menu, recipes and trading-day reports.</em></p>
+<p><img alt="Accounting" src="screenshots/06-accounting.jpg" /></p>
+<p><em>Accounting — chart of accounts, double-entry journal, statements and reports.</em></p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong>Bun 1.1+</strong> (recommended) or Node.js 20+, and npm/bun package manager.</li>
+<li><strong>PostgreSQL 14+</strong> (local or hosted).</li>
+<li>A modern browser (Chrome, Edge, Firefox or Safari) for the back office and POS.</li>
+<li>Optional: OpenRouter API key for the AI assistant; Tesseract OCR for photo/receipt parsing; SMTP account for email; payment gateway / WhatsApp / Shopify / WooCommerce credentials entered in Settings; 80 mm/58 mm thermal printer, cash drawer or barcode scanner for POS hardware features.</li>
+</ul>
+<h2 id="support">Support</h2>
+<ul>
+<li>Use the <strong>CodeCanyon item support</strong> tab/comments for installation, configuration and bug reports. Include your server environment and exact error text.</li>
+<li>Please read your Envato Market license for what is included: the Regular License covers a single end product, and the Extended License covers a product sold to end users.</li>
+<li>The item includes 6 months of support from the purchase date when support is offered. Customizations and third-party account issues are outside standard item support.</li>
+</ul>
+<h2 id="third-party-credits-and-licensing">Third-party credits and licensing</h2>
+<p>Quokkora POS uses open-source packages (MIT, Apache-2.0, ISC, BSD and MIT-0) and Google Fonts (Geist, SIL OFL 1.1). Full credits and links are in <code>Documentation/THIRD_PARTY_LICENSES.md</code>.</p>
+<p>All demo product names, customers, suppliers, sales and accounting entries are fictional seed data. No third-party premium assets are included. Do not resell the raw source code as a competing item; customize it for your own store or client project.</p>
+<hr />
+<h2 id="installation-setup-guide">Installation &amp; Setup Guide</h2>
+<p>The complete setup guide follows. It covers a five-minute demo install, clean production install via <code>/install</code>, <code>.env</code> options, AI assistant and OCR, SMTP and cron, POS hardware, one-command VPS deployment, production checklist, troubleshooting, backups and a command cheat sheet.</p>
+<h2 id="quick-start-demo-in-5-minutes">Quick start — demo in 5 minutes</h2>
+<blockquote>
+<p><strong>Best for:</strong> evaluating Quokkora POS with the included demo store, products, sales and restaurant data.</p>
+</blockquote>
+<p><strong>Prerequisites:</strong> Bun 1.1+, PostgreSQL 14+ running locally, and this project unzipped in a folder.</p>
+<pre><code class="language-bash"># 1. Go to the project folder
+cd quokkora-pos
+
+# 2. Install dependencies
+bun install
+
+# 3. Create your environment file and edit DATABASE_URL + AUTH_SECRET
+cp .env.example .env
+
+# 4. Create the database tables and load the demo data
+bun run setup
+
+# 5. Start Quokkora POS
+bun run dev
+</code></pre>
+<p>Open <strong>http://localhost:3000/login</strong> and sign in:</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Email</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Administrator</td>
+<td><code>admin@example.com</code></td>
+<td><code>admin123</code></td>
+</tr>
+<tr>
+<td>Cashier</td>
+<td><code>cashier@example.com</code></td>
+<td><code>cashier123</code></td>
+</tr>
+</tbody>
+</table>
+<p>The demo seeds three stores — <strong>Main Store</strong>, <strong>Downtown Branch</strong> and <strong>Spice Garden Restaurant</strong>. Switch between them from the store selector in the top bar.</p>
+<blockquote>
+<p>🚀 <strong>Have a VPS?</strong> You can skip manual server setup with <a href="#12-one-command-vps-deployment-deploysh"><code>deploy.sh</code></a> — it asks a few questions and automatically deploys Quokkora POS, PostgreSQL, Nginx, HTTPS and OCR to an Ubuntu/Debian server.</p>
+<p>⚠️ <strong>Before going live:</strong> change the demo passwords, update your business details under <strong>Settings → Company</strong>, and use a strong <code>AUTH_SECRET</code>. Better yet, follow <a href="#option-b-clean-production-install-recommended-for-a-real-store">Option B</a> to install without demo data.</p>
+</blockquote>
+<hr />
+<h2 id="1-what-you-need">1. What you need</h2>
+<h3 id="server-computer">Server / computer</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Minimum</th>
+<th>Recommended</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>2 cores</td>
+<td>4+ cores</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>2 GB</td>
+<td>4 GB+</td>
+</tr>
+<tr>
+<td>Disk</td>
+<td>1 GB free</td>
+<td>5 GB+ free (database, backups, uploads)</td>
+</tr>
+<tr>
+<td>OS</td>
+<td>macOS, Linux, Windows (with WSL2 recommended)</td>
+<td>macOS 13+, Ubuntu 22.04+ or similar</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Low-RAM machine?</strong> The POS itself is light. Quokkora Assistant runs on OpenRouter, so no AI model runs on the server or your computer — only the API key is needed. See <a href="#7-ai-assistant-openrouter-optional">AI Assistant</a>.</p>
+</blockquote>
+<h3 id="software">Software</h3>
+<table>
+<thead>
+<tr>
+<th>Software</th>
+<th>Version</th>
+<th>Needed for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bun</strong></td>
+<td>1.1+ (recommended)</td>
+<td>Install, build and run commands in this guide</td>
+</tr>
+<tr>
+<td><strong>Node.js</strong></td>
+<td>20.9+ (only if not using Bun)</td>
+<td>Next.js 16 runtime fallback</td>
+</tr>
+<tr>
+<td><strong>PostgreSQL</strong></td>
+<td>14+ (16 recommended)</td>
+<td>Database</td>
+</tr>
+<tr>
+<td><strong>OpenRouter API key</strong></td>
+<td>—</td>
+<td>Optional AI assistant (create at openrouter.ai/keys)</td>
+</tr>
+<tr>
+<td><strong>Tesseract OCR</strong></td>
+<td>5.x</td>
+<td>Optional image / receipt OCR</td>
+</tr>
+<tr>
+<td><strong>Git</strong></td>
+<td>Latest</td>
+<td>Getting updates (optional)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-package-contents">2. Package contents</h2>
+<pre><code>quokkora-pos/
+├── Documentation/
+│   ├── documentation.html   # Full help file (also included online)
+│   ├── documentation.md     # Editable source of the help file
+│   ├── THIRD_PARTY_LICENSES.md
+│   └── screenshots/         # Product screens used in the guide
+├── prisma/
+│   ├── schema.prisma        # Database schema (PostgreSQL)
+│   └── seed.ts              # Demo data: roles, stores, products, sales, restaurant menu
+├── public/                  # Static assets, PWA files, uploads (public/uploads)
+├── scripts/                 # Developer helpers (smoke test, dev token, etc.)
+├── src/
+│   ├── app/                 # Next.js App Router pages + API routes
+│   ├── components/          # UI, POS, Restaurant, Kiosk, shell and charts
+│   └── lib/                 # Auth, permissions, pricing, inventory, accounting, AI agent, OCR
+├── .env.example             # Environment template
+├── CHANGELOG.md             # Release notes
+├── deploy.sh                # One-command Ubuntu/Debian VPS deploy script
+├── package.json             # Scripts and dependencies
+├── README.md                # Project overview
+└── SETUP_GUIDE.md           # This guide
+</code></pre>
+<p>Inside the running app, the built-in <strong>Docs</strong> area (<code>/docs</code>) contains 52 feature guides and troubleshooting articles for daily use. The same content and the full setup guide are available in <code>Documentation/documentation.html</code> (and online — see section 2a).</p>
+<hr />
+<h2 id="3-install-prerequisites">3. Install prerequisites</h2>
+<h3 id="31-install-bun-recommended">3.1 Install Bun (recommended)</h3>
+<pre><code class="language-bash"># macOS / Linux
+curl -fsSL https://bun.sh/install | bash
+
+# Verify
+bun --version
+</code></pre>
+<p>On Windows, use PowerShell:</p>
+<pre><code class="language-powershell">powershell -c &quot;irm bun.sh/install.ps1 | iex&quot;
+</code></pre>
+<h3 id="32-install-and-start-postgresql">3.2 Install and start PostgreSQL</h3>
+<p><strong>macOS (Homebrew):</strong></p>
+<pre><code class="language-bash">brew install postgresql@16
+brew services start postgresql@16
+</code></pre>
+<p><strong>Ubuntu / Debian:</strong></p>
+<pre><code class="language-bash">sudo apt update
+sudo apt install -y postgresql postgresql-contrib
+sudo systemctl enable --now postgresql
+</code></pre>
+<p><strong>Windows:</strong> install PostgreSQL from the official installer, remember the <code>postgres</code> password, and use a URL such as <code>postgresql://postgres:YOUR_PASSWORD@localhost:5432/quokkora_pos?schema=public</code>.</p>
+<p>Create a database (or let Prisma create it if your user has permission):</p>
+<pre><code class="language-bash">createdb quokkora_pos
+</code></pre>
+<p>Typical local connection strings:</p>
+<pre><code class="language-env"># macOS / Linux (local peer or trust auth, no password)
+DATABASE_URL=&quot;postgresql://YOUR_USERNAME@localhost:5432/quokkora_pos?schema=public&quot;
+
+# With password (common on Windows / hosted databases)
+DATABASE_URL=&quot;postgresql://postgres:YOUR_PASSWORD@localhost:5432/quokkora_pos?schema=public&quot;
+</code></pre>
+<h3 id="33-optional-install-ocr-tools">3.3 Optional: install OCR tools</h3>
+<p>You can skip this at first — the POS works without it. The AI assistant uses OpenRouter and only needs <code>OPENROUTER_API_KEY</code> in <code>.env</code> (no model download needed).</p>
+<pre><code class="language-bash"># macOS
+brew install tesseract
+
+# Ubuntu / Debian
+sudo apt install -y tesseract-ocr tesseract-ocr-ara tesseract-ocr-fra
+
+# Windows: install Tesseract from the UB Mannheim build.
+# If Tesseract is not on PATH, set TESSERACT_PATH in .env to tesseract.exe.
+</code></pre>
+<hr />
+<h2 id="4-configure-env">4. Configure <code>.env</code></h2>
+<p>Copy the template and edit it:</p>
+<pre><code class="language-bash">cp .env.example .env
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DATABASE_URL</code></td>
+<td><strong>Yes</strong></td>
+<td>—</td>
+<td>PostgreSQL connection string.</td>
+</tr>
+<tr>
+<td><code>AUTH_SECRET</code></td>
+<td><strong>Yes</strong></td>
+<td>—</td>
+<td>Signs session cookies and reset/2FA tokens. Use a long random string in production.</td>
+</tr>
+<tr>
+<td><code>APP_URL</code></td>
+<td><strong>Yes</strong></td>
+<td><code>http://localhost:3000</code></td>
+<td>Public base URL used in emails, password-reset links, public receipt/quotation links and cron commands.</td>
+</tr>
+<tr>
+<td><code>CRON_SECRET</code></td>
+<td>Production</td>
+<td><code>dev-cron-secret</code></td>
+<td>Secret for the <code>/api/cron</code> scheduler endpoint. Set a random value in production.</td>
+</tr>
+<tr>
+<td><code>OPENROUTER_API_KEY</code></td>
+<td>For assistant</td>
+<td>—</td>
+<td>OpenRouter API key for Quokkora Assistant. Get one at openrouter.ai/keys.</td>
+</tr>
+<tr>
+<td><code>OPENROUTER_MODEL</code></td>
+<td>No</td>
+<td><code>openrouter/free</code></td>
+<td>OpenRouter model ID. <code>openrouter/free</code> is the free auto-router; <code>openrouter/auto</code> or any tool-capable model ID also works.</td>
+</tr>
+<tr>
+<td><code>TESSERACT_PATH</code></td>
+<td>No</td>
+<td>auto-detect</td>
+<td>Full path to the Tesseract binary if it is not found automatically.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Generate strong secrets:</strong></p>
+<pre><code class="language-bash">openssl rand -hex 32
+</code></pre>
+<p>Use a different value for <code>AUTH_SECRET</code> and <code>CRON_SECRET</code>.</p>
+<p><strong>Example production <code>.env</code>:</strong></p>
+<pre><code class="language-env">DATABASE_URL=&quot;postgresql://quokkora:strong-db-password@localhost:5432/quokkora_pos?schema=public&quot;
+AUTH_SECRET=&quot;paste-a-64-character-random-hex-string-here&quot;
+APP_URL=&quot;https://pos.yourdomain.com&quot;
+CRON_SECRET=&quot;paste-another-random-hex-string-here&quot;
+
+# Optional AI assistant (OpenRouter)
+OPENROUTER_API_KEY=&quot;sk-or-v1-your-key-here&quot;
+OPENROUTER_MODEL=&quot;openrouter/free&quot;
+
+# Optional OCR override (only if Tesseract is not found automatically)
+# TESSERACT_PATH=&quot;/opt/homebrew/bin/tesseract&quot;
+</code></pre>
+<blockquote>
+<p><strong>Never commit <code>.env</code></strong> to Git. <code>.env.example</code> only contains safe placeholders.</p>
+</blockquote>
+<hr />
+<h2 id="5-choose-your-installation-path">5. Choose your installation path</h2>
+<h3 id="option-a-demo-install">Option A — Demo install</h3>
+<p>Use this for evaluation, demos or training.</p>
+<pre><code class="language-bash">bun install
+bun run setup        # prisma db push + demo seed
+bun run dev          # http://localhost:3000
+</code></pre>
+<p>What <code>bun run setup</code> does:</p>
+<ol>
+<li>Creates/syncs all database tables (<code>prisma db push</code>).</li>
+<li>Seeds roles and permissions, three stores, terminals, sample products, customers, suppliers, sales, expenses, accounting mappings and a restaurant menu.</li>
+<li>Creates the demo accounts <code>admin@example.com</code> and <code>cashier@example.com</code>.</li>
+</ol>
+<blockquote>
+<p>Re-running the seed on a database that already has data is not recommended. For a clean start, recreate the database and run <code>bun run setup</code> again, or use Option B.</p>
+</blockquote>
+<h3 id="option-b-clean-production-install-recommended-for-a-real-store">Option B — Clean production install (recommended for a real store)</h3>
+<p>This gives you an empty, professional installation with <strong>no demo products or sales</strong>.</p>
+<pre><code class="language-bash"># 1. Install dependencies
+bun install
+
+# 2. Create the database tables only — do NOT run the demo seed
+bun run db:push
+
+# 3. Build and start
+bun run build
+bun run start
+</code></pre>
+<p>Open <strong>http://localhost:3000/install</strong> (or <code>https://pos.yourdomain.com/install</code> after deployment) and complete the one-time installation wizard:</p>
+<ol>
+<li><strong>Your business</strong> — business name, legal name, email, phone, address, country, currency and timezone.</li>
+<li><strong>First store</strong> — store name; creates <code>MAIN</code> store and its first till <code>Counter 1</code>.</li>
+<li><strong>Administrator account</strong> — your name, email and a password of at least 8 characters.</li>
+<li><strong>Installation mode</strong> — choose <strong>Single business</strong> for one company, or <strong>SaaS mode</strong> to also enable the workspace admin, plans and tenant records.</li>
+</ol>
+<p>The wizard creates the company, first store/terminal, administrator, role permissions, tax groups, units, chart of accounts and posting mappings, fiscal year, languages and payment methods in one transaction.</p>
+<p>After it finishes, sign in at <code>/login</code> with the administrator account you just created. The installer only runs once.</p>
+<blockquote>
+<p>Keep the database empty before opening <code>/install</code>. If the database already contains a company and a super-admin user (for example after the demo seed), the wizard shows “Quokkora POS is already installed”.</p>
+</blockquote>
+<h3 id="running-in-production">Running in production</h3>
+<pre><code class="language-bash">bun run build
+bun run start
+</code></pre>
+<p>The server listens on port <code>3000</code> by default. Use a process manager and reverse proxy in production — see <a href="#12-one-command-vps-deployment-deploysh">One-command VPS deployment</a> and the <a href="#13-production-deployment-checklist">Production deployment checklist</a>.</p>
+<hr />
+<h2 id="6-first-login-and-essential-settings">6. First login and essential settings</h2>
+<h3 id="demo-accounts-option-a-only">Demo accounts (Option A only)</h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Email</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Administrator (super admin)</td>
+<td><code>admin@example.com</code></td>
+<td><code>admin123</code></td>
+</tr>
+<tr>
+<td>Cashier</td>
+<td><code>cashier@example.com</code></td>
+<td><code>cashier123</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="essential-setup-checklist">Essential setup checklist</h3>
+<p>Work through these in order. Most are under <strong>Settings</strong> in the sidebar.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Where to go</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Change the admin password</td>
+<td>Top-right account menu → Profile / Security</td>
+<td>Do this first if you used the demo seed.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Set business details, logo and receipt branding</td>
+<td><strong>Settings → Company</strong> and <strong>Settings → Branding</strong></td>
+<td>Logo, favicon, receipt header/footer, accent colour.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Check currency, tax, timezone and formats</td>
+<td><strong>Settings → Company</strong>, <strong>Regional</strong>, <strong>Pricing</strong></td>
+<td>Set default currency symbol, decimals, date format, tax groups.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Add your stores and tills</td>
+<td><strong>Stores</strong> and <strong>Terminals</strong></td>
+<td>Each store gets a short code (e.g. <code>MAIN</code>, <code>DOWN</code>, <code>REST</code>).</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Create staff users and roles</td>
+<td><strong>Users</strong> and <strong>Roles</strong></td>
+<td>Assign role permissions carefully; dangerous permissions are flagged.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Configure POS behaviour and receipt</td>
+<td><strong>Settings → POS</strong>, <strong>Receipt</strong> and <strong>Payment Methods</strong></td>
+<td>Layout, receipt width 58/80 mm, cash/card/mobile money.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Add products, categories, units and opening stock</td>
+<td><strong>Products</strong>, <strong>Catalog</strong>, <strong>Inventory</strong></td>
+<td>Or use <strong>Products → Import</strong> / bulk images.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Add customers and suppliers</td>
+<td><strong>Customers</strong>, <strong>Suppliers</strong></td>
+<td>Credit limits, loyalty, opening balances.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Connect email (optional but recommended)</td>
+<td><strong>Settings → Email &amp; SMTP</strong></td>
+<td>Needed for password resets and scheduled reports.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Set up cron (optional)</td>
+<td><strong>Settings → Scheduler</strong></td>
+<td>Runs low-stock alerts, scheduled reports and integrations.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Enable the AI assistant (optional)</td>
+<td><strong>Settings → AI Assistant</strong></td>
+<td>See the next section.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Connect payment gateways (optional)</td>
+<td><strong>Settings → Payment Gateways</strong></td>
+<td>Look below for provider fields and webhook URLs.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Open <code>System Health</code></td>
+<td><strong>System Health</strong></td>
+<td>Confirms database, uploads folder, cron and app health.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="connecting-payment-gateways">Connecting payment gateways</h3>
+<p>Open <strong>Settings → Payment Gateways</strong>, choose a provider, enter its keys, enable it and select <strong>Test</strong> or <strong>Live</strong> mode. Every provider&rsquo;s webhook URL is <code>/api/webhooks/gateway/&lt;provider&gt;</code> on your public <code>APP_URL</code> (for example <code>https://your-domain/api/webhooks/gateway/flutterwave</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Fields</th>
+<th>Live behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stripe</strong></td>
+<td>Publishable key, Secret key, Webhook signing secret</td>
+<td>Checkout Session QR/link, polling + signed webhooks, live refunds.</td>
+</tr>
+<tr>
+<td><strong>Flutterwave</strong></td>
+<td>Public key, Secret key, Webhook secret hash</td>
+<td>Hosted Checkout link QR/link + reference verification polling; test account wired and verified in this build. Some dashboards reject ngrok URLs for webhooks — polling still confirms the payment.</td>
+</tr>
+<tr>
+<td><strong>Razorpay</strong></td>
+<td>Key ID, Key secret, Webhook secret</td>
+<td>Payment Link QR/link + status polling + webhook signature check.</td>
+</tr>
+<tr>
+<td><strong>Paystack</strong></td>
+<td>Public key, Secret key</td>
+<td>Transaction initialize + verify polling + webhook signature check.</td>
+</tr>
+<tr>
+<td><strong>Mercado Pago</strong></td>
+<td>Public key, Access token</td>
+<td>Checkout Preference QR/link + payment search polling.</td>
+</tr>
+<tr>
+<td><strong>UPI</strong></td>
+<td>UPI ID (VPA), Payee name, optional API key/secret</td>
+<td>Static <code>upi://</code> QR with exact amount/reference; staff confirm payment received.</td>
+</tr>
+</tbody>
+</table>
+<p>Kiosk pay-at-kiosk uses the same live Checkout flow for enabled hosted gateways. Stripe refunds are sent live; other providers record a simulated reversal reference until their refund API is connected. See the in-app <strong>Docs → Payment gateways</strong> guide for full details.</p>
+<blockquote>
+<p>The <strong>Docs</strong> site (<code>/docs</code>) has detailed how-to guides for POS, inventory, purchasing, accounting, restaurant, kiosk mode and every report.</p>
+</blockquote>
+<hr />
+<h2 id="7-ai-assistant-openrouter-optional">7. AI Assistant (OpenRouter, optional)</h2>
+<p>Quokkora Assistant is an AI agent powered by OpenRouter. It reads live store data and can create, update, bulk-import and delete records using <strong>only the signed-in user’s permissions and active store</strong>. Prompts and tool results are sent to OpenRouter using the server’s API key.</p>
+<p>Open it from <strong>Quokkora Assistant</strong> in the sidebar (<code>/assistant</code>) or the orange <strong>Ask Quokkora</strong> floating button on back-office pages (hidden on POS, take-order and kiosk queue screens). The main sidebar auto-collapses on <code>/assistant</code> so the chat gets the full workspace.</p>
+<h3 id="71-create-an-openrouter-api-key">7.1 Create an OpenRouter API key</h3>
+<ol>
+<li>Sign in at <a href="https://openrouter.ai">openrouter.ai</a> and open <strong>Keys</strong>.</li>
+<li>Create an API key and add it to <code>.env</code>:</li>
+</ol>
+<pre><code class="language-env">OPENROUTER_API_KEY=&quot;sk-or-v1-your-key-here&quot;
+OPENROUTER_MODEL=&quot;openrouter/free&quot;
+</code></pre>
+<ol start="3">
+<li>Restart the app (<code>bun run start</code> or <code>bun run dev</code>).</li>
+</ol>
+<p>The default <code>openrouter/free</code> model is OpenRouter’s free auto-router, which picks a free model that supports tool calling. You can also use <code>openrouter/auto</code> or any other tool-capable OpenRouter model ID.</p>
+<h3 id="72-configure-the-assistant-in-the-app">7.2 Configure the assistant in the app</h3>
+<p>Go to <strong>Settings → AI Assistant</strong>:</p>
+<ul>
+<li><strong>Enable Quokkora Assistant</strong> — shows <code>/assistant</code> in the sidebar and the floating button.</li>
+<li><strong>Model</strong> — leave empty to use <code>OPENROUTER_MODEL</code> / <code>openrouter/free</code>, or enter an OpenRouter model ID such as <code>openrouter/auto</code>.</li>
+<li><strong>Max steps</strong> — maximum tool calls per question (default 6, max 10).</li>
+<li><strong>Allow the assistant to change data</strong> — turn off for read-only mode. When on, changes are still limited by the signed-in user’s role and logged to <strong>Audit Log</strong> with actions starting <code>agent.</code>.</li>
+</ul>
+<h3 id="73-speed-and-model-choice">7.3 Speed and model choice</h3>
+<ul>
+<li><code>openrouter/free</code> and <code>openrouter/auto</code> automatically pick a suitable model, so no model is stored or loaded on your server.</li>
+<li>Free models can be slower or rate-limited during busy periods. If you need more consistent speed, choose a paid tool-capable model ID in <strong>Settings → AI Assistant</strong> or <code>OPENROUTER_MODEL</code>.</li>
+<li>Chat and suggestion generation both use the same configured model.</li>
+</ul>
+<h3 id="75-using-the-assistant">7.5 Using the assistant</h3>
+<table>
+<thead>
+<tr>
+<th>You want to…</th>
+<th>Example prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ask about live data</td>
+<td><code>Give me this month's profit and loss report</code></td>
+</tr>
+<tr>
+<td>Check stock / prices</td>
+<td><code>What is the price of Orange Juice 1L? Show me low-stock products.</code></td>
+</tr>
+<tr>
+<td>Bulk add or update products</td>
+<td><code>Add or update these products: Name \| SKU \| price \| cost \| stock \| category</code></td>
+</tr>
+<tr>
+<td>Bulk add customers</td>
+<td><code>Add or update these customers: Name \| phone \| email \| credit limit</code></td>
+</tr>
+<tr>
+<td>Adjust stock in bulk</td>
+<td><code>Adjust stock for these rows: Product name \| qty change \| reason</code></td>
+</tr>
+<tr>
+<td>Create a sale / expense / purchase</td>
+<td><code>Record an expense of 25 for supplies paid in cash</code></td>
+</tr>
+<tr>
+<td>Delete a record</td>
+<td><code>Delete product Test Bulk Beta</code> (requires permission; linked history may be refused)</td>
+</tr>
+<tr>
+<td>Read a receipt photo</td>
+<td>Attach an image with the image button — see the OCR section below</td>
+</tr>
+</tbody>
+</table>
+<p>The assistant’s answer shows small tool chips so you can see exactly what it read or changed. Suggestions on the home chat and follow-ups under each answer are generated from your real store data.</p>
+<blockquote>
+<p>AI models are not perfect. Complex multi-step actions are more reliable if broken into a couple of messages. The assistant never sees passwords or SMTP secrets and cannot manage users/roles.</p>
+</blockquote>
+<h3 id="75-disable-the-assistant">7.5 Disable the assistant</h3>
+<p>Turn off <strong>Enable Quokkora Assistant</strong> in <strong>Settings → AI Assistant</strong> (or set <code>enabled: false</code> in the assistant config). The rest of the POS continues to work normally if OpenRouter or the API key is unavailable.</p>
+<hr />
+<h2 id="8-ocr-photo-receipt-scanning-optional">8. OCR photo / receipt scanning (optional)</h2>
+<p>The assistant can read text from a photo of a receipt, supplier invoice or price list using <strong>Tesseract OCR</strong>, then send the extracted text to the AI model via OpenRouter.</p>
+<h3 id="install-tesseract">Install Tesseract</h3>
+<pre><code class="language-bash"># macOS
+brew install tesseract
+
+# Ubuntu / Debian (English + Arabic + French language data)
+sudo apt install -y tesseract-ocr tesseract-ocr-ara tesseract-ocr-fra
+
+# Verify
+tesseract --version
+tesseract --list-langs
+</code></pre>
+<p>On Windows, install Tesseract (UB Mannheim build) and set <code>TESSERACT_PATH</code> in <code>.env</code> to the full path of <code>tesseract.exe</code> if it isn’t on PATH. The app auto-detects Homebrew, <code>/usr/local/bin</code>, <code>/usr/bin</code> and PATH; <code>TESSERACT_PATH</code> overrides the search.</p>
+<h3 id="how-to-use-it">How to use it</h3>
+<ol>
+<li>Open <code>/assistant</code>.</li>
+<li>Click the <strong>image button</strong> in the composer (left of the message box) and choose a receipt/invoice/price-list photo.</li>
+<li>Allowed formats: <strong>PNG, JPG, WebP</strong>, up to <strong>8 MB</strong>.</li>
+<li>Wait a few seconds while the app shows <strong>“Reading text from … with OCR…”</strong>.</li>
+<li>The OCR text is sent to the AI model and shown in a compact orange <strong>Image OCR · filename</strong> bubble.</li>
+</ol>
+<p>Two ways to guide it:</p>
+<ul>
+<li><strong>No caption:</strong> the model simply summarises what the image contains (items, totals, dates) and is blocked from calling tools or changing records.</li>
+<li><strong>Type a caption first:</strong> e.g. <code>Add these products with a 20% margin</code> or <code>What is the total on this receipt?</code>, then attach the image. The caption becomes the instruction, and normal permission-checked tools are available.</li>
+</ul>
+<blockquote>
+<p><strong>Privacy:</strong> the image is written to a temporary file, read by Tesseract and deleted immediately. The image itself is not stored by the app; only the extracted OCR text is saved in the conversation history. OCR can make mistakes — review sensitive values before saving them.</p>
+</blockquote>
+<p>If Tesseract is missing, the chat shows a clear error with install guidance instead of failing silently.</p>
+<hr />
+<h2 id="9-email-smtp">9. Email &amp; SMTP</h2>
+<p>Outgoing email is configured <strong>inside the app</strong>, not in <code>.env</code>.</p>
+<p>Go to <strong>Settings → Email &amp; SMTP</strong> and fill in:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SMTP host</td>
+<td><code>smtp.gmail.com</code> / <code>smtp.sendgrid.net</code> / <code>mail.yourdomain.com</code></td>
+<td>Your mail provider’s SMTP server.</td>
+</tr>
+<tr>
+<td>Port</td>
+<td><code>587</code> or <code>465</code></td>
+<td>587 = STARTTLS; 465 = implicit TLS.</td>
+</tr>
+<tr>
+<td>Username</td>
+<td><code>you@yourdomain.com</code> / <code>apikey</code></td>
+<td>Usually your full email or provider key name.</td>
+</tr>
+<tr>
+<td>Password</td>
+<td>app password / API key</td>
+<td>For Gmail, create an <strong>App Password</strong> (requires 2FA).</td>
+</tr>
+<tr>
+<td>From address</td>
+<td><code>Your Store &lt;hello@yourdomain.com&gt;</code></td>
+<td>Must be allowed by your SMTP provider.</td>
+</tr>
+<tr>
+<td>Use implicit TLS (SMTPS)</td>
+<td>On for port 465</td>
+<td>Off for 587 / 25.</td>
+</tr>
+</tbody>
+</table>
+<p>Click <strong>Save SMTP settings</strong>, then use <strong>Send a test email</strong> and check <strong>Recent outgoing email</strong> on the same page.</p>
+<p>Email is used for:</p>
+<ul>
+<li>Password reset links (also set <code>APP_URL</code> correctly).</li>
+<li>Email-change confirmations.</li>
+<li>Customer receipts and quotations.</li>
+<li>Scheduled reports.</li>
+<li>Low-stock alerts.</li>
+</ul>
+<blockquote>
+<p>Your <code>APP_URL</code> must be reachable by the people clicking links in those emails (e.g. <code>https://pos.yourdomain.com</code>).</p>
+</blockquote>
+<hr />
+<h2 id="10-scheduler-automated-jobs">10. Scheduler / automated jobs</h2>
+<p>Quokkora POS can run scheduled jobs on each tick:</p>
+<ul>
+<li>Low-stock and expiry alerts / notifications.</li>
+<li>Scheduled reports (daily, weekly, monthly) delivered by email.</li>
+<li>Automatic backups (inside the configured time window).</li>
+<li>Loyalty expiry.</li>
+<li>Integration jobs (Shopify / WooCommerce / WhatsApp queues).</li>
+<li>Channel order sync.</li>
+</ul>
+<h3 id="set-the-secret">Set the secret</h3>
+<p>In <code>.env</code>:</p>
+<pre><code class="language-env">APP_URL=&quot;https://pos.yourdomain.com&quot;
+CRON_SECRET=&quot;a-long-random-secret&quot;
+</code></pre>
+<p>Restart the app after changing <code>.env</code>.</p>
+<h3 id="trigger-every-minute">Trigger every minute</h3>
+<p>Call the <code>/api/cron</code> endpoint from any cron service or uptime monitor:</p>
+<pre><code class="language-bash">curl -fsS -X POST \
+  -H &quot;x-cron-secret: YOUR_CRON_SECRET&quot; \
+  https://pos.yourdomain.com/api/cron
+</code></pre>
+<p>A query string also works:</p>
+<pre><code class="language-bash">curl -fsS -X POST &quot;https://pos.yourdomain.com/api/cron?secret=YOUR_CRON_SECRET&quot;
+</code></pre>
+<p><strong>Local testing (development):</strong> calling <code>POST http://localhost:3000/api/cron</code> without a secret is tolerated when <code>NODE_ENV</code> is not <code>production</code>.</p>
+<p>Check <strong>Settings → Scheduler</strong> for status, the latest heartbeat, and a manual <strong>Test — run cron now</strong> button (requires the “Change settings” permission). System Health also warns if cron has stopped.</p>
+<hr />
+<h2 id="11-pos-hardware-and-terminals">11. POS hardware and terminals</h2>
+<h3 id="terminals">Terminals</h3>
+<p>Each till is a <strong>terminal</strong> under a store. Create terminals under <strong>Terminals</strong> and open the POS for a specific till using its code, for example:</p>
+<pre><code>https://pos.yourdomain.com/pos?terminal=T1
+</code></pre>
+<p>On the same screen you can configure terminal hardware.</p>
+<h3 id="common-hardware">Common hardware</h3>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th>How to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Barcode scanner</strong></td>
+<td>USB/Bluetooth scanners work in keyboard-wedge mode — focus the POS scan field and scan.</td>
+</tr>
+<tr>
+<td><strong>Receipt printer</strong></td>
+<td>Configure 58 mm or 80 mm under <strong>Settings → Receipt</strong> and <strong>Settings → POS</strong>; print from the browser print dialog or supported ESC/POS printer setup.</td>
+</tr>
+<tr>
+<td><strong>Cash drawer</strong></td>
+<td>Connect to the receipt printer; the drawer opens when configured on the terminal.</td>
+</tr>
+<tr>
+<td><strong>Customer display</strong></td>
+<td>Open <code>/display</code> on a second screen or tablet and pair it from the POS.</td>
+</tr>
+<tr>
+<td><strong>Self-order kiosk</strong></td>
+<td>Open <code>/kiosk</code>.</td>
+</tr>
+<tr>
+<td><strong>Kiosk order queue</strong></td>
+<td>Open <code>/kiosk-orders</code> for staff to manage incoming kiosk orders.</td>
+</tr>
+<tr>
+<td><strong>Camera scanner</strong></td>
+<td>Supported on supported browsers for barcode/QR scanning in POS and inventory screens.</td>
+</tr>
+<tr>
+<td><strong>Scales</strong></td>
+<td>Configure scale settings under <strong>Settings → Scale</strong> and use barcode/weighed items.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="store-specific-modes">Store-specific modes</h3>
+<ul>
+<li><strong>Retail store:</strong> standard POS with shifts optional per store; enable <strong>Shifts required</strong> per store if you want shift gates.</li>
+<li><strong>Restaurant store:</strong> set the store type to <strong>restaurant</strong> to unlock tables, menu, KDS/KOT, take order and restaurant reports.</li>
+<li><strong>Offline resilience:</strong> the POS shell and an offline outbox allow you to keep selling through short network drops and sync sales when the connection returns. See <code>/docs</code> for the offline sync guide.</li>
+</ul>
+<hr />
+<h2 id="12-one-command-vps-deployment-deploysh">12. One-command VPS deployment (<code>deploy.sh</code>)</h2>
+<p>A simple interactive script deploys the whole app to a fresh cloud VPS — no manual server setup. It works from <strong>macOS</strong>, <strong>Linux</strong> and <strong>Windows (Git Bash or WSL)</strong>.</p>
+<h3 id="what-it-installs-on-the-vps">What it installs on the VPS</h3>
+<ol>
+<li><strong>Bun</strong> and system packages.</li>
+<li><strong>PostgreSQL</strong> — creates the <code>quokkora</code> database user and <code>quokkora_pos</code> database.</li>
+<li><strong>Nginx</strong> reverse proxy on ports 80/443, with optional <strong>free HTTPS</strong> via Let&rsquo;s Encrypt / Certbot.</li>
+<li><strong>Tesseract OCR</strong> with Arabic/French language packs (optional) for receipt/invoice photos.
+   (Optional OpenRouter key for Quokkora Assistant is written to <code>.env</code>; no extra VPS package is installed.)</li>
+<li>Uploads your project to <code>/opt/quokkora-pos</code>, writes <code>/opt/quokkora-pos/.env</code>, runs <code>bun install</code>, <code>db:push</code>, optional demo seed, and <code>bun run build</code>.</li>
+<li>Creates a <strong>systemd service</strong> (<code>quokkora-pos</code>) that restarts automatically.</li>
+<li>Creates a <strong>systemd timer</strong> (<code>quokkora-cron.timer</code>) that calls <code>/api/cron</code> every minute for alerts, scheduled reports and queued integrations.</li>
+<li>Waits until <code>/login</code> responds, then prints your URL and next step.</li>
+</ol>
+<h3 id="requirements_1">Requirements</h3>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your computer</td>
+<td>macOS / Linux terminal, <strong>or Windows with Git Bash or WSL</strong>; <code>ssh</code> and <code>tar</code> available.</td>
+</tr>
+<tr>
+<td>VPS OS</td>
+<td><strong>Ubuntu 22.04 / 24.04</strong> or <strong>Debian 12</strong> (fresh server recommended).</td>
+</tr>
+<tr>
+<td>VPS access</td>
+<td>SSH as <strong>root</strong>, or a user with <strong>passwordless sudo</strong>.</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Inbound TCP <strong>22</strong> (or your SSH port), <strong>80</strong> and <strong>443</strong> open in the VPS firewall/security group.</td>
+</tr>
+<tr>
+<td>Domain (optional)</td>
+<td>For HTTPS, point an <code>A</code> record (e.g. <code>pos.yourdomain.com</code>) to the VPS IP <strong>before</strong> running. Without a domain the app is served over HTTP at the VPS IP.</td>
+</tr>
+<tr>
+<td>VPS size</td>
+<td><strong>2 GB RAM minimum</strong> (recommended for the Next.js build and app). Quokkora Assistant uses OpenRouter, so it needs no extra VPS memory.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="run-it">Run it</h3>
+<p><strong>macOS / Linux:</strong></p>
+<pre><code class="language-bash">cd quokkora-pos
+chmod +x deploy.sh
+./deploy.sh
+</code></pre>
+<p><strong>Windows (Git Bash or WSL):</strong></p>
+<pre><code class="language-bash">cd /c/path/to/quokkora-pos    # in Git Bash
+bash deploy.sh
+</code></pre>
+<blockquote>
+<p>Use <strong>Git Bash</strong> or <strong>WSL</strong>, not PowerShell/CMD directly (they cannot run <code>.sh</code> files). Git for Windows includes <code>ssh</code>, <code>tar</code> and <code>openssl</code>; Windows 10/11 also ships an OpenSSH client. The repository&rsquo;s <code>.gitattributes</code> keeps <code>deploy.sh</code> with Unix <code>LF</code> line endings on Windows.</p>
+</blockquote>
+<h3 id="what-it-asks">What it asks</h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VPS IP / hostname</td>
+<td>Public IP or DNS name of the server.</td>
+</tr>
+<tr>
+<td>SSH user / port / private key path</td>
+<td>User defaults to <code>root</code>, port to <code>22</code>; leave key blank to use your default key or SSH agent. <code>~/.ssh/id_ed25519</code> works.</td>
+</tr>
+<tr>
+<td>Domain name</td>
+<td>Optional. Leave blank to use the VPS IP over HTTP.</td>
+</tr>
+<tr>
+<td>HTTPS with Let&rsquo;s Encrypt</td>
+<td>Offered when a domain is entered. Requires an email for expiry notices and DNS already pointing at the VPS.</td>
+</tr>
+<tr>
+<td>App port</td>
+<td>Internal port the app listens on; default <code>3000</code> (Nginx exposes 80/443).</td>
+</tr>
+<tr>
+<td>Install mode</td>
+<td><strong>1) Clean</strong> — no demo data, finish at <code>/install</code>; <strong>2) Demo</strong> — sample data + <code>admin@example.com / admin123</code>.</td>
+</tr>
+<tr>
+<td><code>AUTH_SECRET</code> / <code>CRON_SECRET</code></td>
+<td>Leave blank to generate strong random values, or enter your own (letters, numbers, <code>. _ ~ + / = -</code>; minimum 16 / 8 characters).</td>
+</tr>
+<tr>
+<td>OpenRouter API key (optional)</td>
+<td>Enter an OpenRouter key for Quokkora Assistant, or leave blank to skip. Model defaults to <code>openrouter/free</code>.</td>
+</tr>
+<tr>
+<td>Tesseract OCR?</td>
+<td>Default yes. Installs OCR packages for image uploads.</td>
+</tr>
+<tr>
+<td>Deploy now?</td>
+<td>Final confirmation before anything is changed.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="after-it-finishes">After it finishes</h3>
+<ul>
+<li>The script prints your <strong>URL</strong> and whether setup is complete.</li>
+<li><strong>Clean mode:</strong> open <code>https://your-domain/install</code> and complete the one-minute wizard (business, first store, admin account, single business or SaaS mode).</li>
+<li><strong>Demo mode:</strong> open <code>/login</code> and sign in with <code>admin@example.com / admin123</code> — change the password immediately.</li>
+<li><strong>AI assistant:</strong> if an OpenRouter key was entered, open <code>/assistant</code> or the orange <strong>Ask Quokkora</strong> button. It is configured via <code>.env</code> (<code>OPENROUTER_API_KEY</code>, <code>OPENROUTER_MODEL=openrouter/free</code>).</li>
+<li><strong>Email &amp; SMTP:</strong> not set by <code>deploy.sh</code> — configure it in the app under <strong>Settings → Email &amp; SMTP</strong> and send a test email.</li>
+<li><strong>Company, tax, products, branding:</strong> finish in the app under <strong>Settings</strong> and the catalog screens.</li>
+</ul>
+<h3 id="redeploying-updating">Redeploying / updating</h3>
+<p>Run <code>deploy.sh</code> again against the same VPS. It will:</p>
+<ul>
+<li>Keep your <strong>PostgreSQL database and data</strong> (the demo seed is skipped when data already exists).</li>
+<li>Keep existing files in <code>public/uploads/</code> (local uploads are not uploaded and not deleted).</li>
+<li>Overwrite the app code, <code>.env</code>, systemd unit and Nginx config, rebuild and restart the service.</li>
+<li>Rotate the database user password automatically and update <code>.env</code>.</li>
+<li><strong>Sessions:</strong> if you leave <code>AUTH_SECRET</code> blank, a new value is generated and everyone is signed out. Enter the <strong>same <code>AUTH_SECRET</code></strong> as before (and same <code>CRON_SECRET</code> if you use it elsewhere) to keep sessions and secrets stable.</li>
+<li>Your <code>OPENROUTER_API_KEY</code> is written to <code>.env</code> again; leave it blank to keep the current key.</li>
+</ul>
+<h3 id="notes-and-limits">Notes and limits</h3>
+<ul>
+<li>The script targets <strong>Ubuntu/Debian VPS with systemd</strong>; it is not for shared hosting/cPanel or non-apt Linux distributions.</li>
+<li>It does <strong>not</strong> change firewall rules — make sure ports 22, 80 and 443 are allowed by your VPS provider.</li>
+<li>If HTTPS fails, the app is still live on <code>http://your-domain</code>; fix DNS/ports and run <code>deploy.sh</code> again (or run <code>sudo certbot --nginx -d your-domain</code> on the VPS).</li>
+<li>On a 1–2 GB VPS, skip the AI assistant during setup or add <code>OPENROUTER_API_KEY</code> to <code>.env</code> later. No AI model runs on the VPS.</li>
+<li>If a non-root SSH user needs a sudo password, the automated run will stop — use <code>root</code> SSH or configure passwordless sudo for that user.</li>
+<li><strong>Logs / status on the VPS:</strong></li>
+</ul>
+<pre><code class="language-bash">ssh root@YOUR_VPS_IP 'systemctl status quokkora-pos --no-pager'
+ssh root@YOUR_VPS_IP 'journalctl -u quokkora-pos -n 80 --no-pager'
+ssh root@YOUR_VPS_IP 'systemctl list-timers quokkora-cron.timer --no-pager'
+</code></pre>
+<ul>
+<li><strong>Manual redeploy without the script</strong> (on the VPS): <code>cd /opt/quokkora-pos &amp;&amp; sudo -u quokkora bun install &amp;&amp; sudo -u quokkora bun run db:push &amp;&amp; sudo -u quokkora bun run build &amp;&amp; systemctl restart quokkora-pos</code>.</li>
+</ul>
+<hr />
+<h2 id="13-production-deployment-checklist">13. Production deployment checklist</h2>
+<p>Use this before letting staff or customers use the system.</p>
+<h3 id="application">Application</h3>
+<ul>
+<li>[ ] Run <code>bun install</code>, then <code>bun run build</code> on the server.</li>
+<li>[ ] Set <code>APP_URL</code> to your real HTTPS URL.</li>
+<li>[ ] Set strong, unique values for <code>AUTH_SECRET</code> and <code>CRON_SECRET</code>.</li>
+<li>[ ] Use a dedicated PostgreSQL user and strong database password; do not expose PostgreSQL to the public internet.</li>
+<li>[ ] Build with <code>bun run build</code> and run with <code>bun run start</code> under a process manager.</li>
+<li>[ ] Put Nginx, Caddy or another reverse proxy in front for HTTPS; forward port 3000 to localhost.</li>
+<li>[ ] Restrict <code>public/uploads</code> permissions to the app user and back it up along with the database.</li>
+<li>[ ] Change all demo passwords or use the clean installer.</li>
+<li>[ ] Confirm <code>System Health</code> shows green for database, uploads and cron.</li>
+</ul>
+<h3 id="process-manager-examples">Process manager examples</h3>
+<p><strong>systemd (Linux):</strong></p>
+<pre><code class="language-ini">[Unit]
+Description=Quokkora POS
+After=network.target postgresql.service
+
+[Service]
+WorkingDirectory=/var/www/quokkora-pos
+EnvironmentFile=/var/www/quokkora-pos/.env
+ExecStart=/home/YOUR_USER/.bun/bin/bun run start
+Restart=always
+User=YOUR_USER
+
+[Install]
+WantedBy=multi-user.target
+</code></pre>
+<p><strong>pm2:</strong></p>
+<pre><code class="language-bash">pm2 start &quot;bun run start&quot; --name quokkora-pos
+pm2 save
+pm2 startup
+</code></pre>
+<p><strong>Caddy reverse proxy example:</strong></p>
+<pre><code class="language-caddyfile">pos.yourdomain.com {
+    reverse_proxy 127.0.0.1:3000
+}
+</code></pre>
+<h3 id="backups">Backups</h3>
+<ul>
+<li>Take regular <strong>PostgreSQL dumps</strong> (for example <code>pg_dump</code>) and keep copies off the server.</li>
+<li>The app also has <strong>Settings → Backup</strong>; use it for in-app backup files and check where they are stored on the server.</li>
+<li>Back up <code>public/uploads/</code> (product images, logos, receipts/assets) and your <code>.env</code> securely.</li>
+<li>Test restoring a backup before you need it.</li>
+</ul>
+<h3 id="security-notes">Security notes</h3>
+<ul>
+<li>Passwords are hashed with bcrypt; 2FA uses real TOTP codes; sessions use signed cookies.</li>
+<li>Use role permissions to limit what staff can do; dangerous permissions (restore backups, edit scripts, security settings) can be withheld.</li>
+<li>Audit Log records important changes, including every assistant action (<code>agent.*</code>).</li>
+<li><code>ngrok</code> or similar tunnels are for testing only — use a proper domain and HTTPS for production.</li>
+<li>The AI assistant sends prompts and tool results to OpenRouter. Keep <code>OPENROUTER_API_KEY</code> secret, and turn the assistant off if your business rules do not allow sending store data to a third-party AI provider.</li>
+</ul>
+<hr />
+<h2 id="14-troubleshooting">14. Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bun: command not found</code></td>
+<td>Bun is not installed or not on PATH</td>
+<td>Re-run the Bun installer, open a new terminal, check <code>bun --version</code>.</td>
+</tr>
+<tr>
+<td><code>Can’t reach database server</code> / Prisma connection error</td>
+<td>PostgreSQL is not running or <code>DATABASE_URL</code> is wrong</td>
+<td>Start PostgreSQL; verify user, password, host and database name in <code>.env</code>; test with <code>psql "$DATABASE_URL"</code>.</td>
+</tr>
+<tr>
+<td>Database “already exists” or auth error</td>
+<td>Wrong password / local auth method</td>
+<td>Use a password in <code>DATABASE_URL</code> or create a role matching your OS user.</td>
+</tr>
+<tr>
+<td>Port 3000 already in use</td>
+<td>Another app is using it</td>
+<td>Stop the other app, or start with <code>PORT=3001 bun run start</code> and update <code>APP_URL</code>.</td>
+</tr>
+<tr>
+<td><code>/install</code> says “already installed”</td>
+<td>Database already has a company + super admin (e.g. after demo seed)</td>
+<td>Sign in at <code>/login</code>, or drop/recreate the database for a clean install.</td>
+</tr>
+<tr>
+<td>Login redirects back / session lost</td>
+<td><code>AUTH_SECRET</code> changed or cookies blocked</td>
+<td>Keep <code>AUTH_SECRET</code> stable; access via the same host/protocol (<code>APP_URL</code>), enable cookies.</td>
+</tr>
+<tr>
+<td>Assistant says OpenRouter is not ready</td>
+<td>Missing/invalid <code>OPENROUTER_API_KEY</code>, no internet, or bad model ID</td>
+<td>Check <code>.env</code> and restart the app, verify the key at openrouter.ai/keys, verify <strong>Settings → AI Assistant</strong>.</td>
+</tr>
+<tr>
+<td>Assistant is slow or rate-limited</td>
+<td>Free models can be busy on OpenRouter</td>
+<td>Wait and retry, or choose <code>openrouter/auto</code> or another tool-capable model in <strong>Settings → AI Assistant</strong>.</td>
+</tr>
+<tr>
+<td>OCR upload fails with missing engine</td>
+<td>Tesseract not installed or not found</td>
+<td>Install Tesseract (<code>brew install tesseract</code> / <code>apt install tesseract-ocr</code>) or set <code>TESSERACT_PATH</code> in <code>.env</code>; restart the server.</td>
+</tr>
+<tr>
+<td>OCR finds no text</td>
+<td>Blurry/dark photo, no readable text, unsupported file</td>
+<td>Use a sharper, well-lit PNG/JPG/WebP (max 8 MB) with visible text.</td>
+</tr>
+<tr>
+<td>Emails not sending</td>
+<td>SMTP not configured or wrong credentials/port</td>
+<td>Check <strong>Settings → Email &amp; SMTP</strong>, send a test email, read <strong>Recent outgoing email</strong>; use an app password where required.</td>
+</tr>
+<tr>
+<td>Password reset email link points to localhost</td>
+<td><code>APP_URL</code> is wrong</td>
+<td>Set <code>APP_URL</code> to your public URL and restart the app.</td>
+</tr>
+<tr>
+<td>Cron shows “Not set up” / 401 Unauthorized</td>
+<td>No cron hitting <code>/api/cron</code> or wrong secret</td>
+<td>Schedule the curl command every minute with the same <code>CRON_SECRET</code> (header <code>x-cron-secret</code> or <code>?secret=</code>).</td>
+</tr>
+<tr>
+<td>Uploaded images missing after deploy</td>
+<td><code>public/uploads</code> not persisted / not writable</td>
+<td>Mount or preserve <code>public/uploads</code>, ensure the app user can write to it.</td>
+</tr>
+<tr>
+<td>Mobile UI looks cropped</td>
+<td>Browser zoom / old cached CSS</td>
+<td>Hard-refresh; the top bar, store selector and assistant are responsive down to small phone widths.</td>
+</tr>
+</tbody>
+</table>
+<p>For more troubleshooting articles, open <strong>Docs → Troubleshooting</strong> in the app.</p>
+<hr />
+<h2 id="15-reset-reinstall-and-backups">15. Reset, reinstall and backups</h2>
+<h3 id="reset-to-a-clean-database-destructive-deletes-all-data">Reset to a clean database (destructive — deletes all data)</h3>
+<pre><code class="language-bash"># Drop and recreate the database (example for local PostgreSQL)
+dropdb quokkora_pos
+createdb quokkora_pos
+
+# Option A: empty install — open /install in the browser afterwards
+bun run db:push
+
+# Option B: demo data again
+bun run setup
+</code></pre>
+<p>On hosted databases, use your provider’s control panel to recreate the database, then run <code>bun run db:push</code> (or restore a backup).</p>
+<h3 id="re-run-the-installer">Re-run the installer</h3>
+<p>The installer only runs when the database has <strong>no company and no super-admin user</strong>. To reinstall, reset the database as above and open <code>/install</code>.</p>
+<h3 id="backups_1">Backups</h3>
+<ul>
+<li><strong>In-app backups:</strong> <strong>Settings → Backup</strong>.</li>
+<li><strong>Database dumps:</strong> <code>pg_dump "$DATABASE_URL" &gt; backup.sql</code> (restore with <code>psql "$DATABASE_URL" &lt; backup.sql</code>).</li>
+<li><strong>Files:</strong> back up <code>public/uploads/</code> and your <code>.env</code> separately.</li>
+</ul>
+<h3 id="demo-credentials-and-security">Demo credentials and security</h3>
+<p>If you used the demo seed, change <code>admin@example.com</code> and <code>cashier@example.com</code> passwords or delete the cashier account before production use.</p>
+<hr />
+<h2 id="16-post-install-verification-checklist">16. Post-install verification checklist</h2>
+<p>Walk through this quick smoke test after installation:</p>
+<ul>
+<li>[ ] <code>/login</code> loads and you can sign in.</li>
+<li>[ ] Store selector in the top bar lists your stores and switches correctly.</li>
+<li>[ ] Dashboard loads sales/stock widgets without errors.</li>
+<li>[ ] <strong>Products</strong> list loads; create a test product with price and opening stock.</li>
+<li>[ ] <strong>POS</strong> opens, add the product to a cart, take a cash payment and print/verify a receipt.</li>
+<li>[ ] <strong>Sales</strong> shows the new sale; stock decreases.</li>
+<li>[ ] <strong>Customers</strong> and <strong>Suppliers</strong> load.</li>
+<li>[ ] <strong>Settings → Email &amp; SMTP</strong> test email succeeds (if configured).</li>
+<li>[ ] <strong>Settings → Scheduler</strong> shows a heartbeat after your cron/Test button runs.</li>
+<li>[ ] <strong>System Health</strong> is all clear.</li>
+<li>[ ] <code>/assistant</code> opens; if <code>OPENROUTER_API_KEY</code> is set, status shows the model and tools, and a simple question answers.</li>
+<li>[ ] If Tesseract is installed, attach a receipt photo in <code>/assistant</code> and confirm OCR text appears and the model summarises it.</li>
+<li>[ ] Mobile phone: top bar fits with the account avatar, sidebar drawer shows labels, and the chat composer is usable.</li>
+</ul>
+<hr />
+<h2 id="17-command-cheat-sheet">17. Command cheat sheet</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bun install</code></td>
+<td>Install dependencies.</td>
+</tr>
+<tr>
+<td><code>bun run dev</code></td>
+<td>Start development server (hot reload) on port 3000.</td>
+</tr>
+<tr>
+<td><code>bun run build</code></td>
+<td>Create the production build.</td>
+</tr>
+<tr>
+<td><code>bun run start</code></td>
+<td>Start the production server.</td>
+</tr>
+<tr>
+<td><code>bun run db:push</code></td>
+<td>Push the Prisma schema to PostgreSQL (creates/updates tables).</td>
+</tr>
+<tr>
+<td><code>bun run db:generate</code></td>
+<td>Regenerate Prisma client.</td>
+</tr>
+<tr>
+<td><code>bun run db:seed</code></td>
+<td>Load demo data (roles, stores, products, sales, restaurant menu).</td>
+</tr>
+<tr>
+<td><code>bun run setup</code></td>
+<td><code>db:push</code> + <code>db:seed</code> for a demo install.</td>
+</tr>
+<tr>
+<td><code>bun run db:studio</code></td>
+<td>Open Prisma Studio to browse the database.</td>
+</tr>
+<tr>
+<td><code>bun run typecheck</code></td>
+<td>TypeScript check (<code>tsc --noEmit</code>).</td>
+</tr>
+<tr>
+<td><code>bun run smoke</code></td>
+<td>Hit all app routes with an admin session (server must be running).</td>
+</tr>
+<tr>
+<td><code>bun run token [email]</code></td>
+<td>Print a development session token for API testing.</td>
+</tr>
+<tr>
+<td><code>curl https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_API_KEY"</code></td>
+<td>Check that your OpenRouter key is valid.</td>
+</tr>
+<tr>
+<td><code>tesseract --version</code></td>
+<td>Confirm OCR is installed.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="need-more-help">Need more help?</h2>
+<ul>
+<li><strong>In-app documentation:</strong> open <strong>Docs</strong> in the sidebar (<code>/docs</code>) — feature guides, FAQ, troubleshooting and glossary.</li>
+<li><strong>System Health:</strong> <code>/system-health</code> shows database, uploads, scheduler and other checks.</li>
+<li><strong>Feature list:</strong> the in-app Docs area (<code>/docs</code>) and <code>README.md</code>.</li>
+<li><strong>Help file:</strong> <code>Documentation/documentation.html</code> (also hosted online for quick access).</li>
+</ul>
+<p>Thank you for using <strong>Quokkora POS</strong> — happy selling!</p>
+<hr />
+<h2 id="customizing-the-application">Customizing the application</h2>
+<h3 id="brand-colours-icons-and-landing-page">Brand, colours, icons and landing page</h3>
+<ul>
+<li><strong>Company profile:</strong> Settings → Company profile (business name, legal name, address, phone, email, logo).</li>
+<li><strong>Branding &amp; theme:</strong> Settings → Branding &amp; theme (accent colour, default theme, favicon upload).</li>
+<li><strong>Public site text:</strong> edit <code>src/app/page.tsx</code> and the landing sections in <code>src/components/landing/</code>. These are normal React components; update headings, feature cards, pricing text and contact details, then rebuild.</li>
+<li><strong>Logo and icons:</strong> replace <code>public/icon.svg</code>, <code>public/icon-192.png</code>, <code>public/icon-512.png</code>, <code>src/app/favicon.ico</code> and <code>src/app/apple-icon.png</code>, and update the name/short name in <code>public/manifest.webmanifest</code> and <code>src/app/layout.tsx</code>.</li>
+<li><strong>Colours and typography:</strong> design tokens live in <code>src/app/globals.css</code>; the global font setup is in <code>src/app/layout.tsx</code>.</li>
+</ul>
+<h3 id="store-types-and-modules">Store types and modules</h3>
+<ul>
+<li>Create or edit stores under <strong>Stores</strong>; choose <strong>Retail</strong> or <strong>Restaurant</strong> to switch on the matching workspace, tables, kitchen tickets and reports.</li>
+<li>Use <strong>Settings → Sidebar modules</strong> to hide modules your business does not need.</li>
+<li>Use <strong>Settings → Plugins</strong> to switch optional modules such as loyalty or the public kiosk on or off.</li>
+<li>Every store has its own stock, sales, shifts, expenses and reports; switch stores from the top bar.</li>
+</ul>
+<h3 id="users-roles-and-permissions">Users, roles and permissions</h3>
+<ul>
+<li>Edit roles and the permission matrix under <strong>Roles</strong>, and assign staff to stores under <strong>Users</strong>.</li>
+<li>The optional &ldquo;one signed-in device per account&rdquo; setting and login rate limiting are under <strong>Settings → Security</strong>.</li>
+<li>Every write action is scoped to the active store and checked against the user&rsquo;s permissions on the server.</li>
+</ul>
+<h3 id="languages-and-right-to-left-support">Languages and right-to-left support</h3>
+<ul>
+<li>Built-in UI locales include English, Arabic (RTL) and French. Manage languages under <strong>Languages</strong> and edit translation keys in the database.</li>
+<li>Store-facing content (product names, categories, legal pages) can be translated per record.</li>
+</ul>
+<h3 id="payments-whatsapp-and-sales-channels">Payments, WhatsApp and sales channels</h3>
+<ul>
+<li><strong>Settings → Payment Gateways</strong> stores your own keys for Stripe, Flutterwave, Razorpay, Paystack and Mercado Pago, or use UPI QR with manual confirmation. Stripe supports live Checkout and refunds; all gateways use server-side status polling, and webhook endpoints are under <code>/api/webhooks/gateway/&lt;provider&gt;</code>.</li>
+<li><strong>Settings → WhatsApp</strong> configures click-to-chat and Meta Cloud API template sending.</li>
+<li><strong>Settings → Sales Channels</strong> connects Shopify (Admin API) and WooCommerce (REST API v3) stores, mappings and sync jobs.</li>
+<li><strong>Settings → AI Assistant</strong> sets the OpenRouter key/model, read-only mode and max steps; OCR requires Tesseract on the server.</li>
+</ul>
+<h3 id="running-behind-a-sub-path-or-custom-domain">Running behind a sub-path or custom domain</h3>
+<ul>
+<li>Set <code>APP_URL</code> in <code>.env</code> to the public URL (for example <code>https://pos.example.com</code>) so emails, receipts, quotations and cron links use the correct domain.</li>
+<li>For production use HTTPS and a process manager (systemd or PM2). Section 13 has an example unit file; <code>deploy.sh</code> sets up Nginx, HTTPS, systemd and cron for you.</li>
+</ul>
+<h3 id="adding-a-new-guide-to-the-in-app-docs">Adding a new guide to the in-app docs</h3>
+<ul>
+<li>Add an entry to the relevant file in <code>src/app/(docs)/_docs-data/</code> and a matching component/route; the docs navigation builds automatically from <code>DOC_LIST</code>.</li>
+<li>The static help file in <code>Documentation/</code> can be regenerated from Markdown with your preferred converter or edited directly.</li>
+</ul>
+<hr />
+<h2 id="license-support-and-credits">License, support and credits</h2>
+<ul>
+<li><strong>License:</strong> This item is sold under the Envato Market license you purchased on CodeCanyon (Regular or Extended). See the license link on your purchase confirmation for the exact terms.</li>
+<li><strong>Support:</strong> Please use the item&rsquo;s CodeCanyon support/comments tab. Include steps to reproduce, expected/actual behavior and any server log lines. Response times are generally within 1–2 business days (Monday–Friday).</li>
+<li><strong>Credits:</strong> Open-source package licenses and links, fonts, UI credits and external service links are listed in <code>Documentation/THIRD_PARTY_LICENSES.md</code>.</li>
+</ul>
+<hr />
+<p class="footnote">Quokkora POS v2.0.2 — self-hosted point of sale, inventory, restaurant and accounting software. Documentation generated for CodeCanyon buyers. Images show the included demo data.</p>
+  </main>
+</div>
+</body>
+</html>
